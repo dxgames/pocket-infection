@@ -1,0 +1,62 @@
+Pocket Infection — paquete de audio (versión persecucion)
+Carpetas separadas: musica/ (canciones) · ambiente/ (ambientes) · sonidos/ (efectos)
+Controles separados en Ajustes: Música Sí/No · Ambiente Sí/No · Sonido Sí/No
+Sonidos de biblioteca: CC0 1.0 (dominio público), uso comercial permitido, sin atribución obligatoria.
+Descargados como preview HQ MP3 público de Freesound; el original pide cuenta gratuita, la licencia es la misma.
+
+MÚSICA (canciones de Jonny hechas en Suno, recomprimidas a 96 kbps)
+Suenan aleatoriamente cada día y cada noche, sin repetir la anterior del mismo ciclo.
+Volumen de fondo bajito (0.18) para que no tapen el sonido del juego.
+- musica/dia1.mp3 — Ciudad Abandonada de Día (242.8 s)
+- musica/dia2.mp3 — Ciudad Abandonada de Día (1) (194.4 s)
+- musica/dia3.mp3 — Suno s_QCzvgyrTCjhn5PCi (194.4 s)
+- musica/noche1.mp3 — Suno s_2MGKTfOf2TEewWRX (194.4 s)
+- musica/noche2.mp3 — Suno s_NLNvKT035egAStmV (194.4 s)
+- musica/noche3.mp3 — Suno s_FpFxYjclsaIhZhto (194.4 s)
+- musica/persecucion.mp3 — «Undead Pursuit» aportada por Jonny (60.2 s, 128 kbps, sin portada incrustada);
+  entra con crossfade cuando >5 zombis persiguen (la musica del ciclo se apaga), se repite en bucle
+  hasta perder la horda (<=2 persiguiendo) y entonces vuelve la cancion del ciclo. Volumen 0.30.
+  Musica separada de ambiente: la gobierna el control Musica, no Ambiente ni Sonido.
+OJO: dia2, dia3, noche1, noche2 y noche3 llegaron byte-idénticos (mismo md5 e id de Suno);
+solo dia1 es distinto. La rotación ya funciona: al re-subir las canciones correctas
+basta reemplazar esos archivos conservando el nombre.
+
+AMBIENTE (carpeta ambiente/)
+- ambiente/ambiente_ciudad_dia.mp3 — ciudad abandonada de día, propio DX GAMES sintetizado por capas, bucle 120 s
+- ambiente/ambiente_noche.mp3 — noche_03 «Night Ambience» de brunoboselli, CC0, 44.8 s (+20 dB, venía bajito), elegido por Jonny
+  https://freesound.org/people/brunoboselli/sounds/459675/
+- ambiente/ambiente_interior.mp3 — sótano silencioso «room tone quiet cellar with distant noises» de kyles, CC0, 82.1 s (+28 dB al integrarlo y +10 dB extra con limitador a petición de Jonny, media -14.1 dB), para todas las casas
+  https://freesound.org/people/kyles/sounds/637805
+
+EFECTOS (carpeta sonidos/)
+GEMIDOS (con ganancia subida al integrarlos, venían bajitos)
+- sonidos/gemido_1.mp3 — «Zombie Groan» de ChuckChuckGoof, CC0 (+18 dB)
+  https://freesound.org/people/ChuckChuckGoof/sounds/559558/
+- sonidos/gemido_2.mp3 — «Zombie moan 1» de Breviceps, CC0 (+10 dB)
+  https://freesound.org/people/Breviceps/sounds/445993/
+- sonidos/gemido_3.mp3 — «SZ_Zombies_04.wav» de PaulMorek, CC0 (+14 dB)
+  https://freesound.org/people/PaulMorek/sounds/196718/
+- sonidos/gemido_4.mp3 — dragon-studio-zombie-sound-357975.mp3, aportado por Jonny (+10 dB)
+- sonidos/gemido_5.mp3 — dragon-studio-zombie-sound-2-357976.mp3, aportado por Jonny (-2 dB)
+- sonidos/zombie_call.mp3 — dragon-studio-zombie-call-357977.mp3, aportado por Jonny (+4 dB);
+  SOLO suena cuando un zombi entra en modo alerta y llama a los cercanos a unirse al ataque
+
+HORDA
+- sonidos/horda_1.mp3 — «Zombie Group (10 Zombies).wav» de GaryQ, CC0, 120 s
+  https://freesound.org/people/GaryQ/sounds/111043/
+- sonidos/horda_2.mp3 — «Zombie group» de misjoc, CC0, 32.7 s
+  https://freesound.org/people/misjoc/sounds/403482/
+
+El resto de efectos (pasos, golpes, puertas, disparo, loot, etc.) son los
+sintetizados de respaldo de versiones anteriores, por decisión de Jonny
+(«ponlos y ya cambiamos tras la marcha»).
+Los golpes de biblioteca NO se incluyeron.
+
+ACTUALIZACION golpe-ambiente
+- sonidos/zombi_golpe.mp3 — sonido de golpe a zombi aportado por Jonny, ORIGINAL tal cual, sin procesar ni recomprimir ni cambiar volumen
+  (md5 e90b740229a879acd155d3da045cfd4b, identico al archivo que entrego Jonny); funcion de golpe reactivada,
+  sin capa sintetizada encima al conectar y sin variacion de playbackRate
+- sonidos/zombi_muerte.mp3 — Zombie death gurgle aportado por Jonny, ORIGINAL tal cual, sin procesar ni recomprimir ni cambiar volumen
+  (md5 906328ff98934c48ef352fca998796b6, identico al archivo que entrego Jonny); al matar suena solo este, sin apilar el golpe
+- ambiente/ambiente_ciudad_dia.mp3 +4 dB y ambiente/ambiente_noche.mp3 +9 dB con limitador (media -14.0 / -15.3 dB, como el interior);
+  volumen exterior 0.5 -> 0.65 y reintento de arranque si el navegador rechaza el primer play()
