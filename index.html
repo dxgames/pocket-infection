@@ -330,16 +330,10 @@ function initAudioBuses(){
   const gain=wxCtx.createGain();gain.gain.value=1;gain.connect(wxCtx.destination);audioBuses[name]=gain;
  }
 }
-function routeAudio(el,bus='sfx'){
- if(!wxCtx||!el)return;
- if(audioElementNodes.has(el))return;
- try{
-  initAudioBuses();
-  const source=wxCtx.createMediaElementSource(el);
-  source.connect(audioBuses[bus]||audioBuses.sfx);
-  audioElementNodes.set(el,{source,bus});
- }catch(e){/* Si el navegador no permite enrutarlo, conserva la salida HTMLAudio nativa. */}
-}
+// Los MP3 se reproducen mediante HTMLAudio nativo. No se conectan al
+// AudioContext compartido: así una suspensión del contexto de lluvia/truenos
+// nunca puede silenciar música, ambiente, efectos ni voces.
+function routeAudio(el,bus='sfx'){ return el; }
 function initWeatherAudio(){
  if(wxCtx)return;
  const AC=window.AudioContext||window.webkitAudioContext;
@@ -631,7 +625,14 @@ let sndOn=true,mobOn=true,musOn=true,ambOn=true;
 try{sndOn=localStorage.getItem('ppi_sonido')!='0';mobOn=localStorage.getItem('ppi_mobs')!='0';musOn=localStorage.getItem('ppi_musica')!='0';ambOn=localStorage.getItem('ppi_ambiente')!='0'}catch(e){}
 const SND_FILES=['paso_exterior','paso_interior','golpe_aire','golpe_impacto','disparo','sin_balas','dano_jugador','mordida','gemido_1','gemido_2','gemido_3','gemido_4','gemido_5','zombie_call','zombi_ataque','zombi_golpe','zombi_muerte','puerta_abrir','puerta_cerrar','puerta_golpe','puerta_forzada','loot','loot_nada','equipar','comer','beber','curar','cargar_balas','romper','mochila','ui_click','dormir','escalera','muerte','noche'];
 const MAX_SFX=20,players=[];
-const loopExt=new Audio('assets/audio/ambiente/ambiente_ciudad_dia.mp3'),loopNight=new Audio('assets/audio/ambiente/ambiente_noche.mp3'),loopInt=new Audio('assets/audio/ambiente/ambiente_interior.mp3');
+// Ambiente continuo: cada pista se crea SIN src y con preload='none'.
+// Antes las tres precargaban a la vez (preload='auto') junto a música,
+// persecución y hordas en pausa: se robaban el ancho de banda entre sí y
+// la pista activa se quedaba sin datos a los pocos segundos (se cortaba,
+// paused=false pero currentTime congelado). Ahora solo descarga la pista
+// ambiental que toca; las demás esperan su turno.
+function ambEl(src){const a=new Audio();a.preload='none';a.loop=true;a.volume=0;a.dataset.src=src;return a}
+const loopExt=ambEl('assets/audio/ambiente/ambiente_ciudad_dia.mp3'),loopNight=ambEl('assets/audio/ambiente/ambiente_noche.mp3'),loopInt=ambEl('assets/audio/ambiente/ambiente_interior.mp3');
 const loopMus=new Audio();
 const loopPursuit=new Audio('assets/audio/musica/persecucion.mp3');
 const MUS_DIA=['dia1','dia2','dia3'],MUS_NOCHE=['noche1','noche2','noche3'];
@@ -643,9 +644,12 @@ function pickMusic(night){
  if(audioReady&&musOn)loopMus.play().catch(()=>{});
 }
 const loopHorde1=new Audio('assets/audio/sonidos/horda_1.mp3'),loopHorde2=new Audio('assets/audio/sonidos/horda_2.mp3');
-for(const a of[loopExt,loopNight,loopInt,loopHorde1,loopHorde2]){a.loop=true;a.preload='auto';a.volume=0}
+// Persecución y hordas también esperan sin precargar: están en pausa casi
+// siempre y su precarga competía con el ambiente activo. Al necesitarse,
+// play() dispara su carga igual que antes.
+for(const a of[loopHorde1,loopHorde2]){a.loop=true;a.preload='none';a.volume=0}
 loopMus.loop=true;loopMus.preload='auto';loopMus.volume=0;
-loopPursuit.loop=true;loopPursuit.preload='auto';loopPursuit.volume=0;
+loopPursuit.loop=true;loopPursuit.preload='none';loopPursuit.volume=0;
 let audioReady=false,ambInside=null,stepAcc=0,stepAlt=false,groanT=2,closeGroanT=1,callCd=0,ambT=0,hordeOn=false,hordeBig=false,hordeCount=0,hordeNear=1e9,pursuitOn=false;
 const GEMIDOS=['gemido_1','gemido_2','gemido_3','gemido_4','gemido_5'];
 const MOB_SFX=['gemido_1','gemido_2','gemido_3','gemido_4','gemido_5','zombie_call','zombi_ataque','zombi_golpe','zombi_muerte','dano_jugador','muerte'];
@@ -767,31 +771,61 @@ function ambUpdate(force){
  ambInside=ins;
  const night=typeof isNight=='function'&&isNight();
  if(musNight!==night)pickMusic(night);
- // Ambiente: pista propia, siempre independiente de la música y de los efectos.
- const nextAmbient=!ambOn?null:(ins?loopInt:(night?loopNight:loopExt));
- if(nextAmbient!==ambActive){ambActive=nextAmbient;if(ambActive)playLoop(ambActive);}
- if(ambActive)playLoop(ambActive);
- // La música base sigue su ciclo día/noche. La persecución solo ocupa su volumen.
- if(musOn&&loopMus.src)playLoop(loopMus);else pauseLoop(loopMus);
- if(musOn&&pursuitOn&&state=='play')playLoop(loopPursuit);
- if(!musOn)pauseLoop(loopPursuit);
- // Hordas pertenecen al bus de mobs, nunca al de efectos generales.
- playLoopIfNeeded(loopHorde1,mobOn&&hordeOn&&state=='play');
- playLoopIfNeeded(loopHorde2,mobOn&&hordeBig&&hordeOn&&state=='play');
+
+ // AMBIENTE continuo con crossfade. Solo la pista que toca descarga y
+ // suena; al cambiar (día/noche/interior) la entrante sube de volumen y la
+ // saliente baja, sin pausarla de golpe ni reiniciar ninguna a cero (ese
+ // seek forzaba re-buffer y cortaba el sonido). La saliente no se apaga
+ // hasta que la entrante ya tiene datos (readyState>=3): nunca hay hueco
+ // de silencio mientras la nueva pista carga.
  const nowMs=performance.now(),k=1-Math.pow(.86,Math.min(20,Math.max(1,(nowMs-(ambUpdate._t||nowMs))/100)));ambUpdate._t=nowMs;
  const target=(a,v)=>{if(!a)return;a.volume+=(v-a.volume)*k;if(v===0&&a.volume<.008)a.volume=0};
- target(loopExt,ambOn&&!ins&&!night?.65:0);
- target(loopNight,ambOn&&!ins&&night?.65:0);
- target(loopInt,ambOn&&ins?.27:0);
+ const nextAmbient=!ambOn?null:(ins?loopInt:(night?loopNight:loopExt));
+ ambActive=nextAmbient;
+ let ambReady=false;
+ if(nextAmbient){
+  if(!nextAmbient.src)nextAmbient.src=nextAmbient.dataset.src;
+  nextAmbient.preload='auto';nextAmbient.loop=true;
+  if(nextAmbient.paused){const request=nextAmbient.play();if(request&&typeof request.catch==='function')request.catch(()=>{});}
+  ambReady=!nextAmbient.paused&&nextAmbient.readyState>=3;
+  // Watchdog anti-corte: si la pista activa deja de avanzar (pausada por
+  // el navegador, ended pese al loop, o congelada sin datos), recuperarla
+  // sola sin esperar a que el jugador toque nada.
+  const w=ambUpdate._watch||(ambUpdate._watch={a:null,t:0,at:nowMs});
+  if(force||w.a!==nextAmbient||nextAmbient.currentTime>w.t+.05||nextAmbient.currentTime<w.t-1){w.a=nextAmbient;w.t=nextAmbient.currentTime;w.at=nowMs}
+  else if(nowMs-w.at>3000){
+   if(nextAmbient.paused||nextAmbient.ended){const request=nextAmbient.play();if(request&&typeof request.catch==='function')request.catch(()=>{});w.at=nowMs}
+   else if(nowMs-w.at>7000){
+    // Congelada con datos insuficientes: recargar conservando posición.
+    const pos=nextAmbient.currentTime;
+    const seekBack=()=>{try{nextAmbient.currentTime=pos}catch(e){}};
+    nextAmbient.addEventListener('loadedmetadata',seekBack,{once:true});
+    try{nextAmbient.load()}catch(e){}
+    const request=nextAmbient.play();if(request&&typeof request.catch==='function')request.catch(()=>{});
+    w.t=pos;w.at=nowMs;
+   }
+  }
+ }
+ for(const a of[loopExt,loopNight,loopInt]){
+  if(a===nextAmbient)target(a,ins?.27:.65);
+  else if(!ambOn||ambReady){target(a,0);if(a.volume<.008&&!a.paused){a.preload='none';a.pause()}}
+  // Si la entrante aún carga, la saliente conserva su volumen: sin corte.
+ }
+
+ // La música y la persecución conservan su propio ciclo, sin controlar ambiente.
+ if(musOn&&loopMus.src)playLoop(loopMus);else pauseLoop(loopMus);
+ if(musOn&&pursuitOn&&state=='play')playLoop(loopPursuit);else if(!pursuitOn||!musOn)pauseLoop(loopPursuit);
+ // Hordas pertenecen al sistema Mobs.
+ playLoopIfNeeded(loopHorde1,mobOn&&hordeOn&&state=='play');
+ playLoopIfNeeded(loopHorde2,mobOn&&hordeBig&&hordeOn&&state=='play');
  target(loopMus,musOn&&!pursuitOn?.18:0);
  target(loopPursuit,musOn&&pursuitOn&&state=='play'?.7:0);
  const hVol=hordeOn&&mobOn&&state=='play'?Math.min(.85,.35+.5*Math.min(1,hordeCount/12))*Math.max(.35,1-hordeNear/(22*T)):0;
  target(loopHorde1,hVol);
  target(loopHorde2,hordeBig?hVol*.8:0);
- // Detener únicamente las pistas de ambiente que ya terminaron su crossfade.
- for(const a of[loopExt,loopNight,loopInt])if(a!==ambActive&&a.volume<.008)pauseLoop(a);
  if(!pursuitOn&&loopPursuit.volume<.008)pauseLoop(loopPursuit);
 }
+
 function playLoopIfNeeded(a,needed){if(needed)playLoop(a);else if(a.volume<.008)pauseLoop(a)}
 function audioTick(dt){
  if(!audioReady)return;
