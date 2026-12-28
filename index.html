@@ -626,8 +626,21 @@ let audioReady=false,ambInside=null,stepAcc=0,stepAlt=false,groanT=2,closeGroanT
 const GEMIDOS=['gemido_1','gemido_2','gemido_3','gemido_4','gemido_5'];
 const ZOMBIE_HIT_SOUND=true;
 const VOL={paso_exterior:.5,paso_interior:.55,golpe_aire:.5,golpe_impacto:.9,disparo:1,sin_balas:.7,dano_jugador:.8,mordida:.9,gemido_1:.95,gemido_2:.95,gemido_3:.95,gemido_4:.9,gemido_5:.9,zombie_call:1,zombi_ataque:.9,zombi_golpe:1,zombi_muerte:1,puerta_abrir:.7,puerta_cerrar:.75,puerta_golpe:.9,puerta_forzada:1,loot:.8,loot_nada:.6,equipar:.7,comer:.75,beber:.75,curar:.7,cargar_balas:.85,romper:.9,mochila:.6,ui_click:.55,dormir:.7,escalera:.8,muerte:.9,noche:.7};
+// Golpe y muerte de zombi: canales propios precargados, fuera del pool
+// general. Nunca esperan a que termine un gemido ni comparten reproductor
+// con él: cada zombi golpeado/muerto suena al instante, aunque haya varios
+// a la vez (rotación de 8 canales por sonido, sin cola).
+const HIT_POOL=Array.from({length:8},()=>{const a=new Audio('assets/audio/sonidos/zombi_golpe.mp3');a.preload='auto';a.load();return a});
+const DEATH_POOL=Array.from({length:8},()=>{const a=new Audio('assets/audio/sonidos/zombi_muerte.mp3');a.preload='auto';a.load();return a});
+let hitIdx=0,deathIdx=0;
+function sfxCombat(name,vol=1,rate=1){
+ const pool=name=='zombi_golpe'?HIT_POOL:DEATH_POOL;
+ const a=name=='zombi_golpe'?pool[hitIdx++%pool.length]:pool[deathIdx++%pool.length];
+ try{a.pause();a.currentTime=0;a.volume=Math.min(1,(VOL[name]??.8)*vol);a.playbackRate=rate;a.play().catch(()=>{})}catch(e){}
+}
 function sfx(name,vol=1,rate=1){
  if(!sndOn||!audioReady||!SND_FILES.includes(name))return;
+ if(name=='zombi_golpe'||name=='zombi_muerte')return sfxCombat(name,vol,rate);
  const free=p=>p.el.paused||p.el.ended;
  let p=players.find(p=>p.name==name&&free(p));
  if(!p&&players.length<MAX_SFX){p={el:new Audio(),name:''};players.push(p)}
@@ -1414,7 +1427,7 @@ requestAnimationFrame(loop);
 
 // ===== Pausar el audio al salir de la app =====
 const allLoops=()=>[loopExt,loopNight,loopInt,loopMus,loopPursuit,loopHorde1,loopHorde2];
-const stopAudio=()=>{for(const a of allLoops())a.pause();for(const p of players)p.el.pause();if(wxCtx&&wxCtx.state==='running')wxCtx.suspend().catch(()=>{})};
+const stopAudio=()=>{for(const a of allLoops())a.pause();for(const p of players)p.el.pause();for(const a of HIT_POOL)a.pause();for(const a of DEATH_POOL)a.pause();if(wxCtx&&wxCtx.state==='running')wxCtx.suspend().catch(()=>{})};
 function resumeAudio(){
  if(!audioReady||document.hidden)return;
  if(sndOn){loopHorde1.play().catch(()=>{});loopHorde2.play().catch(()=>{})}
