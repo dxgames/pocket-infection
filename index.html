@@ -633,6 +633,58 @@ const MAX_SFX=20,players=[];
 // ambiental que toca; las demás esperan su turno.
 function ambEl(src){const a=new Audio();a.preload='none';a.loop=true;a.volume=0;a.dataset.src=src;return a}
 const loopExt=ambEl('assets/audio/ambiente/ambiente_ciudad_dia.mp3'),loopNight=ambEl('assets/audio/ambiente/ambiente_noche.mp3'),loopInt=ambEl('assets/audio/ambiente/ambiente_interior.mp3');
+// Recuperación ante MEDIA_ERR_NETWORK: un <audio> que entra en estado de
+// error NO se arregla llamando play() otra vez; hay que recargar el recurso
+// con load(). Sin esto la pista quedaba bloqueada en silencio para siempre
+// (detectado por Lumi en ForjaDev en las tres pistas de ambiente).
+// Reintentos con espera creciente (0.6→10 s, un solo temporizador por pista,
+// sin saturar la red), conservando la posición guardada. Solo se reintenta
+// la pista que toca sonar; una saliente que falla queda marcada y se
+// recupera al volver a ser la activa, sin competir por ancho de banda.
+const ambNet=new Map();
+function ambNetState(a){let s=ambNet.get(a);if(!s){s={pos:0,tries:0,timer:0,recovering:false,dirty:false};ambNet.set(a,s)}return s}
+function ambRecover(a){
+ const s=ambNetState(a);
+ if(s.recovering||s.timer||!ambOn||!audioReady||document.hidden||a!==ambActive)return;
+ const delay=Math.min(10000,600*Math.pow(2,s.tries));
+ s.timer=setTimeout(()=>{
+  s.timer=0;
+  if(!ambOn||!audioReady||document.hidden||a!==ambActive){s.dirty=true;return}
+  s.recovering=true;s.tries++;s.dirty=false;
+  const pos=s.pos>1?s.pos:0;
+  const restore=()=>{
+   if(pos>1&&isFinite(a.duration)&&a.duration>pos+.5){try{a.currentTime=pos}catch(e){}}
+   const request=a.play();if(request&&typeof request.catch==='function')request.catch(()=>{});
+  };
+  a.addEventListener('loadedmetadata',restore,{once:true});
+  try{a.pause()}catch(e){}
+  a.preload='auto';a.loop=true;
+  // Reasignar el mismo src + load() limpia el estado de error y vuelve a
+  // pedir el MP3. Sin cache-busting: la ruta exacta es la que sirve
+  // ForjaDev/Pages y un query podría romper su servidor de archivos.
+  a.src=a.dataset.src;
+  try{a.load()}catch(e){}
+  const request=a.play();if(request&&typeof request.catch==='function')request.catch(()=>{});
+  // Si ni error ni canplay llegan (red colgada), soltar el candado para
+  // que el watchdog pueda reintentar con la siguiente espera.
+  setTimeout(()=>{if(s.recovering&&a.readyState<3){s.recovering=false;if(a===ambActive)ambRecover(a)}},12000);
+ },delay);
+}
+for(const a of[loopExt,loopNight,loopInt]){
+ const s=ambNetState(a);
+ a.addEventListener('timeupdate',()=>{
+  if(a.currentTime>0)s.pos=a.currentTime;
+  // La espera solo se reinicia tras sonar bien un rato: si falla a los
+  // pocos segundos una y otra vez, los reintentos se espacian igual.
+  if(s.okSince&&performance.now()-s.okSince>8000){s.tries=0;s.okSince=0}
+ });
+ a.addEventListener('playing',()=>{s.recovering=false;s.dirty=false;if(!s.okSince)s.okSince=performance.now()});
+ a.addEventListener('canplay',()=>{s.recovering=false});
+ a.addEventListener('error',()=>{
+  s.recovering=false;s.dirty=true;s.okSince=0;
+  if(a===ambActive)ambRecover(a);
+ });
+}
 const loopMus=new Audio();
 const loopPursuit=new Audio('assets/audio/musica/persecucion.mp3');
 const MUS_DIA=['dia1','dia2','dia3'],MUS_NOCHE=['noche1','noche2','noche3'];
@@ -784,31 +836,42 @@ function ambUpdate(force){
  ambActive=nextAmbient;
  let ambReady=false;
  if(nextAmbient){
-  if(!nextAmbient.src)nextAmbient.src=nextAmbient.dataset.src;
-  nextAmbient.preload='auto';nextAmbient.loop=true;
-  if(nextAmbient.paused){const request=nextAmbient.play();if(request&&typeof request.catch==='function')request.catch(()=>{});}
-  ambReady=!nextAmbient.paused&&nextAmbient.readyState>=3;
+  const ns=ambNetState(nextAmbient);
+  if(nextAmbient.currentTime>0)ns.pos=nextAmbient.currentTime;
+  // Pista en error de red (o marcada por un fallo cuando era saliente):
+  // play() no la revive, va por la recuperación con load() y reintentos.
+  const netDead=!!nextAmbient.error||ns.dirty||(nextAmbient.src&&nextAmbient.networkState===3);
+  if(netDead)ambRecover(nextAmbient);
+  else{
+   if(!nextAmbient.src)nextAmbient.src=nextAmbient.dataset.src;
+   nextAmbient.preload='auto';nextAmbient.loop=true;
+   if(nextAmbient.paused){const request=nextAmbient.play();if(request&&typeof request.catch==='function')request.catch(()=>{});}
+  }
+  ambReady=!nextAmbient.error&&!nextAmbient.paused&&nextAmbient.readyState>=3;
   // Watchdog anti-corte: si la pista activa deja de avanzar (pausada por
   // el navegador, ended pese al loop, o congelada sin datos), recuperarla
   // sola sin esperar a que el jugador toque nada.
   const w=ambUpdate._watch||(ambUpdate._watch={a:null,t:0,at:nowMs});
   if(force||w.a!==nextAmbient||nextAmbient.currentTime>w.t+.05||nextAmbient.currentTime<w.t-1){w.a=nextAmbient;w.t=nextAmbient.currentTime;w.at=nowMs}
   else if(nowMs-w.at>3000){
-   if(nextAmbient.paused||nextAmbient.ended){const request=nextAmbient.play();if(request&&typeof request.catch==='function')request.catch(()=>{});w.at=nowMs}
+   if(netDead){ambRecover(nextAmbient);w.at=nowMs}
+   else if(nextAmbient.paused||nextAmbient.ended){const request=nextAmbient.play();if(request&&typeof request.catch==='function')request.catch(()=>{});w.at=nowMs}
    else if(nowMs-w.at>7000){
-    // Congelada con datos insuficientes: recargar conservando posición.
-    const pos=nextAmbient.currentTime;
-    const seekBack=()=>{try{nextAmbient.currentTime=pos}catch(e){}};
-    nextAmbient.addEventListener('loadedmetadata',seekBack,{once:true});
-    try{nextAmbient.load()}catch(e){}
-    const request=nextAmbient.play();if(request&&typeof request.catch==='function')request.catch(()=>{});
-    w.t=pos;w.at=nowMs;
+    // Congelada con datos insuficientes: misma recuperación con load(),
+    // conservando posición y con reintentos espaciados.
+    ns.dirty=true;ambRecover(nextAmbient);
+    w.t=nextAmbient.currentTime;w.at=nowMs;
    }
   }
  }
  for(const a of[loopExt,loopNight,loopInt]){
   if(a===nextAmbient)target(a,ins?.27:.65);
-  else if(!ambOn||ambReady){target(a,0);if(a.volume<.008&&!a.paused){a.preload='none';a.pause()}}
+  else if(!ambOn||ambReady){
+   target(a,0);
+   // Solo pausar: cambiar preload a 'none' con el MP3 a medio descargar
+   // aborta la petición y deja la pista en MEDIA_ERR_NETWORK.
+   if(a.volume<.008&&!a.paused)a.pause();
+  }
   // Si la entrante aún carga, la saliente conserva su volumen: sin corte.
  }
 
