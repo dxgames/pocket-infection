@@ -630,13 +630,50 @@ const VOL={paso_exterior:.5,paso_interior:.55,golpe_aire:.5,golpe_impacto:.9,dis
 // general. Nunca esperan a que termine un gemido ni comparten reproductor
 // con él: cada zombi golpeado/muerto suena al instante, aunque haya varios
 // a la vez (rotación de 8 canales por sonido, sin cola).
-const HIT_POOL=Array.from({length:8},()=>{const a=new Audio('assets/audio/sonidos/zombi_golpe.mp3');a.preload='auto';a.load();return a});
-const DEATH_POOL=Array.from({length:8},()=>{const a=new Audio('assets/audio/sonidos/zombi_muerte.mp3');a.preload='auto';a.load();return a});
-let hitIdx=0,deathIdx=0;
+// ===== Web Audio API para golpe y muerte de zombi (latencia cero, sin cola) =====
+const COMBAT_SFX=['zombi_golpe','zombi_muerte'];
+const combatBufs={};
+const HIT_POOL=Array.from({length:8},()=>{const a=new Audio('assets/audio/sonidos/zombi_golpe.mp3');a.preload='auto';return a});
+const DEATH_POOL=Array.from({length:8},()=>{const a=new Audio('assets/audio/sonidos/zombi_muerte.mp3');a.preload='auto';return a});
+let hitIdx=0,deathIdx=0,combatLoading=false;
+async function loadCombatBuffers(){
+ if(combatLoading)return;
+ if(!wxCtx)initWeatherAudio();
+ if(!wxCtx)return;
+ combatLoading=true;
+ for(const name of COMBAT_SFX){
+  if(combatBufs[name])continue;
+  try{
+   const res=await fetch('assets/audio/sonidos/'+name+'.mp3');
+   if(!res.ok)continue;
+   const arr=await res.arrayBuffer();
+   combatBufs[name]=await wxCtx.decodeAudioData(arr);
+  }catch(e){}
+ }
+}
 function sfxCombat(name,vol=1,rate=1){
+ if(!sndOn)return;
+ const v=Math.min(1,(VOL[name]??1)*vol);
+ // Prioridad 1: Web Audio API (mezcla por software, polifonía ilimitada, no compite con gemidos ni horda)
+ const buf=combatBufs[name];
+ if(wxCtx&&buf){
+  if(wxCtx.state==='suspended')wxCtx.resume().catch(()=>{});
+  try{
+   const src=wxCtx.createBufferSource();
+   src.buffer=buf;
+   src.playbackRate.value=rate;
+   const gn=wxCtx.createGain();
+   gn.gain.value=v;
+   src.connect(gn);
+   gn.connect(wxCtx.destination);
+   src.start(0);
+   return;
+  }catch(e){}
+ }
+ // Fallback HTML5 Audio si fetch/decodeAudioData falla (ej. abriendo el archivo como file://)
  const pool=name=='zombi_golpe'?HIT_POOL:DEATH_POOL;
  const a=name=='zombi_golpe'?pool[hitIdx++%pool.length]:pool[deathIdx++%pool.length];
- try{a.pause();a.currentTime=0;a.volume=Math.min(1,(VOL[name]??.8)*vol);a.playbackRate=rate;a.play().catch(()=>{})}catch(e){}
+ try{a.pause();a.currentTime=0;a.volume=v;a.playbackRate=rate;a.play().catch(()=>{})}catch(e){}
 }
 function sfx(name,vol=1,rate=1){
  if(!sndOn||!audioReady||!SND_FILES.includes(name))return;
@@ -661,6 +698,7 @@ function alertZ(z,secs=5,call=true){
 }
 function audioInit(){
  initWeatherAudio();
+ loadCombatBuffers();
  if(wxCtx&&wxCtx.state==='suspended')wxCtx.resume().catch(()=>{});
  if(audioReady)return;audioReady=true;
  loopHorde1.play().catch(()=>{});loopHorde2.play().catch(()=>{});loopPursuit.play().catch(()=>{});
