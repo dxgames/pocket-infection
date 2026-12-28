@@ -1,0 +1,29 @@
+name: Extract ZIP
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '*.zip'
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extraer ZIP en la raiz
+        run: |
+          set -eux
+          rm -rf /tmp/x && mkdir -p /tmp/x
+          unzip -o pocket-infection-main_1_rnra.zip -d /tmp/x
+          test -f /tmp/x/pocket-infection-main/index.html
+          count=$(find /tmp/x/pocket-infection-main -type f | wc -l)
+          echo "Archivos: $count"
+          test "$count" -eq 50
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a /tmp/x/pocket-infection-main/. .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Actualizar Pocket Infection desde ZIP (50 archivos)"
+          git push
