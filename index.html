@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <link rel="icon" type="image/png" href="icono.png">
-<title>Project Pocket Infection 2D — Remastered</title>
-<meta name="claude:search" content="Juego de supervivencia zombi visto desde arriba, inspirado en Project Zomboid. Se explora una ciudad grande, se registran casas y se gestionan salud, hambre, sed e infección.">
+<title>Project Pocket Infection 2D</title>
 <style>
 :root{color-scheme:dark;--bg:#161b18;--ink:#efe9d6;--pan:#232b26ec;--hi:#e2ad3b;--line:#8a947c}
 *{margin:0;padding:0;box-sizing:border-box;user-select:none;-webkit-user-select:none;touch-action:none}
@@ -37,9 +36,7 @@ h1{color:var(--hi);margin-bottom:8px;font-size:23px;letter-spacing:.3px}p{line-h
 #joy i{position:absolute;width:44px;height:44px;left:74px;top:74px;margin:-48px 0 0 -48px;background:radial-gradient(circle,#fff9,#d8a235cc);box-shadow:0 2px 8px #0008}
 
 /* ===== Menú Principal Cinemático y Paneles ===== */
-#menu-screen{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:calc(28px + env(safe-area-inset-top,0px)) 20px calc(22px + env(safe-area-inset-bottom,0px));background:radial-gradient(ellipse at 50% 35%,rgba(28,38,32,0.45) 0%,rgba(10,13,12,0.88) 72%,rgba(5,7,7,0.97) 100%);backdrop-filter:blur(2px);overflow:auto;touch-action:pan-y}
-#menu-screen::before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,0.14) 0px,rgba(0,0,0,0.14) 1px,transparent 1px,transparent 3px);z-index:0;opacity:.35}
-#menu-screen::after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 20% 80%,rgba(180,45,35,0.14),transparent 42%),radial-gradient(circle at 80% 20%,rgba(226,173,59,0.10),transparent 40%);z-index:0}
+#menu-screen{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:calc(28px + env(safe-area-inset-top,0px)) 20px calc(22px + env(safe-area-inset-bottom,0px));background:radial-gradient(circle at 20% 80%,rgba(180,45,35,0.14),transparent 42%),radial-gradient(circle at 80% 20%,rgba(226,173,59,0.10),transparent 40%),repeating-linear-gradient(0deg,rgba(0,0,0,0.05) 0px,rgba(0,0,0,0.05) 1px,transparent 1px,transparent 3px),radial-gradient(ellipse at 50% 35%,rgba(28,38,32,0.45) 0%,rgba(10,13,12,0.88) 72%,rgba(5,7,7,0.97) 100%);overflow:auto;touch-action:pan-y}
 .menu-inner{position:relative;z-index:1;width:100%;max-width:440px;display:flex;flex-direction:column;align-items:center;text-align:center;margin:auto 0}
 .menu-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:99px;background:rgba(212,91,74,0.16);border:1px solid rgba(212,91,74,0.45);color:#f3a89b;font-size:10px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;margin-bottom:14px;box-shadow:0 0 18px rgba(212,91,74,0.2)}
 .menu-badge i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#ff5a43;box-shadow:0 0 8px #ff5a43;animation:pulseDot 1.6s infinite}
@@ -47,7 +44,7 @@ h1{color:var(--hi);margin-bottom:8px;font-size:23px;letter-spacing:.3px}p{line-h
 .menu-title{font-family:"Trebuchet MS","Arial Black",sans-serif;font-weight:900;font-size:clamp(30px,8vw,44px);line-height:1.02;letter-spacing:1.5px;text-transform:uppercase;color:#f5efe0;text-shadow:0 4px 20px rgba(0,0,0,0.85),0 0 32px rgba(226,173,59,0.22);margin-bottom:6px}
 .menu-title span{display:block;font-size:clamp(20px,5.5vw,28px);color:#e2ad3b;letter-spacing:4px;margin-top:2px;text-shadow:0 2px 14px rgba(226,173,59,0.35)}
 .menu-sub{font-size:12px;color:#aeb5a7;letter-spacing:.6px;max-width:320px;line-height:1.4;margin-bottom:26px}
-.menu-card{width:100%;background:linear-gradient(160deg,rgba(26,33,29,0.92),rgba(13,17,15,0.95));border:1px solid rgba(226,173,59,0.35);border-radius:16px;padding:18px 16px;box-shadow:0 20px 50px rgba(0,0,0,0.72),inset 0 1px 0 rgba(255,255,255,0.08);backdrop-filter:blur(10px);text-align:left}
+.menu-card{width:100%;background:linear-gradient(160deg,rgba(26,33,29,0.92),rgba(13,17,15,0.95));border:1px solid rgba(226,173,59,0.35);border-radius:16px;padding:18px 16px;box-shadow:0 20px 50px rgba(0,0,0,0.72),inset 0 1px 0 rgba(255,255,255,0.08);text-align:left}
 .menu-actions{display:flex;flex-direction:column;gap:10px;width:100%}
 .m-btn{position:relative;display:flex;align-items:center;justify-content:space-between;width:100%;padding:13px 16px;border-radius:11px;border:1px solid rgba(138,148,124,0.45);background:linear-gradient(180deg,rgba(46,56,49,0.92),rgba(26,33,29,0.96));color:#f1ebdc;font-weight:700;font-size:14px;letter-spacing:.4px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,0.42);transition:transform .1s ease,border-color .15s ease,box-shadow .15s ease}
 .m-btn:active{transform:scale(.97)}
@@ -75,14 +72,31 @@ h1{color:var(--hi);margin-bottom:8px;font-size:23px;letter-spacing:.3px}p{line-h
 .controls-box b{color:#e2ad3b}
 .menu-footer{position:relative;z-index:1;width:100%;max-width:440px;display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#7f877b;letter-spacing:.8px;text-transform:uppercase;padding-top:14px}
 .menu-footer b{color:#b9c0b2}
-#menu-bg-embers{position:fixed;inset:0;pointer-events:none;z-index:0}
+#menu-bg-embers{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 
+#start-screen{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;background:radial-gradient(ellipse at 50% 35%,#243128 0%,#101613 65%,#070908 100%);transition:opacity .7s ease}
+#start-screen.fade{opacity:0;pointer-events:none}
+#start-btn{font-size:20px;font-weight:900;letter-spacing:2px;text-transform:uppercase;padding:16px 54px;border-radius:14px;border:2px solid var(--hi);color:#141a16;background:linear-gradient(180deg,#f0c75e,#d8a235);box-shadow:0 10px 30px #000a}
+html,body{position:fixed;inset:0;width:100%;overscroll-behavior:none}
+#menu-screen{justify-content:flex-start;overflow:hidden;height:100dvh;touch-action:none}
+.menu-scroll,.menu-scroll *,#panel,.p *{touch-action:pan-y}
+.menu-inner{margin:0 auto;flex:1;min-height:0;max-height:100%;justify-content:center}
+.menu-badge,.menu-title,.menu-sub,.save-preview,.menu-section-title,.menu-section-desc{flex:none}
+.menu-card{display:flex;flex-direction:column;min-height:0;flex:0 1 auto}
+.menu-scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;min-height:0;padding:2px 6px 2px 2px;scrollbar-width:thin;scrollbar-color:rgba(226,173,59,.55) transparent}
+.menu-scroll::-webkit-scrollbar{width:5px}
+.menu-scroll::-webkit-scrollbar-thumb{background:rgba(226,173,59,.55);border-radius:99px}
+.menu-scroll::-webkit-scrollbar-track{background:transparent}
+.menu-footer{margin-top:10px;flex:none}
+.p{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+@media(max-height:500px){#menu-screen{padding-top:10px;padding-bottom:10px}.menu-badge{margin-bottom:6px}.menu-title{font-size:26px}.menu-title span{font-size:17px}.menu-sub{margin-bottom:10px}.menu-card{padding:12px}.menu-footer{padding-top:8px}}
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
 <canvas id="menu-bg-embers"></canvas>
 <div id="menu-screen" hidden></div>
+<div id="start-screen"><div class="menu-badge"><i></i> Zona en cuarentena</div><div class="menu-title">Project Pocket<span>Infection</span></div><button id="start-btn">Iniciar</button><div class="menu-sub">Se recomienda jugar en horizontal</div></div>
 <div id="joy" hidden><i></i></div>
 <div id="hud"></div>
 <div id="msg"></div>
@@ -98,7 +112,7 @@ h1{color:var(--hi);margin-bottom:8px;font-size:23px;letter-spacing:.3px}p{line-h
 <button id="mapx">Cerrar</button></div>
 <script>
 const $=id=>document.getElementById(id),cv=$('c'),g=cv.getContext('2d', { alpha: false });
-const N=320,NH=896,T=24,KEY='ppi_save4'; // mapa 320x320; mas alla del limite no se genera nada (NH solo guarda pisos superiores)
+const N=320,NH=896,T=24,KEY='ppi_save4';
 const IT={
  pan:['Pan','food',25],lata:['Lata de comida','food',40],
  agua:['Botella de agua','drink',45],refresco:['Refresco','drink',25],
@@ -122,7 +136,6 @@ const FIXED_DT = 1 / 60;
 const EQUIP=id=>['w','armor','pack'].includes(IT[id][1]);
 const PACK_ID={9:'mochila_peq',14:'mochila_med',20:'mochila',50:'mochila_mil'};
 const packId=()=>PACK_ID[P.pack]||'mochila';
-// Al salir mochila en loot: pequeña muy alta, mediana baja, grande muy baja. Militar: nunca aquí.
 const rollPack=()=>{const r=Math.random();return r<.85?'mochila_peq':r<.97?'mochila_med':'mochila'};
 const resolveLoot=id=>id=='mochila'?rollPack():id;
 const newDur=id=>EQUIP(id)?ri2(35,100):null;
@@ -135,7 +148,6 @@ function wear(slot,amt){
 let fx=[],decals=[],shake=0,flash=0;
 
 // ===== Clima Dinámico (Lluvia, Tormenta, Relámpagos) =====
-// weather.type: 'clear' | 'rain' | 'storm'
 let weather={type:'clear',intensity:0,target:0,timer:140,nextLightning:8,lightningFlash:0,bolts:[],pendingThunders:[]};
 let rainDrops=[],rainSplashes=[];
 const WEATHER_LABEL={clear:'Despejado',rain:'Lluvia',storm:'Tormenta'};
@@ -143,7 +155,6 @@ const WEATHER_LABEL={clear:'Despejado',rain:'Lluvia',storm:'Tormenta'};
 function rollNextWeather(){
  const r=Math.random();
  if(weather.type=='clear'){
-  // Baja probabilidad de lluvia (~20%) y aún menor de tormenta (~8%)
   if(r<.08){
    weather.type='storm';weather.target=1;weather.timer=65+Math.random()*55;weather.nextLightning=3+Math.random()*6;
    if(state=='play')say('⛈ Se aproxima una tormenta eléctrica.');
@@ -161,7 +172,7 @@ function rollNextWeather(){
    weather.type='clear';weather.target=0;weather.timer=130+Math.random()*100;
    if(state=='play')say('☀ La lluvia empieza a despejar.');
   }
- }else{ // storm
+ }else{
   if(r<.45){
    weather.type='rain';weather.target=.6;weather.timer=60+Math.random()*50;
    if(state=='play')say('🌧 La tormenta cede a lluvia ligera.');
@@ -175,7 +186,6 @@ function rollNextWeather(){
 function triggerLightning(){
  weather.lightningFlash=0.85+Math.random()*0.15;
  shake=Math.max(shake,3.2);
- // Generar uno o dos rayos visuales tipo zig-zag en pantalla
  weather.bolts=[];
  const nBolts=Math.random()<.3?2:1;
  for(let b=0;b<nBolts;b++){
@@ -191,7 +201,6 @@ function triggerLightning(){
   }
   weather.bolts.push({segs,life:0.22+Math.random()*0.12,t:0});
  }
- // Retraso realista para el trueno (0.3s a 1.8s)
  const delay=0.3+Math.random()*1.5;
  const power=0.6+Math.random()*0.4;
  weather.pendingThunders.push({delay,power});
@@ -200,19 +209,16 @@ function triggerLightning(){
 function updateWeather(dt){
  weather.timer-=dt;
  if(weather.timer<=0)rollNextWeather();
- // Transición suave de intensidad de lluvia
  const speed=weather.target>weather.intensity?0.12:0.08;
  weather.intensity+=(weather.target-weather.intensity)*Math.min(1,dt*speed*3);
  if(Math.abs(weather.intensity-weather.target)<0.005)weather.intensity=weather.target;
 
- // Destello y rayos
  weather.lightningFlash=Math.max(0,weather.lightningFlash-dt*2.4);
  for(let i=weather.bolts.length-1;i>=0;i--){
   weather.bolts[i].t+=dt;
   if(weather.bolts[i].t>=weather.bolts[i].life)weather.bolts.splice(i,1);
  }
 
- // Truenos pendientes
  for(let i=weather.pendingThunders.length-1;i>=0;i--){
   const pt=weather.pendingThunders[i];
   pt.delay-=dt;
@@ -222,7 +228,6 @@ function updateWeather(dt){
   }
  }
 
- // Relámpagos aleatorios solo durante tormenta
  if(weather.type=='storm'&&weather.intensity>0.55){
   weather.nextLightning-=dt;
   if(weather.nextLightning<=0){
@@ -231,7 +236,6 @@ function updateWeather(dt){
   }
  }
 
- // Gotas de lluvia en pantalla (solo visibles si no estás bajo techo o con menor densidad)
  const insideNow=state=='play'&&playerInside();
  const maxDrops=insideNow?0:Math.floor((weather.type=='storm'?160:95)*weather.intensity);
  while(rainDrops.length<maxDrops){
@@ -249,7 +253,6 @@ function updateWeather(dt){
   const d=rainDrops[i];
   d.x+=d.dx*dt;d.y+=d.v*dt;
   if(d.y>H){
-   // Pequeña salpicadura al impactar el suelo
    if(!insideNow&&Math.random()<.28&&rainSplashes.length<60){
     rainSplashes.push({x:d.x,y:H*Math.random()*0.95+H*0.05,r:1,life:0.22,t:0});
    }
@@ -266,12 +269,10 @@ function updateWeather(dt){
 
 function drawWeather(){
  const ins=playerInside();
- // Ambiente gris/azulado al llover o haber tormenta
  if(weather.intensity>0.01&&!ins){
   const tint=weather.type=='storm'?0.28:0.16;
   box(0,0,W,H,`rgba(18,26,38,${tint*weather.intensity})`);
  }
- // Gotas y salpicaduras (solo en exterior)
  if(!ins&&weather.intensity>0.01){
   g.save();
   g.strokeStyle=weather.type=='storm'?`rgba(200,220,245,${0.38*weather.intensity})`:`rgba(195,215,235,${0.28*weather.intensity})`;
@@ -294,7 +295,6 @@ function drawWeather(){
   }
   g.restore();
  }
- // Relámpagos: destello global + rayos en zig-zag
  if(weather.lightningFlash>0.01){
   const fl=ins?weather.lightningFlash*0.28:weather.lightningFlash*0.62;
   box(0,0,W,H,`rgba(225,240,255,${fl})`);
@@ -320,7 +320,6 @@ function drawWeather(){
 
 // ===== Síntesis Web Audio para Lluvia y Truenos =====
 let wxCtx=null,rainGain=null,rainFilter=null,rainSrc=null,wxNoiseBuf=null;
-// Cuatro buses de mezcla independientes: música, ambiente, efectos y mobs.
 const audioBuses={music:null,ambience:null,sfx:null,mobs:null};
 const audioElementNodes=new WeakMap();
 function initAudioBuses(){
@@ -330,9 +329,6 @@ function initAudioBuses(){
   const gain=wxCtx.createGain();gain.gain.value=1;gain.connect(wxCtx.destination);audioBuses[name]=gain;
  }
 }
-// Los MP3 se reproducen mediante HTMLAudio nativo. No se conectan al
-// AudioContext compartido: así una suspensión del contexto de lluvia/truenos
-// nunca puede silenciar música, ambiente, efectos ni voces.
 function routeAudio(el,bus='sfx'){ return el; }
 function initWeatherAudio(){
  if(wxCtx)return;
@@ -341,14 +337,12 @@ function initWeatherAudio(){
  try{
   wxCtx=new AC();
   initAudioBuses();
-  // Buffer de ruido blanco/rosa de 2 segundos reutilizable
   const sr=wxCtx.sampleRate,len=sr*2;
   wxNoiseBuf=wxCtx.createBuffer(1,len,sr);
   const data=wxNoiseBuf.getChannelData(0);
   let lastOut=0;
   for(let i=0;i<len;i++){
    const white=Math.random()*2-1;
-   // Ruido ligeramente rosa/suave
    data[i]=(lastOut+(0.04*white))/1.04;
    lastOut=data[i];
    data[i]*=3.2;
@@ -421,7 +415,7 @@ const inside=(h,x,y)=>x>=h.x*T&&y>=h.y*T&&x<(h.x+h.w)*T&&y<(h.y+h.h)*T;
 
 let links;
 const stairY=h=>h.floor?h.y+h.h-2:h.y+1;
-function room(h,hasUp){
+function roomGen(h,hasUp){
  const {x,y,w,h:t,type,floor,floors}=h,small=w<8,m=x+(w>>1),wy=y+t-(type=='casa'?4:5);
  for(let j=0;j<t;j++)for(let i=0;i<w;i++)set(x+i,y+j,!i||!j||i==w-1||j==t-1?3:4);
  if(!small||type=='casa'){
@@ -536,6 +530,114 @@ function room(h,hasUp){
   set(pickTile[0],pickTile[1],f)}
  despejar();
 }
+// ===== Validación de generación =====
+let roomRetries=0,roomFallbacks=0;
+function validRoom(h,hasUp,core){
+ const {x,y,w,h:t,type,floor,floors}=h,m=x+(w>>1),wy=y+t-4;
+ if(hasUp&&get(x+1,stairY(h))!=22)return false;
+ if(floor&&get(x+1,y+1)!=23)return false;
+ if(get(x+w-2,y+t-2)!=18||get(x+w-3,y+t-2)!=20)return false;
+ if(w>=11&&get(m+1,y+t-2)!=19)return false;
+ const seen=new Set(),q=[];
+ const push=(i,j)=>{if(!seen.has(j*N+i)){seen.add(j*N+i);q.push([i,j])}};
+ let entry=false;
+ for(let j=y;j<y+t;j++)for(let i=x;i<x+w;i++){
+  const v=get(i,j);
+  if(!floor&&(v==5||v==6)&&(i==x||j==y||i==x+w-1||j==y+t-1)){
+   push(i,j);
+   if([[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>{const nx=i+a,ny=j+b;
+    return (nx<x||ny<y||nx>=x+w||ny>=y+t)&&!solid(get(nx,ny))}))entry=true;
+  }
+ }
+ if(!floor&&!entry)return false;
+ if(floor){if(get(x+2,y+1)!=4)return false;push(x+2,y+1)}
+ while(q.length){const[i,j]=q.pop();
+  for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=i+a,ny=j+b;
+   if(nx<x||ny<y||nx>=x+w||ny>=y+t||seen.has(ny*N+nx))continue;
+   const v=get(nx,ny);if(v!=4&&v!=5&&v!=6)continue;push(nx,ny);}}
+ const adj=(i,j)=>[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>seen.has((j+b)*N+i+a));
+ const beds=[];
+ for(let j=y;j<y+t;j++)for(let i=x;i<x+w;i++){
+  const v=get(i,j);
+  if(v==4&&!seen.has(j*N+i))return false;
+  if(v==7&&!adj(i,j))return false;
+  if(v>=10&&v<=23&&!adj(i,j))return false;
+  if(v==10)beds.push([i,j]);
+ }
+ if(core)return true;
+ if(type=='casa'){
+  const recs=floor?[[x+1,y+1,m-1,y+t-1],[m+1,y+1,x+w-1,wy]]:floors>1?[]:[[m+1,y+1,x+w-1,wy]];
+  if(beds.length!=recs.length)return false;
+  for(const r of recs)
+   if(beds.filter(([i,j])=>i>=r[0]&&j>=r[1]&&i<r[2]&&j<r[3]).length!=1)return false;
+ }else if(beds.length!=(type=='apartamentos'?2:type=='hospital'?3:0))return false;
+ return true;
+}
+function roomFallback(h,hasUp){
+ const {x,y,w,h:t,type,floor,floors}=h,small=w<8,m=x+(w>>1),wy=y+t-(type=='casa'?4:5);
+ for(let j=0;j<t;j++)for(let i=0;i<w;i++)set(x+i,y+j,!i||!j||i==w-1||j==t-1?3:4);
+ if(!small||type=='casa'){
+  for(let j=1;j<t-1;j++)set(m,y+j,3);
+  set(m,y+2,5);
+  for(let i=m+1;i<x+w-1;i++)set(i,wy,3);
+  set(m+2,wy,5);
+ }
+ if(!floor){set(x+2,y+t-1,5);set(x+w-3,y,5)}
+ const put=(i,j,f)=>{if(get(i,j)==4)set(i,j,f)};
+ if(!small||type=='casa'){put(x+w-2,y+t-2,18);put(x+w-3,y+t-2,20);if(w>=11)put(m+1,y+t-2,19)}
+ if(floor){set(x+1,y+1,23);set(x+2,y+1,4)}
+ if(hasUp)set(x+1,stairY(h),22);
+ if(hasUp)set(x+2,stairY(h),4);
+ const nearDoor=(i,j)=>{for(let b=j-1;b<=j+1;b++)for(let a=i-1;a<=i+1;a++){
+  const v=get(a,b);if(v==5||v==6||v==22||v==23)return true}return false};
+ const doors=[];
+ for(let j=y;j<y+t;j++)for(let i=x;i<x+w;i++){const v=get(i,j);if(v==5||v==6||v==22||v==23)doors.push([i,j])}
+ const cand=zone=>{
+  const list=[];
+  for(let j=y+1;j<y+t-1;j++)for(let i=x+1;i<x+w-1;i++){
+   if(get(i,j)!=4||nearDoor(i,j)||(i>m&&j>y+t-5))continue;
+   if(zone&&(i<zone[0]||j<zone[1]||i>=zone[2]||j>=zone[3]))continue;
+   const wall=[get(i+1,j),get(i-1,j),get(i,j+1),get(i,j-1)].includes(3)?0:1;
+   const dist=Math.min(...doors.map(([a,b])=>Math.abs(a-i)+Math.abs(b-j)));
+   list.push([wall,-dist,j,i]);
+  }
+  return list.sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2]||a[3]-b[3]).map(c=>[c[3],c[2]]);
+ };
+ const place=(f,zone)=>{
+  for(const[i,j]of cand(zone)){
+   if(f==7&&[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>get(i+a,j+b)==7))continue;
+   set(i,j,f);
+   if(validRoom(h,hasUp,true))return true;
+   set(i,j,4);
+  }
+  return false;
+ };
+ if(type=='casa'){
+  const recs=floor?[[x+1,y+1,m-1,y+t-1],[m+1,y+1,x+w-1,y+t-4]]:floors>1?[]:[[m+1,y+1,x+w-1,y+t-4]];
+  for(const r of recs)place(10,r);
+ }else for(let n=type=='apartamentos'?2:type=='hospital'?3:0;n;n--)place(10);
+ for(let n=0;n<4;n++)place(7);
+ const list=type=='casa'?(floor?[16,17,16]:floors>1?[12,13,11,17,14,15,16]:[12,13,14,15,11,17,16])
+  :type=='apartamentos'?[11,12,13,14,15,16,17]:type=='hospital'?[21,16,16,17,11]:[21,16,16,16,16,16,17,11];
+ for(const f of list)place(f);
+}
+function room(h,hasUp){
+ const snap=[];
+ for(let j=h.y;j<h.y+h.h;j++)for(let i=h.x;i<h.x+h.w;i++)snap.push(get(i,j));
+ const restore=()=>{let k=0;
+  for(let j=h.y;j<h.y+h.h;j++)for(let i=h.x;i<h.x+h.w;i++)set(i,j,snap[k++])};
+ const seedBefore=seed;
+ roomGen(h,hasUp);
+ if(validRoom(h,hasUp))return;
+ const seedAfter=seed;
+ for(let intento=1;intento<50;intento++){
+  restore();roomRetries++;
+  seed=((Math.imul(seedBefore^(h.x*7349+h.y*9151+h.floor*131),2654435761)+intento*99991)>>>0)%2147483646+1;
+  roomGen(h,hasUp);
+  if(validRoom(h,hasUp)){seed=seedAfter;return}
+ }
+ restore();roomFallbacks++;roomFallback(h,hasUp);seed=seedAfter;
+}
 let slot,midX,midY,rowX,rowY;
 const pick=a=>a[ri(0,a.length-1)];
 function cuts(mid,row){
@@ -577,7 +679,7 @@ function building(type,x,y,sw,sh,big,color){
  }
 }
 function gen(){
- map=new Uint8Array(N*NH);houses=[];links=new Map();slot=0;decals=[];fx=[];
+ map=new Uint8Array(N*NH);houses=[];links=new Map();slot=0;decals=[];fx=[];roomRetries=0;roomFallbacks=0;
  midX=new Set();midY=new Set();rowX=new Set();rowY=new Set();
  const xs=cuts(midX,rowX),ys=cuts(midY,rowY);
  for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(rowX.has(x)||rowY.has(y))set(x,y,1);
@@ -625,22 +727,10 @@ let sndOn=true,mobOn=true,musOn=true,ambOn=true;
 try{sndOn=localStorage.getItem('ppi_sonido')!='0';mobOn=localStorage.getItem('ppi_mobs')!='0';musOn=localStorage.getItem('ppi_musica')!='0';ambOn=localStorage.getItem('ppi_ambiente')!='0'}catch(e){}
 const SND_FILES=['paso_exterior','paso_interior','golpe_aire','golpe_impacto','disparo','sin_balas','dano_jugador','mordida','gemido_1','gemido_2','gemido_3','gemido_4','gemido_5','zombie_call','zombi_ataque','zombi_golpe','zombi_muerte','puerta_abrir','puerta_cerrar','puerta_golpe','puerta_forzada','loot','loot_nada','equipar','comer','beber','curar','cargar_balas','romper','mochila','ui_click','dormir','escalera','muerte','noche'];
 const MAX_SFX=20,players=[];
-// Ambiente continuo: cada pista se crea SIN src y con preload='none'.
-// Antes las tres precargaban a la vez (preload='auto') junto a música,
-// persecución y hordas en pausa: se robaban el ancho de banda entre sí y
-// la pista activa se quedaba sin datos a los pocos segundos (se cortaba,
-// paused=false pero currentTime congelado). Ahora solo descarga la pista
-// ambiental que toca; las demás esperan su turno.
+// ===== Ambiente continuo =====
 function ambEl(src){const a=new Audio();a.preload='none';a.loop=true;a.volume=0;a.dataset.src=src;return a}
 const loopExt=ambEl('assets/audio/ambiente/ambiente_ciudad_dia.mp3'),loopNight=ambEl('assets/audio/ambiente/ambiente_noche.mp3'),loopInt=ambEl('assets/audio/ambiente/ambiente_interior.mp3');
-// Recuperación ante MEDIA_ERR_NETWORK: un <audio> que entra en estado de
-// error NO se arregla llamando play() otra vez; hay que recargar el recurso
-// con load(). Sin esto la pista quedaba bloqueada en silencio para siempre
-// (detectado por Lumi en ForjaDev en las tres pistas de ambiente).
-// Reintentos con espera creciente (0.6→10 s, un solo temporizador por pista,
-// sin saturar la red), conservando la posición guardada. Solo se reintenta
-// la pista que toca sonar; una saliente que falla queda marcada y se
-// recupera al volver a ser la activa, sin competir por ancho de banda.
+// ===== Recuperación de ambiente: recargar con load(), no solo play() =====
 const ambNet=new Map();
 function ambNetState(a){let s=ambNet.get(a);if(!s){s={pos:0,tries:0,timer:0,recovering:false,dirty:false};ambNet.set(a,s)}return s}
 function ambRecover(a){
@@ -659,14 +749,9 @@ function ambRecover(a){
   a.addEventListener('loadedmetadata',restore,{once:true});
   try{a.pause()}catch(e){}
   a.preload='auto';a.loop=true;
-  // Reasignar el mismo src + load() limpia el estado de error y vuelve a
-  // pedir el MP3. Sin cache-busting: la ruta exacta es la que sirve
-  // ForjaDev/Pages y un query podría romper su servidor de archivos.
   a.src=a.dataset.src;
   try{a.load()}catch(e){}
   const request=a.play();if(request&&typeof request.catch==='function')request.catch(()=>{});
-  // Si ni error ni canplay llegan (red colgada), soltar el candado para
-  // que el watchdog pueda reintentar con la siguiente espera.
   setTimeout(()=>{if(s.recovering&&a.readyState<3){s.recovering=false;if(a===ambActive)ambRecover(a)}},12000);
  },delay);
 }
@@ -674,8 +759,6 @@ for(const a of[loopExt,loopNight,loopInt]){
  const s=ambNetState(a);
  a.addEventListener('timeupdate',()=>{
   if(a.currentTime>0)s.pos=a.currentTime;
-  // La espera solo se reinicia tras sonar bien un rato: si falla a los
-  // pocos segundos una y otra vez, los reintentos se espacian igual.
   if(s.okSince&&performance.now()-s.okSince>8000){s.tries=0;s.okSince=0}
  });
  a.addEventListener('playing',()=>{s.recovering=false;s.dirty=false;if(!s.okSince)s.okSince=performance.now()});
@@ -696,9 +779,6 @@ function pickMusic(night){
  if(audioReady&&musOn)loopMus.play().catch(()=>{});
 }
 const loopHorde1=new Audio('assets/audio/sonidos/horda_1.mp3'),loopHorde2=new Audio('assets/audio/sonidos/horda_2.mp3');
-// Persecución y hordas también esperan sin precargar: están en pausa casi
-// siempre y su precarga competía con el ambiente activo. Al necesitarse,
-// play() dispara su carga igual que antes.
 for(const a of[loopHorde1,loopHorde2]){a.loop=true;a.preload='none';a.volume=0}
 loopMus.loop=true;loopMus.preload='auto';loopMus.volume=0;
 loopPursuit.loop=true;loopPursuit.preload='none';loopPursuit.volume=0;
@@ -707,12 +787,7 @@ const GEMIDOS=['gemido_1','gemido_2','gemido_3','gemido_4','gemido_5'];
 const MOB_SFX=['gemido_1','gemido_2','gemido_3','gemido_4','gemido_5','zombie_call','zombi_ataque','zombi_golpe','zombi_muerte','dano_jugador','muerte'];
 const ZOMBIE_HIT_SOUND=true;
 const VOL={paso_exterior:.5,paso_interior:.55,golpe_aire:.5,golpe_impacto:.9,disparo:1,sin_balas:.7,dano_jugador:.8,mordida:.9,gemido_1:.95,gemido_2:.95,gemido_3:.95,gemido_4:.9,gemido_5:.9,zombie_call:1,zombi_ataque:.9,zombi_golpe:1,zombi_muerte:1,puerta_abrir:.7,puerta_cerrar:.75,puerta_golpe:.9,puerta_forzada:1,loot:.8,loot_nada:.6,equipar:.7,comer:.75,beber:.75,curar:.7,cargar_balas:.85,romper:.9,mochila:.6,ui_click:.55,dormir:.7,escalera:.8,muerte:.9,noche:.7};
-// Golpe y muerte de zombi: canales propios precargados, fuera del pool
-// general. Nunca esperan a que termine un gemido ni comparten reproductor
-// con él: cada zombi golpeado/muerto suena al instante, aunque haya varios
-// a la vez (rotación de 8 canales por sonido, sin cola).
 // ===== Web Audio API para golpe y muerte de zombi (latencia cero, sin cola) =====
-// Corrección: canales directos independientes sin bloqueo por canal de gemidos
 
 const COMBAT_SFX=['zombi_golpe','zombi_muerte'];
 const combatBufs={};
@@ -737,7 +812,6 @@ async function loadCombatBuffers(){
 function sfxCombat(name,vol=1,rate=1){
  if(!mobOn)return;
  const v=Math.min(1,(VOL[name]??1)*vol);
- // Prioridad 1: Web Audio API (mezcla por software, polifonía ilimitada, no compite con gemidos ni horda)
  const buf=combatBufs[name];
  if(wxCtx&&buf){
   if(wxCtx.state==='suspended')wxCtx.resume().catch(()=>{});
@@ -754,7 +828,6 @@ function sfxCombat(name,vol=1,rate=1){
    return;
   }catch(e){}
  }
- // Fallback HTML5 Audio si fetch/decodeAudioData falla (ej. abriendo el archivo como file://)
  const pool=name=='zombi_golpe'?HIT_POOL:DEATH_POOL;
  const a=name=='zombi_golpe'?pool[hitIdx++%pool.length]:pool[deathIdx++%pool.length];
  try{routeAudio(a,'mobs');a.pause();a.currentTime=0;a.volume=v;a.playbackRate=rate;a.play().catch(()=>{})}catch(e){}
@@ -777,8 +850,7 @@ function sfx(name,vol=1,rate=1){
  }catch(e){}
  return p;
 }
-// voz de un zombi concreto, para poder cortarla cuando recibe un golpe
-// máximo 2 zombis sonando a la vez; el que pelea cuerpo a cuerpo contigo siempre suena
+// ===== Voces de zombi =====
 function voice(z,name,vol,rate){
  if(!mobOn)return;
  const on=players.filter(p=>p.z&&(p.name.startsWith('gemido')||p.name=='zombie_call')&&!p.el.paused&&!p.el.ended);
@@ -800,7 +872,6 @@ function audioInit(){
  loadCombatBuffers();
  if(wxCtx&&wxCtx.state==='suspended')wxCtx.resume().catch(()=>{});
  if(audioReady)return;audioReady=true;
- // Cada reproductor queda conectado una sola vez a su bus correspondiente.
  for(const a of[loopExt,loopNight,loopInt])routeAudio(a,'ambience');
  for(const a of[loopMus,loopPursuit])routeAudio(a,'music');
  for(const a of[loopHorde1,loopHorde2])routeAudio(a,'mobs');
@@ -808,7 +879,7 @@ function audioInit(){
  for(const a of DEATH_POOL)routeAudio(a,'mobs');
  ambUpdate(true);
 }
-addEventListener('pointerdown',audioInit);addEventListener('keydown',audioInit);
+addEventListener('pointerdown',audioInit);
 for(const ev of['pointerup','touchend','click'])addEventListener(ev,()=>{audioInit();ambUpdate(true)});
 const playerInside=()=>!!(P&&(P.y>=N*T||houses.some(h=>inside(h,P.x,P.y))));
 let ambActive=null;
@@ -824,12 +895,6 @@ function ambUpdate(force){
  const night=typeof isNight=='function'&&isNight();
  if(musNight!==night)pickMusic(night);
 
- // AMBIENTE continuo con crossfade. Solo la pista que toca descarga y
- // suena; al cambiar (día/noche/interior) la entrante sube de volumen y la
- // saliente baja, sin pausarla de golpe ni reiniciar ninguna a cero (ese
- // seek forzaba re-buffer y cortaba el sonido). La saliente no se apaga
- // hasta que la entrante ya tiene datos (readyState>=3): nunca hay hueco
- // de silencio mientras la nueva pista carga.
  const nowMs=performance.now(),k=1-Math.pow(.86,Math.min(20,Math.max(1,(nowMs-(ambUpdate._t||nowMs))/100)));ambUpdate._t=nowMs;
  const target=(a,v)=>{if(!a)return;a.volume+=(v-a.volume)*k;if(v===0&&a.volume<.008)a.volume=0};
  const nextAmbient=!ambOn?null:(ins?loopInt:(night?loopNight:loopExt));
@@ -838,8 +903,6 @@ function ambUpdate(force){
  if(nextAmbient){
   const ns=ambNetState(nextAmbient);
   if(nextAmbient.currentTime>0)ns.pos=nextAmbient.currentTime;
-  // Pista en error de red (o marcada por un fallo cuando era saliente):
-  // play() no la revive, va por la recuperación con load() y reintentos.
   const netDead=!!nextAmbient.error||ns.dirty||(nextAmbient.src&&nextAmbient.networkState===3);
   if(netDead)ambRecover(nextAmbient);
   else{
@@ -848,17 +911,12 @@ function ambUpdate(force){
    if(nextAmbient.paused){const request=nextAmbient.play();if(request&&typeof request.catch==='function')request.catch(()=>{});}
   }
   ambReady=!nextAmbient.error&&!nextAmbient.paused&&nextAmbient.readyState>=3;
-  // Watchdog anti-corte: si la pista activa deja de avanzar (pausada por
-  // el navegador, ended pese al loop, o congelada sin datos), recuperarla
-  // sola sin esperar a que el jugador toque nada.
   const w=ambUpdate._watch||(ambUpdate._watch={a:null,t:0,at:nowMs});
   if(force||w.a!==nextAmbient||nextAmbient.currentTime>w.t+.05||nextAmbient.currentTime<w.t-1){w.a=nextAmbient;w.t=nextAmbient.currentTime;w.at=nowMs}
   else if(nowMs-w.at>3000){
    if(netDead){ambRecover(nextAmbient);w.at=nowMs}
    else if(nextAmbient.paused||nextAmbient.ended){const request=nextAmbient.play();if(request&&typeof request.catch==='function')request.catch(()=>{});w.at=nowMs}
    else if(nowMs-w.at>7000){
-    // Congelada con datos insuficientes: misma recuperación con load(),
-    // conservando posición y con reintentos espaciados.
     ns.dirty=true;ambRecover(nextAmbient);
     w.t=nextAmbient.currentTime;w.at=nowMs;
    }
@@ -868,17 +926,13 @@ function ambUpdate(force){
   if(a===nextAmbient)target(a,ins?.27:.65);
   else if(!ambOn||ambReady){
    target(a,0);
-   // Solo pausar: cambiar preload a 'none' con el MP3 a medio descargar
-   // aborta la petición y deja la pista en MEDIA_ERR_NETWORK.
+   // No cambiar preload de la pista saliente: aborta la descarga
    if(a.volume<.008&&!a.paused)a.pause();
   }
-  // Si la entrante aún carga, la saliente conserva su volumen: sin corte.
  }
 
- // La música y la persecución conservan su propio ciclo, sin controlar ambiente.
  if(musOn&&loopMus.src)playLoop(loopMus);else pauseLoop(loopMus);
  if(musOn&&pursuitOn&&state=='play')playLoop(loopPursuit);else if(!pursuitOn||!musOn)pauseLoop(loopPursuit);
- // Hordas pertenecen al sistema Mobs.
  playLoopIfNeeded(loopHorde1,mobOn&&hordeOn&&state=='play');
  playLoopIfNeeded(loopHorde2,mobOn&&hordeBig&&hordeOn&&state=='play');
  target(loopMus,musOn&&!pursuitOn?.18:0);
@@ -1175,21 +1229,23 @@ function setHudBtns(on){
 }
 let embersRAF=null,embers=[];
 function startEmbers(){
+ if(!ppiStarted)return;
  const ec=$('menu-bg-embers');if(!ec)return;
  const q=ec.getContext('2d', { alpha: true });
- const resize=()=>{ec.width=innerWidth;ec.height=innerHeight};
+ const resize=()=>{ec.width=Math.ceil(innerWidth/3);ec.height=Math.ceil(innerHeight/3)};
  resize();
  if(!embers.length){
   for(let i=0;i<36;i++){
-   embers.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1+Math.random()*2.2,vx:(Math.random()-.5)*14,vy:-12-Math.random()*26,a:.18+Math.random()*.55,c:Math.random()<.65?'#e2ad3b':'#d95843'});
+   embers.push({x:Math.random()*ec.width,y:Math.random()*ec.height,r:.35+Math.random()*.75,vx:(Math.random()-.5)*4.7,vy:-4-Math.random()*8.7,a:.18+Math.random()*.55,c:Math.random()<.65?'#e2ad3b':'#d95843'});
   }
  }
  if(embersRAF)cancelAnimationFrame(embersRAF);
  let lastE=performance.now();
  const tick=t=>{
-  if($('menu-screen').hidden){embersRAF=null;q.clearRect(0,0,ec.width,ec.height);return}
+  if($('menu-screen').hidden||document.hidden){embersRAF=null;q.clearRect(0,0,ec.width,ec.height);return}
+  if(t-lastE<50){embersRAF=requestAnimationFrame(tick);return}
   const dt=Math.min(.05,(t-lastE)/1000);lastE=t;
-  if(ec.width!=innerWidth||ec.height!=innerHeight)resize();
+  if(ec.width!=Math.ceil(innerWidth/3)||ec.height!=Math.ceil(innerHeight/3))resize();
   q.clearRect(0,0,ec.width,ec.height);
   for(const e of embers){
    e.x+=e.vx*dt;e.y+=e.vy*dt;
@@ -1206,10 +1262,11 @@ function startEmbers(){
 function menu(s='main'){
  $('panel').hidden=true;setHudBtns(false);
  const ms=$('menu-screen');ms.hidden=false;startEmbers();
+ const prevScroll=ms.dataset.sec==s?(ms.querySelector('.menu-scroll')?.scrollTop||0):0;ms.dataset.sec=s;
  let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){}
  const has=!!saved;
  const back='<button class="m-btn m-btn-ghost" data-go="main">← Volver al menú</button>';
- const footer='<div class="menu-footer"><span><b>DX GAMES</b> · Alpha 1</span><span>Remastered 2D</span></div>';
+ const footer='<div class="menu-footer"><span><b>DX GAMES</b></span></div>';
  const header='<div class="menu-badge"><i></i> Zona en cuarentena</div><div class="menu-title">Project Pocket<span>Infection</span></div><div class="menu-sub">Explora la ciudad, saquea refugios y sobrevive a la horda.</div>';
  if(s=='main'){
   let preview='';
@@ -1217,34 +1274,35 @@ function menu(s='main'){
    const day=1+((saved.time||0)/1440|0),dfName=['Fácil','Normal','Difícil'][saved.P.df??2];
    preview=`<div class="save-preview"><span>Partida: <b>Día ${day}</b> · ${dfName}</span><span>💀 <b>${saved.P.kills||0}</b> · ❤ <b>${Math.round(saved.P.hp||0)}</b></span></div>`;
   }
-  ms.innerHTML=`<div class="menu-inner">${header}<div class="menu-card">${preview}<div class="menu-actions">`+
+  ms.innerHTML=`<div class="menu-inner">${header}<div class="menu-card">${preview}<div class="menu-scroll"><div class="menu-actions">`+
    (has?`<button class="m-btn m-btn-primary" data-s="1"><span>Continuar partida<span class="m-sub">Retoma donde lo dejaste</span></span><span class="m-ic">▶</span></button>`:'')+
    `<button class="m-btn ${has?'':'m-btn-primary'}" data-go="play"><span>Nueva partida<span class="m-sub">Elige dificultad y empieza de cero</span></span><span class="m-ic">⚔</span></button>`+
    `<button class="m-btn" data-go="set"><span>Ajustes<span class="m-sub">Audio, vibración y controles</span></span><span class="m-ic">⚙</span></button>`+
    `<button class="m-btn m-btn-ghost" data-go="about">Acerca de</button>`+
-   `</div></div></div>${footer}`;
+   `</div></div></div></div>${footer}`;
  }
  if(s=='play'){
-  ms.innerHTML=`<div class="menu-inner">${header}<div class="menu-card"><div class="menu-section-title">Selecciona dificultad</div><div class="menu-section-desc">${has?'Iniciar una nueva partida reemplazará tu progreso actual.':'¿Cuánto tiempo podrás aguantar vivo?'}</div><div class="menu-actions">`+
+  ms.innerHTML=`<div class="menu-inner">${header}<div class="menu-card"><div class="menu-section-title">Selecciona dificultad</div><div class="menu-section-desc">${has?'Iniciar una nueva partida reemplazará tu progreso actual.':'¿Cuánto tiempo podrás aguantar vivo?'}</div><div class="menu-scroll"><div class="menu-actions">`+
    `<button class="m-btn diff-easy" data-df="0"><span>Fácil <span class="diff-tag">Superviviente</span><span class="m-sub">Menos zombis, más recursos y reaparición</span></span><span class="m-ic">→</span></button>`+
    `<button class="m-btn diff-norm" data-df="1"><span>Normal <span class="diff-tag">Estándar</span><span class="m-sub">Equilibrio entre armas, botín y daño</span></span><span class="m-ic">→</span></button>`+
    `<button class="m-btn m-btn-danger diff-hard" data-df="2"><span>Difícil <span class="diff-tag">Una vida</span><span class="m-sub">Hordas letales y muerte permanente</span></span><span class="m-ic">☠</span></button>`+
-   back+`</div></div></div>${footer}`;
+   back+`</div></div></div></div>${footer}`;
  }
  if(s=='set'){
   const row=(label,desc,on,attr)=>`<div class="set-row"><div><span class="set-lbl">${label}</span><span class="set-desc">${desc}</span></div><button class="toggle-pill ${on?'on':''}" ${attr}>${on?'SÍ':'NO'}</button></div>`;
-  ms.innerHTML=`<div class="menu-inner">${header}<div class="menu-card"><div class="menu-section-title">Ajustes</div><div class="menu-section-desc">Configura tu experiencia de juego</div>`+
+  ms.innerHTML=`<div class="menu-inner">${header}<div class="menu-card"><div class="menu-section-title">Ajustes</div><div class="menu-section-desc">Configura tu experiencia de juego</div><div class="menu-scroll">`+
    row('Música','Banda sonora dinámica día/noche y persecución',musOn,'data-mus="1"')+
    row('Ambiente','Ciudad, interior, noche y lluvia en tiempo real',ambOn,'data-amb="1"')+
    row('Efectos de sonido','Pasos, disparos, puertas, botín y acciones',sndOn,'data-snd="1"')+
   row('Mobs','Voces del jugador, zombis y sonidos de hordas',mobOn,'data-mob="1"')+
    row('Vibración','Respuesta háptica al recibir daño',vib,'data-v="1"')+
-   `<div class="controls-box"><b>Móvil:</b> arrastra abajo a la izquierda para moverte · pellizca para zoom.<br><b>Teclado:</b> WASD · Shift (correr) · Espacio (atacar) · E (usar) · I (mochila) · M (mapa).</div>`+
-   `<div class="menu-actions" style="margin-top:12px">${back}</div></div></div>${footer}`;
+   `<div class="controls-box"><b>Móvil:</b> arrastra abajo a la izquierda para moverte · pellizca para zoom.</div>`+
+   `</div><div class="menu-actions" style="margin-top:12px">${back}</div></div></div>${footer}`;
  }
  if(s=='about'){
-  ms.innerHTML=`<div class="menu-inner">${header}<div class="menu-card" style="text-align:center"><div class="menu-section-title">Acerca de</div><p style="font-size:13px;color:#efe9d6;margin:10px 0 4px"><b>Project Pocket Infection 2D</b></p><p style="font-size:11px;color:#e2ad3b;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px">Alpha 1 — Remastered</p><p style="font-size:12px;color:#b8bfb2;margin-bottom:14px">Creado por <b>DX GAMES</b>.<br>Supervivencia urbana zombi con ciclo día/noche, clima dinámico y saqueo de edificios.</p><div class="menu-actions">${back}</div></div></div>${footer}`;
+  ms.innerHTML=`<div class="menu-inner">${header}<div class="menu-card" style="text-align:center"><div class="menu-section-title">Acerca de</div><div class="menu-scroll"><p style="font-size:13px;color:#efe9d6;margin:10px 0 4px"><b>Project Pocket Infection 2D</b></p><p style="font-size:11px;color:#e2ad3b;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px">Alpha 1</p><p style="font-size:12px;color:#b8bfb2;margin-bottom:14px">Creado por <b>DX GAMES</b>.<br>Supervivencia urbana zombi con ciclo día/noche, clima dinámico y saqueo de edificios.</p></div><div class="menu-actions">${back}</div></div></div>${footer}`;
  }
+ const sc=ms.querySelector('.menu-scroll');if(sc&&prevScroll)sc.scrollTop=prevScroll;
 }
 const onUiClick=e=>{
  const btnEl=e.target.closest('[data-s],[data-df],[data-go],[data-mus],[data-amb],[data-snd],[data-mob],[data-v],[data-r],[data-u],[data-q],[data-d],[data-c]');
@@ -1269,15 +1327,8 @@ const onUiClick=e=>{
 };
 $('panel').onclick=onUiClick;
 $('menu-screen').onclick=onUiClick;
-const keys={},fing=new Map();let joy=null,running=false,yaw=0,zoom=14;
+const fing=new Map();let joy=null,running=false,yaw=0,zoom=14;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-onkeydown=e=>{
- const k=e.key.toLowerCase();keys[k]=1;
- if(e.repeat)return;
- if(k==' ')attack();if(k=='e')use();
- if(k=='i'){if(state=='play')inventory();else if(state=='bag'){state='play';$('panel').hidden=true}}
-};
-onkeyup=e=>keys[e.key.toLowerCase()]=0;
 cv.onpointerdown=e=>{
  cv.setPointerCapture(e.pointerId);
  if(!joy&&e.clientX<W*.5&&e.clientY>H*.5)joy={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0};
@@ -1313,10 +1364,10 @@ function update(dt){
  flash=Math.max(0,flash-dt*1.8);
  P.hit=Math.max(0,P.hit-dt);P.gunKick=Math.max(0,(P.gunKick||0)-dt);
  updateWeather(dt);
- let dx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),dy=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);
+ let dx=0,dy=0;
  if(joy){dx=joy.dx;dy=joy.dy}
  [dx,dy]=[dx*Math.cos(yaw)+dy*Math.sin(yaw),dy*Math.cos(yaw)-dx*Math.sin(yaw)];
- const m=Math.hypot(dx,dy),sp=(running||keys.shift)&&P.sta>5&&m;
+ const m=Math.hypot(dx,dy),sp=running&&P.sta>5&&m;
  if(m){
   const v=(sp?108:66)*dt/Math.max(1,m);
   const ox=P.x,oy=P.y;
@@ -1445,8 +1496,8 @@ function drawHandWeapon(recoil=0){
  g.fillStyle='#d7b36a';g.fillRect(11,-1.2,1.2,1.2);
  g.strokeStyle='#16191b';g.lineWidth=1.2;g.beginPath();g.arc(4,1,3.2,-.1,1.5);g.stroke();g.restore();
 }
-const SW=.25; // duración de la animación de ataque
-// armas vistas desde arriba: el mango en (0,0), apuntando a la derecha
+const SW=.25;
+// ===== Armas =====
 const WEAPONS=['cuchillo','bate','hacha','pistola'];
 function poly(q,c,p,line){
  q.beginPath();q.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)q.lineTo(p[i],p[i+1]);q.closePath();
@@ -1454,11 +1505,11 @@ function poly(q,c,p,line){
 }
 function drawW(q,id){
  if(id=='pistola'){
-  poly(q,'#2b2016',[-4,-2,1,-2.4,1,2.4,-4,2.2]); // empuñadura
-  poly(q,'#2d3136',[-2,-2.8,13,-2.8,14,-1.8,14,1.8,13,2.8,-2,2.8]); // corredera
+  poly(q,'#2b2016',[-4,-2,1,-2.4,1,2.4,-4,2.2]);
+  poly(q,'#2d3136',[-2,-2.8,13,-2.8,14,-1.8,14,1.8,13,2.8,-2,2.8]);
   poly(q,'#59616a',[-1,-2,12,-2,12,-.4,-1,-.4],0);
   poly(q,'#14171a',[0,-2.4,1,-2.4,1,2.4,0,2.4],0);poly(q,'#14171a',[2,-2.4,3,-2.4,3,2.4,2,2.4],0);
-  poly(q,'#e0a030',[11.5,-.8,13,-.8,13,.8,11.5,.8],0); // mira
+  poly(q,'#e0a030',[11.5,-.8,13,-.8,13,.8,11.5,.8],0);
  }else if(id=='cuchillo'){
   poly(q,'#3a281a',[-4,-1.8,3,-1.8,3,1.8,-4,1.8]);
   poly(q,'#8d969c',[3,-3.4,5,-3.4,5,3.4,3,3.4]);
@@ -1474,7 +1525,7 @@ function drawW(q,id){
   poly(q,'#dfe6ea',[13,8,23,8,24,11,18,12.5,12,11]);
  }
 }
-// manos y arma del jugador según lo que hace (t = avance del ataque, 0 a 1)
+// ===== Manos y arma del jugador =====
 function pose(){
  const w=P.w,atk=P.swing>0,t=atk?1-P.swing/SW:0,punch=Math.sin(Math.PI*t);
  if(w=='pistola'&&!(atk&&!P.shot)){
@@ -1485,7 +1536,7 @@ function pose(){
   const e=1-(1-t)*(1-t),ang=atk?1.9-3.2*e:.75,d=atk?11:9,hx=Math.cos(ang*.7)*d,hy=Math.sin(ang*.7)*d+(atk?0:4);
   return{hands:[[hx,hy],atk?[hx-Math.cos(ang)*4,hy-Math.sin(ang)*4]:null],w:[hx,hy,ang],trail:atk?[ang,1.9]:null};
  }
- if(w){ // cuchillo, o culatazo sin balas
+ if(w){
   const x=7+11*punch,y=9-6*punch;
   return{hands:[[x,y],null],w:[x,y,atk?0:.35],jab:atk?punch:0};
  }
@@ -1632,7 +1683,7 @@ function draw(){
   poly(g,'#ff9a2a',[x,-2,x+6,-6,x+7,-2,x+15,0,x+7,2,x+6,6,x,2],0);
   poly(g,'#fff3a8',[x,-1.3,x+8,0,x,1.3],0);
  }
- if(ps.t>0){g.globalAlpha=1-ps.t;rr(8-ps.t*5,4+ps.t*16,3.5,1.8,'#e3b341',.5);g.globalAlpha=1} // casquillo
+ if(ps.t>0){g.globalAlpha=1-ps.t;rr(8-ps.t*5,4+ps.t*16,3.5,1.8,'#e3b341',.5);g.globalAlpha=1}
  g.restore();
  for(const f of fx){
   const p=f.t/f.life,al=1-p;
@@ -1674,13 +1725,25 @@ function loop(t){
   if((saveT+=dt)>8){saveT=0;save()}
   if((msgT-=dt)<0)$('msg').textContent='';
  }
- if(P){draw();if((hudT+=dt)>.2){hudT=0;hud()}}
+ if(P&&state!='menu'){draw();if((hudT+=dt)>.2){hudT=0;hud()}}
  requestAnimationFrame(loop);
 }
 onresize=()=>{const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cv.style.width=W+'px';cv.style.height=H+'px';g.setTransform(d,0,0,d,0,0)};
 onresize();
 document.addEventListener('visibilitychange',save);
+let ppiStarted=false;
+$('start-btn').onclick=()=>{
+ if(ppiStarted)return;ppiStarted=true;
+ let fs=null;
+ try{fs=document.documentElement.requestFullscreen({navigationUI:'hide'})}catch(e){}
+ if(!fs||!fs.then){try{fs=document.documentElement.requestFullscreen()}catch(e){}}
+ Promise.resolve(fs).catch(()=>{}).then(()=>{try{const o=screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape');if(o&&o.catch)o.catch(()=>{})}catch(e){}});
+ audioInit();ambUpdate(true);
+ $('menu-screen').hidden=false;startEmbers();
+ const ss=$('start-screen');ss.classList.add('fade');setTimeout(()=>ss.hidden=true,750);
+};
 menu();
+$('menu-screen').hidden=true;
 requestAnimationFrame(loop);
 
 // ===== Pausar el audio al salir de la app =====
@@ -1767,7 +1830,6 @@ function zoomAt(x,y,f){
 function openMap(){if(state!='play')return;state='map';joy=null;fing.clear();if(baseFor!==map)makeBase();$('big').hidden=false;cam2.z=1;cam2.x=cam2.y=N/2;touch.clear();drawBig();sfx('ui_click')}
 function closeMap(){if(state!='map')return;state='play';$('big').hidden=true;sfx('ui_click')}
 $('mini').onpointerup=openMap;$('mapx').onclick=closeMap;
-addEventListener('keydown',e=>{if(e.key.toLowerCase()=='m')state=='map'?closeMap():openMap()});
 setInterval(()=>{
  const on=state=='play'&&!!P;$('mini').hidden=!on;
  if(on&&!document.hidden){if(baseFor!==map)makeBase();drawMini()}
