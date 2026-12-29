@@ -113,6 +113,42 @@ html,body{position:fixed;inset:0;width:100%;overscroll-behavior:none}
 <script>
 const $=id=>document.getElementById(id),cv=$('c'),g=cv.getContext('2d', { alpha: false });
 const N=320,NH=896,T=24,KEY='ppi_save4';
+// ===== Idiomas =====
+let LANG='en';try{const savedLang=localStorage.getItem('ppi_lang');LANG=savedLang=='es'||savedLang=='en'?savedLang:((navigator.language||'').toLowerCase().startsWith('es')?'es':'en')}catch(e){LANG=(navigator.language||'').toLowerCase().startsWith('es')?'es':'en'}
+const I18N={
+es:{quarantine:'Zona en cuarentena',start:'Iniciar',landscape:'Se recomienda jugar en horizontal',attack:'Atacar',use:'Usar',run:'Correr',backpack:'Mochila',mapTitle:'Mapa de la ciudad',mapHint:'Arrastra para moverte, pellizca para acercar',you:'Tú',respawn:'Reaparición',searched:'Registrado',loot:'Botín',poor:'Pobre',normal:'Normal',good:'Bueno',excellent:'Excelente',close:'Cerrar',menuSub:'Explora la ciudad, saquea refugios y sobrevive a la horda.',back:'← Volver al menú',saveGame:'Partida',day:'Día',continueGame:'Continuar partida',continueSub:'Retoma donde lo dejaste',newGame:'Nueva partida',newGameSub:'Elige dificultad y empieza de cero',settings:'Ajustes',settingsSub:'Audio, vibración y controles',about:'Acerca de',selectDiff:'Selecciona dificultad',replaceWarn:'Iniciar una nueva partida reemplazará tu progreso actual.',howLong:'¿Cuánto tiempo podrás aguantar vivo?',easy:'Fácil',survivor:'Superviviente',easySub:'Menos zombis, más recursos y reaparición',standard:'Estándar',normalSub:'Equilibrio entre armas, botín y daño',hard:'Difícil',oneLife:'Una vida',hardSub:'Hordas letales y muerte permanente',settingsDesc:'Configura tu experiencia de juego',music:'Música',musicDesc:'Banda sonora dinámica día/noche y persecución',ambience:'Ambiente',ambDesc:'Ciudad, interior, noche y lluvia en tiempo real',sfx:'Efectos de sonido',sfxDesc:'Pasos, disparos, puertas, botín y acciones',mobsDesc:'Voces del jugador, zombis y sonidos de hordas',vibration:'Vibración',vibDesc:'Respuesta háptica al recibir daño',controls:'<b>Móvil:</b> arrastra abajo a la izquierda para moverte · pellizca para zoom.',yes:'SÍ',no:'NO',language:'Idioma',languageDesc:'Toca una opción para cambiar el idioma',createdBy:'Creado por',aboutText:'Supervivencia urbana zombi con ciclo día/noche, clima dinámico y saqueo de edificios.',weapon:'Arma',armor:'Armadura',bullets:'Balas',fistsLower:'puños',none:'ninguna',equipped:'Equipado',items:'objetos',unequip:'Quitar',equip:'Equipar',load:'Cargar',drop:'Tirar',saveExit:'Guardar y salir al menú',invError:'No se pudo leer el inventario.',object:'Objeto',night:'NOCHE',dayCaps:'DÍA',zombiesDown:'Zombis abatidos',infection:'Infección',stable:'Estable',health:'Salud',energy:'Energía',food:'Comida',water:'Agua',condition:'de estado',bulletsLower:'balas',fists:'Puños',noWeapon:'Sin arma equipada',protection:'protección',doorForced:'¡Forzaste la puerta y se abrió!',doorHit:'Golpeas la puerta: ',respawnSaved:'Punto de reaparición guardado. ',slept:'Dormiste hasta el amanecer.',sleepNight:'Solo puedes dormir de noche.',moveDoorFrame:'Sal del marco para cerrar la puerta.',carSearched:'Este auto ya fue registrado.',carEmpty:'Registraste el auto: no había nada.',backpackFull:'La mochila está llena.',carFound:'En el auto encontraste: ',found:'Encontraste: ',nothingHere:'No hay nada que usar aquí.',emptyBackpack:'Vacía la mochila antes de quitártela.',nearBed:'Acércate a la cama.',nearStairs:'Acércate a la escalera.',floor:'Piso ',groundFloor:'Planta baja',tutorial:'Registra edificios. Junto a una puerta o un mueble, pulsa Usar.',nearDoor:'Acércate a la puerta.',bitten:'¡Te han mordido! Busca antibióticos.',nightFalls:'🌙 Cae la noche: llegan más zombis. Busca refugio.',dawn:'☀️ Amanece: la horda se dispersa.',broke:' se rompió y se tiró.',wxStormNear:'⛈ Se aproxima una tormenta eléctrica.',wxRainStart:'🌧 Comienza a llover.',wxStormWorse:'⚡ La lluvia empeora: ¡tormenta eléctrica!',wxClearing:'☀ La lluvia empieza a despejar.',wxLightRain:'🌧 La tormenta cede a lluvia ligera.',wxStormGone:'☀ La tormenta se aleja.',dead:'Has muerto',deadText:'Llegaste al día {d} y eliminaste {k} zombis.',respawnBtn:'Reaparecer',mainMenu:'Menú principal'},
+en:{quarantine:'Quarantine zone',start:'Start',landscape:'Landscape mode recommended',attack:'Attack',use:'Use',run:'Run',backpack:'Backpack',mapTitle:'City map',mapHint:'Drag to move, pinch to zoom',you:'You',respawn:'Respawn',searched:'Searched',loot:'Loot',poor:'Poor',normal:'Normal',good:'Good',excellent:'Excellent',close:'Close',menuSub:'Explore the city, loot shelters and survive the horde.',back:'← Back to menu',saveGame:'Save',day:'Day',continueGame:'Continue game',continueSub:'Pick up where you left off',newGame:'New game',newGameSub:'Choose a difficulty and start fresh',settings:'Settings',settingsSub:'Audio, vibration and controls',about:'About',selectDiff:'Select difficulty',replaceWarn:'Starting a new game will replace your current progress.',howLong:'How long can you stay alive?',easy:'Easy',survivor:'Survivor',easySub:'Fewer zombies, more resources and respawn',standard:'Standard',normalSub:'A balance of weapons, loot and damage',hard:'Hard',oneLife:'One life',hardSub:'Deadly hordes and permanent death',settingsDesc:'Set up your game experience',music:'Music',musicDesc:'Dynamic day/night and pursuit soundtrack',ambience:'Ambience',ambDesc:'City, indoors, night and rain in real time',sfx:'Sound effects',sfxDesc:'Steps, shots, doors, loot and actions',mobsDesc:'Player voices, zombies and horde sounds',vibration:'Vibration',vibDesc:'Haptic feedback when you take damage',controls:'<b>Mobile:</b> drag at the bottom left to move · pinch to zoom.',yes:'YES',no:'NO',language:'Language',languageDesc:'Tap an option to change the language',createdBy:'Created by',aboutText:'Urban zombie survival with a day/night cycle, dynamic weather and building looting.',weapon:'Weapon',armor:'Armor',bullets:'Bullets',fistsLower:'fists',none:'none',equipped:'Equipped',items:'items',unequip:'Unequip',equip:'Equip',load:'Load',drop:'Drop',saveExit:'Save and exit to menu',invError:'The inventory could not be read.',object:'Item',night:'NIGHT',dayCaps:'DAY',zombiesDown:'Zombies down',infection:'Infection',stable:'Stable',health:'Health',energy:'Energy',food:'Food',water:'Water',condition:'condition',bulletsLower:'bullets',fists:'Fists',noWeapon:'No weapon equipped',protection:'protection',doorForced:'You forced the door open!',doorHit:'You hit the door: ',respawnSaved:'Respawn point saved. ',slept:'You slept until dawn.',sleepNight:'You can only sleep at night.',moveDoorFrame:'Step out of the doorway to close the door.',carSearched:'This car has already been searched.',carEmpty:'You searched the car: there was nothing.',backpackFull:'Your backpack is full.',carFound:'In the car you found: ',found:'You found: ',nothingHere:'There is nothing to use here.',emptyBackpack:'Empty your backpack before taking it off.',nearBed:'Get closer to the bed.',nearStairs:'Get closer to the stairs.',floor:'Floor ',groundFloor:'Ground floor',tutorial:'Search buildings. Next to a door or furniture, tap Use.',nearDoor:'Get closer to the door.',bitten:'You have been bitten! Find antibiotics.',nightFalls:'🌙 Night falls: more zombies are coming. Find shelter.',dawn:'☀️ Dawn breaks: the horde scatters.',broke:' broke and was dropped.',wxStormNear:'⛈ An electric storm is approaching.',wxRainStart:'🌧 It starts to rain.',wxStormWorse:'⚡ The rain gets worse: electric storm!',wxClearing:'☀ The rain starts to clear.',wxLightRain:'🌧 The storm eases into light rain.',wxStormGone:'☀ The storm moves away.',dead:'You died',deadText:'You reached day {d} and took down {k} zombies.',respawnBtn:'Respawn',mainMenu:'Main menu'}};
+const TR=k=>I18N[LANG][k]||I18N.es[k]||k;
+const ITEM_EN={pan:'Bread',lata:'Canned food',agua:'Water bottle',refresco:'Soda',venda:'Bandage',botiquin:'Medkit',antib:'Antibiotics',cuchillo:'Knife',bate:'Bat',hacha:'Axe',pistola:'Pistol',balas:'Bullets (x8)',chaqueta:'Leather jacket',chaleco:'Bulletproof vest',mochila_peq:'Small backpack',mochila_med:'Medium backpack',mochila:'Large backpack',mochila_mil:'Military backpack'};
+const itemName=id=>LANG=='en'&&ITEM_EN[id]?ITEM_EN[id]:IT[id][0];
+function applyStaticLang(){
+ document.documentElement.lang=LANG;
+ const badge=document.querySelector('#start-screen .menu-badge');if(badge)badge.innerHTML='<i></i> '+TR('quarantine');
+ const sb=$('start-btn');if(sb)sb.textContent=TR('start');
+ const sub=document.querySelector('#start-screen .menu-sub');if(sub)sub.textContent=TR('landscape');
+ if($('atk'))$('atk').textContent=TR('attack');
+ if($('use'))$('use').textContent=TR('use');
+ if($('run'))$('run').textContent=TR('run');
+ if($('bag'))$('bag').innerHTML='🎒<br>'+TR('backpack');
+ const big=$('big');
+ if(big){
+  const b=big.querySelector('b'),sm=big.querySelector('small'),leg=big.querySelector('div'),mx=$('mapx');
+  if(b)b.textContent=TR('mapTitle');
+  if(sm)sm.textContent=TR('mapHint');
+  if(leg)leg.innerHTML='<span style="color:#35b8ff">●</span> '+TR('you')+' &nbsp; <span style="color:#ff5fd2">★</span> '+TR('respawn')+' &nbsp; <span style="color:#5cff7a">■</span> '+TR('searched')+'<br>'+TR('loot')+': <span style="color:#a9adb3">■ '+TR('poor')+'</span> <span style="color:#6ea8e0">■ '+TR('normal')+'</span> <span style="color:#b887dc">■ '+TR('good')+'</span> <span style="color:#f0bd45">■ '+TR('excellent')+'</span>';
+  if(mx)mx.textContent=TR('close');
+ }
+}
+function setLang(l){
+ LANG=l=='es'?'es':'en';
+ try{localStorage.setItem('ppi_lang',LANG)}catch(e){}
+ applyStaticLang();
+ const ms=$('menu-screen');
+ if(ms&&!ms.hidden&&typeof menu=='function')menu(ms.dataset.sec||'main');
+ if(state=='bag'&&typeof inventory=='function')inventory();
+ if(typeof P!='undefined'&&P&&state!='menu'&&typeof hud=='function')hud();
+}
+
 const IT={
  pan:['Pan','food',25],lata:['Lata de comida','food',40],
  agua:['Botella de agua','drink',45],refresco:['Refresco','drink',25],
@@ -143,7 +179,7 @@ function addInv(id,dur){P.inv.push(id);P.durInv.push(dur===undefined?newDur(id):
 function wear(slot,amt){
  if(!P[slot])return;
  const key=slot+'Dur';P[key]=Math.max(0,(P[key]??100)-amt);
- if(P[key]<=0){const name=slot=='pack'?IT[packId()][0]:IT[P[slot]][0];P[slot]=slot=='pack'?0:null;P[key]=null;sfx('romper');say(name+' se rompió y se tiró.');save()}
+ if(P[key]<=0){const name=slot=='pack'?itemName(packId()):itemName(P[slot]);P[slot]=slot=='pack'?0:null;P[key]=null;sfx('romper');say(name+TR('broke'));save()}
 }
 let fx=[],decals=[],shake=0,flash=0;
 
@@ -157,28 +193,28 @@ function rollNextWeather(){
  if(weather.type=='clear'){
   if(r<.08){
    weather.type='storm';weather.target=1;weather.timer=65+Math.random()*55;weather.nextLightning=3+Math.random()*6;
-   if(state=='play')say('⛈ Se aproxima una tormenta eléctrica.');
+   if(state=='play')say(TR('wxStormNear'));
   }else if(r<.28){
    weather.type='rain';weather.target=.65;weather.timer=75+Math.random()*65;
-   if(state=='play')say('🌧 Comienza a llover.');
+   if(state=='play')say(TR('wxRainStart'));
   }else{
    weather.type='clear';weather.target=0;weather.timer=110+Math.random()*90;
   }
  }else if(weather.type=='rain'){
   if(r<.18){
    weather.type='storm';weather.target=1;weather.timer=55+Math.random()*50;weather.nextLightning=2+Math.random()*5;
-   if(state=='play')say('⚡ La lluvia empeora: ¡tormenta eléctrica!');
+   if(state=='play')say(TR('wxStormWorse'));
   }else{
    weather.type='clear';weather.target=0;weather.timer=130+Math.random()*100;
-   if(state=='play')say('☀ La lluvia empieza a despejar.');
+   if(state=='play')say(TR('wxClearing'));
   }
  }else{
   if(r<.45){
    weather.type='rain';weather.target=.6;weather.timer=60+Math.random()*50;
-   if(state=='play')say('🌧 La tormenta cede a lluvia ligera.');
+   if(state=='play')say(TR('wxLightRain'));
   }else{
    weather.type='clear';weather.target=0;weather.timer=150+Math.random()*110;
-   if(state=='play')say('☀ La tormenta se aleja.');
+   if(state=='play')say(TR('wxStormGone'));
   }
  }
 }
@@ -990,9 +1026,9 @@ function stepSound(moved,running){
 
 function climb(x,y){
  const d=links.get(y*N+x);
- if(Math.hypot((x+.5)*T-P.x,(y+.5)*T-P.y)>2.2*T)return say('Acércate a la escalera.');
+ if(Math.hypot((x+.5)*T-P.x,(y+.5)*T-P.y)>2.2*T)return say(TR('nearStairs'));
  [P.x,P.y]=d;P.step=0;spawnFx(P.x,P.y,'#e8d5a7',7,28,.3);
- sfx('escalera');say(d[2]>1?'Piso '+d[2]:'Planta baja');save();
+ sfx('escalera');say(d[2]>1?TR('floor')+d[2]:TR('groundFloor'));save();
 }
 function start(load,df=2){
  let s=null;
@@ -1022,7 +1058,7 @@ function start(load,df=2){
  weather={type:'clear',intensity:0,target:0,timer:120+Math.random()*80,nextLightning:8,lightningFlash:0,bolts:[],pendingThunders:[]};
  rainDrops=[];rainSplashes=[];
  build();state='play';$('panel').hidden=true;$('menu-screen').hidden=true;setHudBtns(true);
- say('Registra edificios. Junto a una puerta o un mueble, pulsa Usar.');
+ say(TR('tutorial'));
 }
 const TIER_C=['#7d8085','#3f6f9e','#7d4f9e','#c9962a'];
 let homeN=0;
@@ -1095,8 +1131,8 @@ function attack(){
   if(!gun){const d=nearDoor(P.x,P.y,1.7*T);
    if(d&&get(d[0],d[1])==5){const k=d[1]*N+d[0];doorHits[k]=(doorHits[k]||0)+1;P.a=Math.atan2((d[1]+.5)*T-P.y,(d[0]+.5)*T-P.x);noise(6);
     spawnFx((d[0]+.5)*T,(d[1]+.5)*T,'#cbb89d',6,45,.3);
-    if(doorHits[k]>=3){sfx('puerta_forzada');delete doorHits[k];set(d[0],d[1],6);if(!doors.includes(k))doors.push(k);noise(9);say('¡Forzaste la puerta y se abrió!');save()}
-    else{sfx('puerta_golpe');say('Golpeas la puerta: '+doorHits[k]+'/3')}
+    if(doorHits[k]>=3){sfx('puerta_forzada');delete doorHits[k];set(d[0],d[1],6);if(!doors.includes(k))doors.push(k);noise(9);say(TR('doorForced'));save()}
+    else{sfx('puerta_golpe');say(TR('doorHit')+doorHits[k]+'/3')}
    }}
   return;
  }
@@ -1145,20 +1181,20 @@ function nearBed(px,py,r,test=t=>t==10){
  return best;
 }
 function sleep(x,y){
- if(Math.hypot((x+.5)*T-P.x,(y+.5)*T-P.y)>2.2*T||!sight(P,{x:(x+.5)*T,y:(y+.5)*T}))return say('Acércate a la cama.');
+ if(Math.hypot((x+.5)*T-P.x,(y+.5)*T-P.y)>2.2*T||!sight(P,{x:(x+.5)*T,y:(y+.5)*T}))return say(TR('nearBed'));
  P.bed=[P.x,P.y];
- const spot=P.df<2?'Punto de reaparición guardado. ':'';
+ const spot=P.df<2?TR('respawnSaved'):'';
  if(isNight()){
   time=(Math.floor(time/1440)+(time/60%24>=20?1:0))*1440+360;wasNight=false;
   P.sta=100;P.hp=Math.min(100,P.hp+25);
-  sfx('dormir');say(spot+'Dormiste hasta el amanecer.');
- }else say(spot+'Solo puedes dormir de noche.');
+  sfx('dormir');say(spot+TR('slept'));
+ }else say(spot+TR('sleepNight'));
  save();
 }
 function toggle(x,y){
  const k=y*N+x;
  if(get(x,y)==5){set(x,y,6);doors.push(k);sfx('puerta_abrir');noise(3);spawnFx((x+.5)*T,(y+.5)*T,'#cbb89d',4,20,.25);return}
- if(Math.abs(P.x-(x+.5)*T)<T/2+7&&Math.abs(P.y-(y+.5)*T)<T/2+7)return say('Sal del marco para cerrar la puerta.');
+ if(Math.abs(P.x-(x+.5)*T)<T/2+7&&Math.abs(P.y-(y+.5)*T)<T/2+7)return say(TR('moveDoorFrame'));
  set(x,y,5);doors=doors.filter(d=>d!=k);sfx('puerta_cerrar');
 }
 function use(){
@@ -1168,13 +1204,13 @@ function use(){
   let[x,y]=car;
   if(get(x,y)==26){if(get(x-1,y)==24)x--;else if(get(x,y-1)==25)y--}
   const k=y*N+x;
-  if(opened.includes(k)){sfx('loot_nada',.7);return say('Este auto ya fue registrado.')}
-  if(Math.random()<.85){opened.push(k);sfx('loot_nada');say('Registraste el auto: no había nada.');save();return}
+  if(opened.includes(k)){sfx('loot_nada',.7);return say(TR('carSearched'))}
+  if(Math.random()<.85){opened.push(k);sfx('loot_nada');say(TR('carEmpty'));save();return}
   const roll=Math.random(),L=['pan','agua','lata','refresco','venda','cuchillo','bate','chaqueta','mochila'];
   const id=roll<.08?'pistola':roll<.20?'balas':resolveLoot(L[ri2(0,L.length-1)]);
-  if(!fits(id))return say('La mochila está llena.');
+  if(!fits(id))return say(TR('backpackFull'));
   opened.push(k);addInv(id);sfx('loot');spawnFx((x+.5)*T,(y+.5)*T,'#e8c45a',8,35,.35);
-  say('En el auto encontraste: '+IT[id][0]+(EQUIP(id)?' ('+P.durInv[P.durInv.length-1]+'%)':''));save();return;
+  say(TR('carFound')+itemName(id)+(EQUIP(id)?' ('+P.durInv[P.durInv.length-1]+'%)':''));save();return;
  }
  const px=P.x/T|0,py=P.y/T|0;
  const around=[[Math.round(Math.cos(P.a)),Math.round(Math.sin(P.a))],[1,0],[-1,0],[0,1],[0,-1]];
@@ -1183,16 +1219,16 @@ function use(){
   if(t==7){
    const h=houses.find(h=>inside(h,x*T,y*T)),L=lootFor(k,h.type);
    const found=[];
-   if(h.type=='casa'&&h.floors==3&&Math.random()<.10&&fits('balas')){addInv('balas');found.push(IT.balas[0])}
-   if(Math.random()<[0,0,.35,.8][h.tier]){const id=resolveLoot(['botiquin','antib','balas','hacha','pistola','chaleco'][ri2(0,5)]);if(fits(id)){addInv(id);found.push(IT[id][0]+(EQUIP(id)?' ('+P.durInv[P.durInv.length-1]+'%)':''))}}
-   for(let n=cat(L[0])==1||cat(L[0])==4?1:h.tier?ri2(1,3)+(P.df<2?1:0)+h.tier-1:1;n;n--){const id=resolveLoot(L[ri2(0,L.length-1)]);if(fits(id)){addInv(id);found.push(IT[id][0]+(EQUIP(id)?' ('+P.durInv[P.durInv.length-1]+'%)':''))}}
-   if(!found.length)return say('La mochila está llena.');
-   set(x,y,9);opened.push(k);sfx('loot');spawnFx((x+.5)*T,(y+.5)*T,'#e8c45a',8,35,.35);say('Encontraste: '+found.join(', '));save();return}
+   if(h.type=='casa'&&h.floors==3&&Math.random()<.10&&fits('balas')){addInv('balas');found.push(itemName('balas'))}
+   if(Math.random()<[0,0,.35,.8][h.tier]){const id=resolveLoot(['botiquin','antib','balas','hacha','pistola','chaleco'][ri2(0,5)]);if(fits(id)){addInv(id);found.push(itemName(id)+(EQUIP(id)?' ('+P.durInv[P.durInv.length-1]+'%)':''))}}
+   for(let n=cat(L[0])==1||cat(L[0])==4?1:h.tier?ri2(1,3)+(P.df<2?1:0)+h.tier-1:1;n;n--){const id=resolveLoot(L[ri2(0,L.length-1)]);if(fits(id)){addInv(id);found.push(itemName(id)+(EQUIP(id)?' ('+P.durInv[P.durInv.length-1]+'%)':''))}}
+   if(!found.length)return say(TR('backpackFull'));
+   set(x,y,9);opened.push(k);sfx('loot');spawnFx((x+.5)*T,(y+.5)*T,'#e8c45a',8,35,.35);say(TR('found')+found.join(', '));save();return}
  }
  const st=nearBed(P.x,P.y,1.7*T,t=>t==22||t==23);if(st)return climb(...st);
  const bed=nearBed(P.x,P.y,1.7*T);if(bed)return sleep(...bed);
  const door=nearDoor(P.x,P.y,1.7*T);if(door)return toggle(...door);
- sfx('loot_nada',.6);say('No hay nada que usar aquí.');
+ sfx('loot_nada',.6);say(TR('nothingHere'));
 }
 function useItem(i){
  const id=P.inv[i],[n,k,v]=IT[id],dur=P.durInv[i];P.inv.splice(i,1);P.durInv.splice(i,1);
@@ -1210,16 +1246,16 @@ function useItem(i){
 function inventory(){
  state='bag';const p=$('panel');p.hidden=false;
  try{
-  const safeName=id=>IT[id]?IT[id][0]:String(id||'Objeto');
+  const safeName=id=>IT[id]?itemName(id):String(id||TR('object'));
   const safeCat=id=>IT[id]?cat(id):4;
-  const packHtml=P.pack?`<div class="r"><button><img src="${icon(packId())}" width="26" height="26" alt="" style="vertical-align:middle"> Equipado: ${safeName(packId())} (${P.pack} objetos${P.pack>=50?', stack x20':''}) · ${P.packDur??100}%</button><button data-q="pack">Quitar</button></div>`:'';
-  const eqHtml=['arm','w'].filter(k=>P[k]&&IT[P[k]]).map(k=>`<div class="r"><button><img src="${icon(P[k])}" width="26" height="26" alt="" style="vertical-align:middle"> Equipado: ${safeName(P[k])} · ${P[k+'Dur']??100}%</button><button data-q="${k}">Quitar</button></div>`).join('');
-  const listHtml=slots().filter(s=>IT[s.id]).sort((a,b)=>{const r=id=>({pack:0,armor:1,w:2}[IT[id][1]]??3);return r(a.id)-r(b.id)}).map(({id,i,n})=>{const k=IT[id][1],verb=k=='w'||k=='armor'||k=='pack'?'Equipar':k=='ammo'?'Cargar':'Usar';return `<div class="r"><button><img src="${icon(id)}" width="26" height="26" alt="" style="vertical-align:middle;border-bottom:3px solid ${COL[safeCat(id)]}"> ${safeName(id)}${n>1?' x'+n:''}${EQUIP(id)?' · '+(P.durInv[i]??100)+'%':''}</button><button data-u="${i}">${verb}</button><button data-d="${i}">Tirar</button></div>`}).join('');
-  p.innerHTML=`<h1>Mochila ${usedSlots()}/${cap()}</h1><p>Arma: ${P.w&&IT[P.w]?safeName(P.w)+' ('+(P.wDur??100)+'%)':'puños'}. Armadura: ${P.arm&&IT[P.arm]?safeName(P.arm)+' ('+(P.armDur??100)+'%)':'ninguna'}. Balas: ${P.ammo??0}.</p>`+
+  const packHtml=P.pack?`<div class="r"><button><img src="${icon(packId())}" width="26" height="26" alt="" style="vertical-align:middle"> ${TR('equipped')}: ${safeName(packId())} (${P.pack} ${TR('items')}${P.pack>=50?', stack x20':''}) · ${P.packDur??100}%</button><button data-q="pack">${TR('unequip')}</button></div>`:'';
+  const eqHtml=['arm','w'].filter(k=>P[k]&&IT[P[k]]).map(k=>`<div class="r"><button><img src="${icon(P[k])}" width="26" height="26" alt="" style="vertical-align:middle"> ${TR('equipped')}: ${safeName(P[k])} · ${P[k+'Dur']??100}%</button><button data-q="${k}">${TR('unequip')}</button></div>`).join('');
+  const listHtml=slots().filter(s=>IT[s.id]).sort((a,b)=>{const r=id=>({pack:0,armor:1,w:2}[IT[id][1]]??3);return r(a.id)-r(b.id)}).map(({id,i,n})=>{const k=IT[id][1],verb=k=='w'||k=='armor'||k=='pack'?TR('equip'):k=='ammo'?TR('load'):TR('use');return `<div class="r"><button><img src="${icon(id)}" width="26" height="26" alt="" style="vertical-align:middle;border-bottom:3px solid ${COL[safeCat(id)]}"> ${safeName(id)}${n>1?' x'+n:''}${EQUIP(id)?' · '+(P.durInv[i]??100)+'%':''}</button><button data-u="${i}">${verb}</button><button data-d="${i}">${TR('drop')}</button></div>`}).join('');
+  p.innerHTML=`<h1>${TR('backpack')} ${usedSlots()}/${cap()}</h1><p>${TR('weapon')}: ${P.w&&IT[P.w]?safeName(P.w)+' ('+(P.wDur??100)+'%)':TR('fistsLower')}. ${TR('armor')}: ${P.arm&&IT[P.arm]?safeName(P.arm)+' ('+(P.armDur??100)+'%)':TR('none')}. ${TR('bullets')}: ${P.ammo??0}.</p>`+
    packHtml+eqHtml+listHtml+
-   '<div class="r"><button data-c="1">Cerrar</button></div>'+btn('Guardar y salir al menú','data-go="main"');
+   '<div class="r"><button data-c="1">'+TR('close')+'</button></div>'+btn(TR('saveExit'),'data-go="main"');
  }catch(err){
-  p.innerHTML='<h1>Mochila</h1><p>No se pudo leer el inventario.</p><div class="r"><button data-c="1">Cerrar</button></div>'+btn('Guardar y salir al menú','data-go="main"');
+  p.innerHTML='<h1>'+TR('backpack')+'</h1><p>'+TR('invError')+'</p><div class="r"><button data-c="1">'+TR('close')+'</button></div>'+btn(TR('saveExit'),'data-go="main"');
  }
 }
 const btn=(t,a)=>`<div class="r"><button ${a}>${t}</button></div>`;
@@ -1265,47 +1301,48 @@ function menu(s='main'){
  const prevScroll=ms.dataset.sec==s?(ms.querySelector('.menu-scroll')?.scrollTop||0):0;ms.dataset.sec=s;
  let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){}
  const has=!!saved;
- const back='<button class="m-btn m-btn-ghost" data-go="main">← Volver al menú</button>';
+ const back='<button class="m-btn m-btn-ghost" data-go="main">'+TR('back')+'</button>';
  const footer='<div class="menu-footer"><span><b>DX GAMES</b></span></div>';
- const header='<div class="menu-badge"><i></i> Zona en cuarentena</div><div class="menu-title">Project Pocket<span>Infection</span></div><div class="menu-sub">Explora la ciudad, saquea refugios y sobrevive a la horda.</div>';
+ const header='<div class="menu-badge"><i></i> '+TR('quarantine')+'</div><div class="menu-title">Project Pocket<span>Infection</span></div><div class="menu-sub">'+TR('menuSub')+'</div>';
  if(s=='main'){
   let preview='';
   if(has&&saved.P){
-   const day=1+((saved.time||0)/1440|0),dfName=['Fácil','Normal','Difícil'][saved.P.df??2];
-   preview=`<div class="save-preview"><span>Partida: <b>Día ${day}</b> · ${dfName}</span><span>💀 <b>${saved.P.kills||0}</b> · ❤ <b>${Math.round(saved.P.hp||0)}</b></span></div>`;
+   const day=1+((saved.time||0)/1440|0),dfName=[TR('easy'),TR('normal'),TR('hard')][saved.P.df??2];
+   preview=`<div class="save-preview"><span>${TR('saveGame')}: <b>${TR('day')} ${day}</b> · ${dfName}</span><span>💀 <b>${saved.P.kills||0}</b> · ❤ <b>${Math.round(saved.P.hp||0)}</b></span></div>`;
   }
   ms.innerHTML=`<div class="menu-inner">${header}<div class="menu-card">${preview}<div class="menu-scroll"><div class="menu-actions">`+
-   (has?`<button class="m-btn m-btn-primary" data-s="1"><span>Continuar partida<span class="m-sub">Retoma donde lo dejaste</span></span><span class="m-ic">▶</span></button>`:'')+
-   `<button class="m-btn ${has?'':'m-btn-primary'}" data-go="play"><span>Nueva partida<span class="m-sub">Elige dificultad y empieza de cero</span></span><span class="m-ic">⚔</span></button>`+
-   `<button class="m-btn" data-go="set"><span>Ajustes<span class="m-sub">Audio, vibración y controles</span></span><span class="m-ic">⚙</span></button>`+
-   `<button class="m-btn m-btn-ghost" data-go="about">Acerca de</button>`+
+   (has?`<button class="m-btn m-btn-primary" data-s="1"><span>${TR('continueGame')}<span class="m-sub">${TR('continueSub')}</span></span><span class="m-ic">▶</span></button>`:'')+
+   `<button class="m-btn ${has?'':'m-btn-primary'}" data-go="play"><span>${TR('newGame')}<span class="m-sub">${TR('newGameSub')}</span></span><span class="m-ic">⚔</span></button>`+
+   `<button class="m-btn" data-go="set"><span>${TR('settings')}<span class="m-sub">${TR('settingsSub')}</span></span><span class="m-ic">⚙</span></button>`+
+   `<button class="m-btn m-btn-ghost" data-go="about">${TR('about')}</button>`+
    `</div></div></div></div>${footer}`;
  }
  if(s=='play'){
-  ms.innerHTML=`<div class="menu-inner">${header}<div class="menu-card"><div class="menu-section-title">Selecciona dificultad</div><div class="menu-section-desc">${has?'Iniciar una nueva partida reemplazará tu progreso actual.':'¿Cuánto tiempo podrás aguantar vivo?'}</div><div class="menu-scroll"><div class="menu-actions">`+
-   `<button class="m-btn diff-easy" data-df="0"><span>Fácil <span class="diff-tag">Superviviente</span><span class="m-sub">Menos zombis, más recursos y reaparición</span></span><span class="m-ic">→</span></button>`+
-   `<button class="m-btn diff-norm" data-df="1"><span>Normal <span class="diff-tag">Estándar</span><span class="m-sub">Equilibrio entre armas, botín y daño</span></span><span class="m-ic">→</span></button>`+
-   `<button class="m-btn m-btn-danger diff-hard" data-df="2"><span>Difícil <span class="diff-tag">Una vida</span><span class="m-sub">Hordas letales y muerte permanente</span></span><span class="m-ic">☠</span></button>`+
+  ms.innerHTML=`<div class="menu-inner">${header}<div class="menu-card"><div class="menu-section-title">${TR('selectDiff')}</div><div class="menu-section-desc">${has?TR('replaceWarn'):TR('howLong')}</div><div class="menu-scroll"><div class="menu-actions">`+
+   `<button class="m-btn diff-easy" data-df="0"><span>${TR('easy')} <span class="diff-tag">${TR('survivor')}</span><span class="m-sub">${TR('easySub')}</span></span><span class="m-ic">→</span></button>`+
+   `<button class="m-btn diff-norm" data-df="1"><span>${TR('normal')} <span class="diff-tag">${TR('standard')}</span><span class="m-sub">${TR('normalSub')}</span></span><span class="m-ic">→</span></button>`+
+   `<button class="m-btn m-btn-danger diff-hard" data-df="2"><span>${TR('hard')} <span class="diff-tag">${TR('oneLife')}</span><span class="m-sub">${TR('hardSub')}</span></span><span class="m-ic">☠</span></button>`+
    back+`</div></div></div></div>${footer}`;
  }
  if(s=='set'){
-  const row=(label,desc,on,attr)=>`<div class="set-row"><div><span class="set-lbl">${label}</span><span class="set-desc">${desc}</span></div><button class="toggle-pill ${on?'on':''}" ${attr}>${on?'SÍ':'NO'}</button></div>`;
-  ms.innerHTML=`<div class="menu-inner">${header}<div class="menu-card"><div class="menu-section-title">Ajustes</div><div class="menu-section-desc">Configura tu experiencia de juego</div><div class="menu-scroll">`+
-   row('Música','Banda sonora dinámica día/noche y persecución',musOn,'data-mus="1"')+
-   row('Ambiente','Ciudad, interior, noche y lluvia en tiempo real',ambOn,'data-amb="1"')+
-   row('Efectos de sonido','Pasos, disparos, puertas, botín y acciones',sndOn,'data-snd="1"')+
-  row('Mobs','Voces del jugador, zombis y sonidos de hordas',mobOn,'data-mob="1"')+
-   row('Vibración','Respuesta háptica al recibir daño',vib,'data-v="1"')+
-   `<div class="controls-box"><b>Móvil:</b> arrastra abajo a la izquierda para moverte · pellizca para zoom.</div>`+
+  const row=(label,desc,on,attr)=>`<div class="set-row"><div><span class="set-lbl">${label}</span><span class="set-desc">${desc}</span></div><button class="toggle-pill ${on?'on':''}" ${attr}>${on?TR('yes'):TR('no')}</button></div>`;
+  ms.innerHTML=`<div class="menu-inner">${header}<div class="menu-card"><div class="menu-section-title">${TR('settings')}</div><div class="menu-section-desc">${TR('settingsDesc')}</div><div class="menu-scroll">`+
+   `<div class="set-row"><div><span class="set-lbl">${TR('language')}</span><span class="set-desc">${TR('languageDesc')}</span></div><div style="display:flex;gap:6px"><button class="toggle-pill ${LANG=='es'?'on':''}" data-lang="es">Español</button><button class="toggle-pill ${LANG=='en'?'on':''}" data-lang="en">English</button></div></div>`+
+   row(TR('music'),TR('musicDesc'),musOn,'data-mus="1"')+
+   row(TR('ambience'),TR('ambDesc'),ambOn,'data-amb="1"')+
+   row(TR('sfx'),TR('sfxDesc'),sndOn,'data-snd="1"')+
+  row('Mobs',TR('mobsDesc'),mobOn,'data-mob="1"')+
+   row(TR('vibration'),TR('vibDesc'),vib,'data-v="1"')+
+   `<div class="controls-box">${TR('controls')}</div>`+
    `</div><div class="menu-actions" style="margin-top:12px">${back}</div></div></div>${footer}`;
  }
  if(s=='about'){
-  ms.innerHTML=`<div class="menu-inner">${header}<div class="menu-card" style="text-align:center"><div class="menu-section-title">Acerca de</div><div class="menu-scroll"><p style="font-size:13px;color:#efe9d6;margin:10px 0 4px"><b>Project Pocket Infection 2D</b></p><p style="font-size:11px;color:#e2ad3b;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px">Alpha 1</p><p style="font-size:12px;color:#b8bfb2;margin-bottom:14px">Creado por <b>DX GAMES</b>.<br>Supervivencia urbana zombi con ciclo día/noche, clima dinámico y saqueo de edificios.</p></div><div class="menu-actions">${back}</div></div></div>${footer}`;
+  ms.innerHTML=`<div class="menu-inner">${header}<div class="menu-card" style="text-align:center"><div class="menu-section-title">${TR('about')}</div><div class="menu-scroll"><p style="font-size:13px;color:#efe9d6;margin:10px 0 4px"><b>Project Pocket Infection 2D</b></p><p style="font-size:11px;color:#e2ad3b;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px">Alpha 1</p><p style="font-size:12px;color:#b8bfb2;margin-bottom:14px">${TR('createdBy')} <b>DX GAMES</b>.<br>${TR('aboutText')}</p></div><div class="menu-actions">${back}</div></div></div>${footer}`;
  }
  const sc=ms.querySelector('.menu-scroll');if(sc&&prevScroll)sc.scrollTop=prevScroll;
 }
 const onUiClick=e=>{
- const btnEl=e.target.closest('[data-s],[data-df],[data-go],[data-mus],[data-amb],[data-snd],[data-mob],[data-v],[data-r],[data-u],[data-q],[data-d],[data-c]');
+ const btnEl=e.target.closest('[data-s],[data-df],[data-go],[data-mus],[data-amb],[data-snd],[data-mob],[data-v],[data-lang],[data-r],[data-u],[data-q],[data-d],[data-c]');
  const d=(btnEl?btnEl.dataset:e.target.dataset);
  if(d.s!=null)start(1);
  if(d.df!=null)start(0,+d.df);
@@ -1314,12 +1351,13 @@ const onUiClick=e=>{
  if(d.amb){ambOn=!ambOn;try{localStorage.setItem('ppi_ambiente',ambOn?'1':'0')}catch(e){}audioInit();ambUpdate(true);if(!ambOn){for(const a of[loopExt,loopNight,loopInt])a.pause();ambActive=null}menu('set')}
  if(d.snd){sndOn=!sndOn;try{localStorage.setItem('ppi_sonido',sndOn?'1':'0')}catch(e){}if(sndOn){audioInit();sfx('ui_click')}menu('set')}
  if(d.mob){mobOn=!mobOn;try{localStorage.setItem('ppi_mobs',mobOn?'1':'0')}catch(e){}if(!mobOn){for(const p of players)if(MOB_SFX.includes(p.name)){p.el.pause();p.z=null}loopHorde1.pause();loopHorde2.pause()}else audioInit();ambUpdate(true);menu('set')}
- if(d.go||d.df!=null||d.s!=null||d.c||d.u!=null||d.q||d.d!=null)sfx('ui_click',.8);
+ if(d.go||d.df!=null||d.s!=null||d.c||d.u!=null||d.q||d.d!=null||d.lang)sfx('ui_click',.8);
+ if(d.lang)setLang(d.lang);
  if(d.v){vib=!vib;try{localStorage.setItem('ppi_vib',vib?'1':'0')}catch(e){}if(vib&&navigator.vibrate)navigator.vibrate(90);menu('set')}
  if(d.r){[P.x,P.y]=P.bed||[3.5*T,3.5*T];P.hp=P.food=P.water=P.sta=100;P.inf=0;zs=zs.filter(z=>Math.hypot(z.x-P.x,z.y-P.y)>12*T);state='play';$('panel').hidden=true;save()}
  if(d.u!=null)useItem(+d.u);
  if(d.q){
-  if(d.q=='pack'){if(usedSlots()<6){addInv(packId(),P.packDur);P.pack=0;P.packDur=null}else say('Vacía la mochila antes de quitártela.')}
+  if(d.q=='pack'){if(usedSlots()<6){addInv(packId(),P.packDur);P.pack=0;P.packDur=null}else say(TR('emptyBackpack'))}
   else if(fits(P[d.q])){addInv(P[d.q],P[d.q+'Dur']);P[d.q]=null;P[d.q+'Dur']=null}
   inventory()}
  if(d.d!=null){P.inv.splice(+d.d,1);P.durInv.splice(+d.d,1);inventory()}
@@ -1351,7 +1389,7 @@ cv.addEventListener('pointerup',e=>{
  const bed=nearBed(v.x*T,v.z*T,.9*T);if(bed)return sleep(...bed);
  const door=nearDoor(v.x*T,v.z*T,1.2*T);
  if(!door)return;
- if(Math.hypot((door[0]+.5)*T-P.x,(door[1]+.5)*T-P.y)<2.5*T)toggle(...door);else say('Acércate a la puerta.');
+ if(Math.hypot((door[0]+.5)*T-P.x,(door[1]+.5)*T-P.y)<2.5*T)toggle(...door);else say(TR('nearDoor'));
 });
 cv.onwheel=e=>zoom=clamp(zoom+e.deltaY*.01,8,22);
 $('atk').onpointerdown=attack;$('use').onpointerdown=use;
@@ -1401,7 +1439,7 @@ function update(dt){
    spawnFx(P.x,P.y,'#9d1c16',6,55,.32);
    addDecal(P.x,P.y,3.5,'#5e1310',P.y>=N*T?1:0);
    if(vib&&navigator.vibrate)navigator.vibrate(90);
-   if(Math.random()<.15*D().inf*(1-prot)){P.inf=Math.max(P.inf,5);sfx('mordida');say('¡Te han mordido! Busca antibióticos.')}
+   if(Math.random()<.15*D().inf*(1-prot)){P.inf=Math.max(P.inf,5);sfx('mordida');say(TR('bitten'))}
   }
  }
  for(let i=fx.length-1;i>=0;i--){
@@ -1409,7 +1447,7 @@ function update(dt){
   if(f.t>=f.life){fx.splice(i,1);continue}
   if(!f.tracer&&!f.arc){f.x+=f.vx*dt;f.y+=f.vy*dt;f.vx*=.92;f.vy*=.92}
  }
- if(isNight()!=wasNight){wasNight=!wasNight;if(wasNight)sfx('noche');say(wasNight?'🌙 Cae la noche: llegan más zombis. Busca refugio.':'☀️ Amanece: la horda se dispersa.')}
+ if(isNight()!=wasNight){wasNight=!wasNight;if(wasNight)sfx('noche');say(wasNight?TR('nightFalls'):TR('dawn'))}
  if(Math.random()<dt*60){
   if(zs.length-homeN<goal())spawn(14);
   else if(zs.length-homeN>goal()){const i=Math.random()*zs.length|0,z=zs[i];if(!z.home&&z.see<=0&&Math.hypot(z.x-P.x,z.y-P.y)>14*T)zs.splice(i,1)}
@@ -1417,7 +1455,7 @@ function update(dt){
  if(P.hp<=0){
   state='dead';sfx('muerte');const easy=P.df<2;
   if(!easy)try{localStorage.removeItem(KEY)}catch(e){}
-  show(`<h1>Has muerto</h1><p>Llegaste al día ${1+(time/1440|0)} y eliminaste ${P.kills} zombis.</p>`+(easy?btn('Reaparecer','data-r="1"'):'')+btn('Menú principal','data-go="main"'));
+  show(`<h1>${TR('dead')}</h1><p>${TR('deadText').replace('{d}',1+(time/1440|0)).replace('{k}',P.kills)}</p>`+(easy?btn(TR('respawnBtn'),'data-r="1"'):'')+btn(TR('mainMenu'),'data-go="main"'));
  }
 }
 const isNight=()=>{const h=time/60%24;return h>=20||h<6};
@@ -1713,9 +1751,9 @@ function hud(){
  const bar=(n,v,c)=>`<div class="hud-bar">${n}<div class="b"><i style="width:${Math.max(0,Math.min(100,v))}%;background:${c}"></i></div></div>`;
  const h=time/60%24|0,m=time%60|0;
  const wxIcon=weather.type=='storm'?'⛈ ':weather.type=='rain'?'🌧 ':'';
- const weapon=P.w?`<div class="hud-equip"><img src="${icon(P.w)}"><span>${IT[P.w][0]}<small>${P.wDur}% de estado${P.w=='pistola'?' · '+P.ammo+' balas':''}</small></span></div>`:`<div class="hud-equip"><span>Puños<small>Sin arma equipada</small></span></div>`;
- const armor=P.arm?`<div class="hud-equip"><img src="${icon(P.arm)}"><span>${IT[P.arm][0]}<small>${P.armDur}% · protección ${Math.round(IT[P.arm][2]*100)}%</small></span></div>`:'';
- $('hud').innerHTML=`<div class="hud-box"><div class="hud-top"><span>${isNight()?'NOCHE':'DÍA'} ${1+(time/1440|0)}</span><span>${wxIcon}${h}:${String(m).padStart(2,'0')}</span></div><div class="hud-stats"><span>Zombis abatidos: ${P.kills}</span><span>${P.inf>0?'Infección: '+Math.round(P.inf)+'%':'Estable'}</span></div>${weapon}${armor}<div class="hud-bars">${bar('Salud',P.hp,'#d94e45')}${bar('Energía',P.sta,'#8dbb63')}${bar('Comida',P.food,'#d8a235')}${bar('Agua',P.water,'#4a9dc4')}${P.inf?bar('Infección',P.inf,'#a45bb5'):''}</div></div>`;
+ const weapon=P.w?`<div class="hud-equip"><img src="${icon(P.w)}"><span>${itemName(P.w)}<small>${P.wDur}% ${TR('condition')}${P.w=='pistola'?' · '+P.ammo+' '+TR('bulletsLower'):''}</small></span></div>`:`<div class="hud-equip"><span>${TR('fists')}<small>${TR('noWeapon')}</small></span></div>`;
+ const armor=P.arm?`<div class="hud-equip"><img src="${icon(P.arm)}"><span>${itemName(P.arm)}<small>${P.armDur}% · ${TR('protection')} ${Math.round(IT[P.arm][2]*100)}%</small></span></div>`:'';
+ $('hud').innerHTML=`<div class="hud-box"><div class="hud-top"><span>${isNight()?TR('night'):TR('dayCaps')} ${1+(time/1440|0)}</span><span>${wxIcon}${h}:${String(m).padStart(2,'0')}</span></div><div class="hud-stats"><span>${TR('zombiesDown')}: ${P.kills}</span><span>${P.inf>0?TR('infection')+': '+Math.round(P.inf)+'%':TR('stable')}</span></div>${weapon}${armor}<div class="hud-bars">${bar(TR('health'),P.hp,'#d94e45')}${bar(TR('energy'),P.sta,'#8dbb63')}${bar(TR('food'),P.food,'#d8a235')}${bar(TR('water'),P.water,'#4a9dc4')}${P.inf?bar(TR('infection'),P.inf,'#a45bb5'):''}</div></div>`;
 }
 function loop(t){
  const dt=Math.min(.05,(t-last)/1000);last=t;
@@ -1742,6 +1780,7 @@ $('start-btn').onclick=()=>{
  $('menu-screen').hidden=false;startEmbers();
  const ss=$('start-screen');ss.classList.add('fade');setTimeout(()=>ss.hidden=true,750);
 };
+applyStaticLang();
 menu();
 $('menu-screen').hidden=true;
 requestAnimationFrame(loop);
