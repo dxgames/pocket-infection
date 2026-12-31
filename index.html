@@ -107,6 +107,7 @@ html,body{position:fixed;inset:0;width:100%;overscroll-behavior:none}
 <div id="bubble"></div>
 <button class="a" id="atk" style="right:14px;bottom:30px;border-color:#d45b4a">Atacar</button>
 <button class="a" id="use" style="right:92px;bottom:30px;border-color:#68b3d4">Usar</button>
+<button class="a" id="reload" style="right:170px;bottom:30px;border:3px solid #000;background:linear-gradient(180deg,#2a2f2c,#111512);box-shadow:0 0 0 2px #000,0 4px 10px #000a" hidden>Recargar</button>
 <button class="a" id="run" style="right:14px;bottom:108px">Correr</button>
 <button class="a" id="bag" style="right:92px;bottom:108px">🎒<br>Mochila</button>
 <canvas id="mini" width="224" height="224" style="position:fixed;left:auto;bottom:auto;right:10px;top:calc(10px + env(safe-area-inset-top,0px));width:112px;height:112px;border:2px solid #d8a235;border-radius:10px;background:#1c2320" hidden></canvas>
@@ -121,10 +122,10 @@ const N=320,NH=1136,T=24,KEY='ppi_save5';
 // ===== Idiomas =====
 let LANG='en';try{const savedLang=localStorage.getItem('ppi_lang');LANG=savedLang=='es'||savedLang=='en'?savedLang:((navigator.language||'').toLowerCase().startsWith('es')?'es':'en')}catch(e){LANG=(navigator.language||'').toLowerCase().startsWith('es')?'es':'en'}
 const I18N={
-es:{quarantine:'Zona en cuarentena',start:'Iniciar',landscape:'Se recomienda jugar en horizontal',attack:'Atacar',use:'Usar',run:'Correr',backpack:'Mochila',mapTitle:'Mapa de la ciudad',mapHint:'Arrastra para moverte, pellizca para acercar',you:'Tú',respawn:'Reaparición',searched:'Registrado',loot:'Botín',poor:'Pobre',normal:'Normal',good:'Bueno',excellent:'Excelente',close:'Cerrar',menuSub:'Explora la ciudad, saquea refugios y sobrevive a la horda.',back:'← Volver al menú',saveGame:'Partida',day:'Día',continueGame:'Continuar partida',continueSub:'Retoma donde lo dejaste',newGame:'Nueva partida',newGameSub:'Elige dificultad y empieza de cero',settings:'Ajustes',settingsSub:'Audio, vibración y controles',about:'Acerca de',selectDiff:'Selecciona dificultad',replaceWarn:'Iniciar una nueva partida reemplazará tu progreso actual.',howLong:'¿Cuánto tiempo podrás aguantar vivo?',easy:'Fácil',survivor:'Superviviente',easySub:'Menos zombis, más recursos y reaparición',standard:'Estándar',normalSub:'Equilibrio entre armas, botín y daño',hard:'Difícil',oneLife:'Una vida',hardSub:'Hordas letales y muerte permanente',settingsDesc:'Configura tu experiencia de juego',music:'Música',musicDesc:'Banda sonora dinámica día/noche y persecución',ambience:'Ambiente',ambDesc:'Ciudad, interior, noche y lluvia en tiempo real',sfx:'Efectos de sonido',sfxDesc:'Pasos, disparos, puertas, botín y acciones',mobsDesc:'Voces del jugador, zombis y sonidos de hordas',vibration:'Vibración',vibDesc:'Respuesta háptica al recibir daño',controls:'<b>Móvil:</b> arrastra abajo a la izquierda para moverte · pellizca para zoom.',yes:'SÍ',no:'NO',language:'Idioma',languageDesc:'Toca una opción para cambiar el idioma',createdBy:'Creado por',aboutText:'Supervivencia urbana zombi con ciclo día/noche, clima dinámico y saqueo de edificios.',weapon:'Arma',armor:'Armadura',bullets:'Balas',fistsLower:'puños',none:'ninguna',equipped:'Equipado',items:'objetos',unequip:'Quitar',equip:'Equipar',load:'Cargar',drop:'Tirar',saveExit:'Guardar y salir al menú',invError:'No se pudo leer el inventario.',object:'Objeto',night:'NOCHE',dayCaps:'DÍA',zombiesDown:'Zombis abatidos',infection:'Infección',stable:'Estable',health:'Salud',energy:'Energía',food:'Comida',water:'Agua',condition:'de estado',bulletsLower:'balas',fists:'Puños',noWeapon:'Sin arma equipada',protection:'protección',doorForced:'¡Forzaste la puerta y se abrió!',doorHit:'Golpeas la puerta: ',respawnSaved:'Punto de reaparición guardado. ',slept:'Dormiste hasta el amanecer.',sleepNight:'Solo puedes dormir de noche.',moveDoorFrame:'Sal del marco para cerrar la puerta.',carSearched:'Este auto ya fue registrado.',carEmpty:'Registraste el auto: no había nada.',backpackFull:'La mochila está llena.',carFound:'En el auto encontraste: ',found:'Encontraste: ',nothingHere:'No hay nada que usar aquí.',emptyBackpack:'Vacía la mochila antes de quitártela.',nearBed:'Acércate a la cama.',nearStairs:'Acércate a la escalera.',floor:'Piso ',groundFloor:'Planta baja',tutorial:'Registra edificios. Junto a una puerta o un mueble, pulsa Usar.',nearDoor:'Acércate a la puerta.',bitten:'¡Te han mordido! Busca antibióticos.',nightFalls:'🌙 Cae la noche: llegan más zombis. Busca refugio.',dawn:'☀️ Amanece: la horda se dispersa.',broke:' se rompió y se tiró.',wxStormNear:'⛈ Se aproxima una tormenta eléctrica.',wxRainStart:'🌧 Comienza a llover.',wxStormWorse:'⚡ La lluvia empeora: ¡tormenta eléctrica!',wxClearing:'☀ La lluvia empieza a despejar.',wxLightRain:'🌧 La tormenta cede a lluvia ligera.',wxStormGone:'☀ La tormenta se aleja.',dead:'Has muerto',deadText:'Llegaste al día {d} y eliminaste {k} zombis.',respawnBtn:'Reaparecer',mainMenu:'Menú principal'},
-en:{quarantine:'Quarantine zone',start:'Start',landscape:'Landscape mode recommended',attack:'Attack',use:'Use',run:'Run',backpack:'Backpack',mapTitle:'City map',mapHint:'Drag to move, pinch to zoom',you:'You',respawn:'Respawn',searched:'Searched',loot:'Loot',poor:'Poor',normal:'Normal',good:'Good',excellent:'Excellent',close:'Close',menuSub:'Explore the city, loot shelters and survive the horde.',back:'← Back to menu',saveGame:'Save',day:'Day',continueGame:'Continue game',continueSub:'Pick up where you left off',newGame:'New game',newGameSub:'Choose a difficulty and start fresh',settings:'Settings',settingsSub:'Audio, vibration and controls',about:'About',selectDiff:'Select difficulty',replaceWarn:'Starting a new game will replace your current progress.',howLong:'How long can you stay alive?',easy:'Easy',survivor:'Survivor',easySub:'Fewer zombies, more resources and respawn',standard:'Standard',normalSub:'A balance of weapons, loot and damage',hard:'Hard',oneLife:'One life',hardSub:'Deadly hordes and permanent death',settingsDesc:'Set up your game experience',music:'Music',musicDesc:'Dynamic day/night and pursuit soundtrack',ambience:'Ambience',ambDesc:'City, indoors, night and rain in real time',sfx:'Sound effects',sfxDesc:'Steps, shots, doors, loot and actions',mobsDesc:'Player voices, zombies and horde sounds',vibration:'Vibration',vibDesc:'Haptic feedback when you take damage',controls:'<b>Mobile:</b> drag at the bottom left to move · pinch to zoom.',yes:'YES',no:'NO',language:'Language',languageDesc:'Tap an option to change the language',createdBy:'Created by',aboutText:'Urban zombie survival with a day/night cycle, dynamic weather and building looting.',weapon:'Weapon',armor:'Armor',bullets:'Bullets',fistsLower:'fists',none:'none',equipped:'Equipped',items:'items',unequip:'Unequip',equip:'Equip',load:'Load',drop:'Drop',saveExit:'Save and exit to menu',invError:'The inventory could not be read.',object:'Item',night:'NIGHT',dayCaps:'DAY',zombiesDown:'Zombies down',infection:'Infection',stable:'Stable',health:'Health',energy:'Energy',food:'Food',water:'Water',condition:'condition',bulletsLower:'bullets',fists:'Fists',noWeapon:'No weapon equipped',protection:'protection',doorForced:'You forced the door open!',doorHit:'You hit the door: ',respawnSaved:'Respawn point saved. ',slept:'You slept until dawn.',sleepNight:'You can only sleep at night.',moveDoorFrame:'Step out of the doorway to close the door.',carSearched:'This car has already been searched.',carEmpty:'You searched the car: there was nothing.',backpackFull:'Your backpack is full.',carFound:'In the car you found: ',found:'You found: ',nothingHere:'There is nothing to use here.',emptyBackpack:'Empty your backpack before taking it off.',nearBed:'Get closer to the bed.',nearStairs:'Get closer to the stairs.',floor:'Floor ',groundFloor:'Ground floor',tutorial:'Search buildings. Next to a door or furniture, tap Use.',nearDoor:'Get closer to the door.',bitten:'You have been bitten! Find antibiotics.',nightFalls:'🌙 Night falls: more zombies are coming. Find shelter.',dawn:'☀️ Dawn breaks: the horde scatters.',broke:' broke and was dropped.',wxStormNear:'⛈ An electric storm is approaching.',wxRainStart:'🌧 It starts to rain.',wxStormWorse:'⚡ The rain gets worse: electric storm!',wxClearing:'☀ The rain starts to clear.',wxLightRain:'🌧 The storm eases into light rain.',wxStormGone:'☀ The storm moves away.',dead:'You died',deadText:'You reached day {d} and took down {k} zombies.',respawnBtn:'Respawn',mainMenu:'Main menu'}};
+es:{quarantine:'Zona en cuarentena',start:'Iniciar',landscape:'Se recomienda jugar en horizontal',attack:'Atacar',use:'Usar',run:'Correr',backpack:'Mochila',mapTitle:'Mapa de la ciudad',mapHint:'Arrastra para moverte, pellizca para acercar',you:'Tú',respawn:'Reaparición',searched:'Registrado',loot:'Botín',poor:'Pobre',normal:'Normal',good:'Bueno',excellent:'Excelente',close:'Cerrar',menuSub:'Explora la ciudad, saquea refugios y sobrevive a la horda.',back:'← Volver al menú',saveGame:'Partida',day:'Día',continueGame:'Continuar partida',continueSub:'Retoma donde lo dejaste',newGame:'Nueva partida',newGameSub:'Elige dificultad y empieza de cero',settings:'Ajustes',settingsSub:'Audio, vibración y controles',about:'Acerca de',selectDiff:'Selecciona dificultad',replaceWarn:'Iniciar una nueva partida reemplazará tu progreso actual.',howLong:'¿Cuánto tiempo podrás aguantar vivo?',easy:'Fácil',survivor:'Superviviente',easySub:'Menos zombis, más recursos y reaparición',standard:'Estándar',normalSub:'Equilibrio entre armas, botín y daño',hard:'Difícil',oneLife:'Una vida',hardSub:'Hordas letales y muerte permanente',settingsDesc:'Configura tu experiencia de juego',music:'Música',musicDesc:'Banda sonora dinámica día/noche y persecución',ambience:'Ambiente',ambDesc:'Ciudad, interior, noche y lluvia en tiempo real',sfx:'Efectos de sonido',sfxDesc:'Pasos, disparos, puertas, botín y acciones',mobsDesc:'Voces del jugador, zombis y sonidos de hordas',vibration:'Vibración',vibDesc:'Respuesta háptica al recibir daño',controls:'<b>Móvil:</b> arrastra abajo a la izquierda para moverte · pellizca para zoom.',yes:'SÍ',no:'NO',language:'Idioma',languageDesc:'Toca una opción para cambiar el idioma',createdBy:'Creado por',aboutText:'Supervivencia urbana zombi con ciclo día/noche, clima dinámico y saqueo de edificios.',weapon:'Arma',armor:'Armadura',bullets:'Balas',fistsLower:'puños',none:'ninguna',equipped:'Equipado',items:'objetos',unequip:'Quitar',equip:'Equipar',load:'Cargar',drop:'Tirar',saveExit:'Guardar y salir al menú',invError:'No se pudo leer el inventario.',object:'Objeto',night:'NOCHE',dayCaps:'DÍA',zombiesDown:'Zombis abatidos',infection:'Infección',stable:'Estable',health:'Salud',energy:'Energía',food:'Comida',water:'Agua',condition:'de estado',bulletsLower:'balas',fists:'Puños',noWeapon:'Sin arma equipada',protection:'protección',doorForced:'¡Forzaste la puerta y se abrió!',doorHit:'Golpeas la puerta: ',respawnSaved:'Punto de reaparición guardado. ',slept:'Dormiste hasta el amanecer.',sleepNight:'Solo puedes dormir de noche.',moveDoorFrame:'Sal del marco para cerrar la puerta.',carSearched:'Este auto ya fue registrado.',carEmpty:'Registraste el auto: no había nada.',backpackFull:'La mochila está llena.',reload:'Recargar',noBullets:'No tienes balas en la mochila.',reallyTake:'¿En realidad quiero llevarme esto?',reloaded:'Pistola recargada: +8 balas.',carFound:'En el auto encontraste: ',found:'Encontraste: ',nothingHere:'No hay nada que usar aquí.',emptyBackpack:'Vacía la mochila antes de quitártela.',nearBed:'Acércate a la cama.',nearStairs:'Acércate a la escalera.',floor:'Piso ',groundFloor:'Planta baja',tutorial:'Registra edificios. Junto a una puerta o un mueble, pulsa Usar.',nearDoor:'Acércate a la puerta.',bitten:'¡Te han mordido! Busca antibióticos.',nightFalls:'🌙 Cae la noche: llegan más zombis. Busca refugio.',dawn:'☀️ Amanece: la horda se dispersa.',broke:' se rompió y se tiró.',wxStormNear:'⛈ Se aproxima una tormenta eléctrica.',wxRainStart:'🌧 Comienza a llover.',wxStormWorse:'⚡ La lluvia empeora: ¡tormenta eléctrica!',wxClearing:'☀ La lluvia empieza a despejar.',wxLightRain:'🌧 La tormenta cede a lluvia ligera.',wxStormGone:'☀ La tormenta se aleja.',dead:'Has muerto',deadText:'Llegaste al día {d} y eliminaste {k} zombis.',respawnBtn:'Reaparecer',mainMenu:'Menú principal'},
+en:{quarantine:'Quarantine zone',start:'Start',landscape:'Landscape mode recommended',attack:'Attack',use:'Use',run:'Run',backpack:'Backpack',mapTitle:'City map',mapHint:'Drag to move, pinch to zoom',you:'You',respawn:'Respawn',searched:'Searched',loot:'Loot',poor:'Poor',normal:'Normal',good:'Good',excellent:'Excellent',close:'Close',menuSub:'Explore the city, loot shelters and survive the horde.',back:'← Back to menu',saveGame:'Save',day:'Day',continueGame:'Continue game',continueSub:'Pick up where you left off',newGame:'New game',newGameSub:'Choose a difficulty and start fresh',settings:'Settings',settingsSub:'Audio, vibration and controls',about:'About',selectDiff:'Select difficulty',replaceWarn:'Starting a new game will replace your current progress.',howLong:'How long can you stay alive?',easy:'Easy',survivor:'Survivor',easySub:'Fewer zombies, more resources and respawn',standard:'Standard',normalSub:'A balance of weapons, loot and damage',hard:'Hard',oneLife:'One life',hardSub:'Deadly hordes and permanent death',settingsDesc:'Set up your game experience',music:'Music',musicDesc:'Dynamic day/night and pursuit soundtrack',ambience:'Ambience',ambDesc:'City, indoors, night and rain in real time',sfx:'Sound effects',sfxDesc:'Steps, shots, doors, loot and actions',mobsDesc:'Player voices, zombies and horde sounds',vibration:'Vibration',vibDesc:'Haptic feedback when you take damage',controls:'<b>Mobile:</b> drag at the bottom left to move · pinch to zoom.',yes:'YES',no:'NO',language:'Language',languageDesc:'Tap an option to change the language',createdBy:'Created by',aboutText:'Urban zombie survival with a day/night cycle, dynamic weather and building looting.',weapon:'Weapon',armor:'Armor',bullets:'Bullets',fistsLower:'fists',none:'none',equipped:'Equipped',items:'items',unequip:'Unequip',equip:'Equip',load:'Load',drop:'Drop',saveExit:'Save and exit to menu',invError:'The inventory could not be read.',object:'Item',night:'NIGHT',dayCaps:'DAY',zombiesDown:'Zombies down',infection:'Infection',stable:'Stable',health:'Health',energy:'Energy',food:'Food',water:'Water',condition:'condition',bulletsLower:'bullets',fists:'Fists',noWeapon:'No weapon equipped',protection:'protection',doorForced:'You forced the door open!',doorHit:'You hit the door: ',respawnSaved:'Respawn point saved. ',slept:'You slept until dawn.',sleepNight:'You can only sleep at night.',moveDoorFrame:'Step out of the doorway to close the door.',carSearched:'This car has already been searched.',carEmpty:'You searched the car: there was nothing.',backpackFull:'Your backpack is full.',reload:'Reload',noBullets:'You have no bullets in your backpack.',reallyTake:'Do I really want to take this?',reloaded:'Pistol reloaded: +8 bullets.',carFound:'In the car you found: ',found:'You found: ',nothingHere:'There is nothing to use here.',emptyBackpack:'Empty your backpack before taking it off.',nearBed:'Get closer to the bed.',nearStairs:'Get closer to the stairs.',floor:'Floor ',groundFloor:'Ground floor',tutorial:'Search buildings. Next to a door or furniture, tap Use.',nearDoor:'Get closer to the door.',bitten:'You have been bitten! Find antibiotics.',nightFalls:'🌙 Night falls: more zombies are coming. Find shelter.',dawn:'☀️ Dawn breaks: the horde scatters.',broke:' broke and was dropped.',wxStormNear:'⛈ An electric storm is approaching.',wxRainStart:'🌧 It starts to rain.',wxStormWorse:'⚡ The rain gets worse: electric storm!',wxClearing:'☀ The rain starts to clear.',wxLightRain:'🌧 The storm eases into light rain.',wxStormGone:'☀ The storm moves away.',dead:'You died',deadText:'You reached day {d} and took down {k} zombies.',respawnBtn:'Respawn',mainMenu:'Main menu'}};
 const TR=k=>I18N[LANG][k]||I18N.es[k]||k;
-const ITEM_EN={pan:'Bread',lata:'Canned food',agua:'Water bottle',refresco:'Soda',venda:'Bandage',botiquin:'Medkit',antib:'Antibiotics',cuchillo:'Knife',bate:'Bat',hacha:'Axe',pistola:'Pistol',balas:'Bullets (x8)',chaqueta:'Leather jacket',chaleco:'Bulletproof vest',mochila_peq:'Small backpack',mochila_med:'Medium backpack',mochila:'Large backpack',mochila_mil:'Military backpack'};
+const ITEM_EN={pan:'Bread',lata:'Canned food',agua:'Water bottle',refresco:'Soda',venda:'Bandage',botiquin:'Medkit',antib:'Antibiotics',cuchillo:'Knife',bate:'Bat',hacha:'Axe',pistola:'Pistol',balas:'Bullets (x8)',chaqueta:'Leather jacket',chaleco:'Bulletproof vest',pistola_mira:'Scoped pistol',chaleco_mil:'Military vest',mochila_peq:'Small backpack',mochila_med:'Medium backpack',mochila:'Large backpack',mochila_mil:'Military backpack'};
 const itemName=id=>LANG=='en'&&ITEM_EN[id]?ITEM_EN[id]:IT[id][0];
 function applyStaticLang(){
  document.documentElement.lang=LANG;
@@ -133,6 +134,7 @@ function applyStaticLang(){
  const sub=document.querySelector('#start-screen .menu-sub');if(sub)sub.textContent=TR('landscape');
  if($('atk'))$('atk').textContent=TR('attack');
  if($('use'))$('use').textContent=TR('use');
+ if($('reload'))$('reload').textContent=TR('reload');
  if($('run'))$('run').textContent=TR('run');
  if($('bag'))$('bag').innerHTML='🎒<br>'+TR('backpack');
  const big=$('big');
@@ -158,9 +160,9 @@ const IT={
  pan:['Pan','food',25],lata:['Lata de comida','food',40],
  agua:['Botella de agua','drink',45],refresco:['Refresco','drink',25],
  venda:['Venda','med',25],botiquin:['Botiquín','med',60],antib:['Antibióticos','anti',45],
- cuchillo:['Cuchillo','w',28],bate:['Bate','w',40],hacha:['Hacha','w',65],pistola:['Pistola','w',75],
+ cuchillo:['Cuchillo','w',28],bate:['Bate','w',40],hacha:['Hacha','w',65],pistola:['Pistola','w',75],pistola_mira:['Pistola con mira','w',95],
  balas:['Balas (x8)','ammo',8],
- chaqueta:['Chaqueta de cuero','armor',.25],chaleco:['Chaleco antibalas','armor',.5],
+ chaqueta:['Chaqueta de cuero','armor',.25],chaleco:['Chaleco antibalas','armor',.5],chaleco_mil:['Chaleco militar','armor',.65],
  mochila_peq:['Mochila pequeña','pack',9],mochila_med:['Mochila mediana','pack',14],mochila:['Mochila grande','pack',20],mochila_mil:['Mochila militar','pack',50]};
 const LOOT={
  apartamentos:['pan','lata','agua','refresco','venda','cuchillo','bate','chaqueta','mochila'],
@@ -177,11 +179,14 @@ const FIXED_DT = 1 / 60;
 const EQUIP=id=>['w','armor','pack'].includes(IT[id][1]);
 const PACK_ID={9:'mochila_peq',14:'mochila_med',20:'mochila',50:'mochila_mil'};
 const packId=()=>PACK_ID[P.pack]||'mochila';
-const rollPack=()=>{const r=Math.random();return r<.85?'mochila_peq':r<.97?'mochila_med':'mochila'};
-const resolveLoot=id=>id=='mochila'?rollPack().replace('mochila_mil','mochila'):id;
-const newDur=id=>EQUIP(id)?ri2(35,100):null;
+const rollPack=k=>{const r=k==null?Math.random():((k*2654435761+P.seed*97)>>>0)%1000/1000;return r<.83?'mochila_peq':r<.98?'mochila_med':'mochila'};
+const resolveLoot=(id,k)=>id=='mochila'?rollPack(k):id;
+// Colores únicos por mochila: loot, inventario y equipada usan la misma fuente
+const PACK_COLORS={mochila_peq:['#7a6a4a','#5d5138'],mochila_med:['#3565a8','#274a7d'],mochila:['#b3362c','#7e241f'],mochila_mil:['#17191c','#2b2f33']};
+const newDur=id=>IT[id][1]=='pack'?null:EQUIP(id)?ri2(35,100):null; // Mochilas sin durabilidad: nunca se rompen
 function addInv(id,dur){P.inv.push(id);P.durInv.push(dur===undefined?newDur(id):dur)}
 function wear(slot,amt){
+ if(slot=='pack')return; // Mochilas sin durabilidad: nunca se rompen
  if(!P[slot])return;
  const key=slot+'Dur';P[key]=Math.max(0,(P[key]??100)-amt);
  if(P[key]<=0){const name=slot=='pack'?itemName(packId()):itemName(P[slot]);P[slot]=slot=='pack'?0:null;P[key]=null;sfx('romper');say(name+TR('broke'));save()}
@@ -778,6 +783,9 @@ function specialBuilding(type,ox,oy,iw,ih){
 // botín especial: lo básico es lo normal; lo bueno, poco probable
 function specialLoot(k,h){
  if(k==h.mil)return['mochila_mil'];
+ const rareRoll=((k*1103515245+P.seed*12345)>>>0)%1000;
+ if(h.sp!='hospital'&&h.floor<0&&rareRoll<10)return['chaleco_mil']; // 🔴 mítico, muy raro
+ if(h.sp!='hospital'&&h.floor<0&&rareRoll<30)return['pistola_mira']; // 🟡 épico, muy raro
  const r=((k*7919+P.seed)%99991)%100,down=h.floor<0,food=r%2?['pan','lata']:['agua','refresco'];
  if(h.sp=='hospital'){
   if(r<(down?45:35))return['venda','botiquin','antib'];
@@ -792,13 +800,27 @@ function specialLoot(k,h){
 }
 // zombi normal: lento. Corredor: rápido y poco común
 const zkind=p=>Math.random()<p?{run:1,s:72+Math.random()*14}:{s:26+Math.random()*16};
+// Regla David: policías y médicos lentos, un poco más resistentes (nunca corredores)
+const zstats=(outfit,p)=>outfit=='policia'||outfit=='medico'?{hp:52,s:20+Math.random()*10}:{hp:40,...zkind(p)};
 function fillSpecial(h){
  let n=0,count=h.floor<0?70:h.floor?ri2(20,28):18;
  if(D().z<1)count=Math.ceil(count*.6);
- for(let t=0;count&&t<600;t++){
-  const x=(h.x+ri2(1,h.w-2)+.5)*T,y=(h.y+ri2(1,h.h-2)+.5)*T;
+ const cy=h.y+(h.h>>1),pol=h.sp=='comisaría';
+ for(let t=0;count&&t<900;t++){
+  // Pico de generación: comisaría en pasillos y celdas; hospital en pasillo y salas.
+  let ty;
+  if(h.floor<0)ty=h.y+ri2(1,h.h-2);
+  else{const zr=Math.random();
+   if(pol)ty=zr<.5?cy+ri2(-1,1):zr<.78?ri2(cy+3,h.y+h.h-2):h.y+ri2(1,h.h-2);
+   else ty=zr<.4?cy+ri2(-1,1):h.y+ri2(1,h.h-2);
+  }
+  const x=(h.x+ri2(1,h.w-2)+.5)*T,y=(ty+.5)*T;
   if(solid(get(x/T|0,y/T|0))||Math.hypot(x-P.x,y-P.y)<6*T||[...links.values()].some(d=>Math.hypot(x-d[0],y-d[1])<6*T))continue;
-  zs.push({x,y,hp:40,a:Math.random()*7,see:0,cd:0,hit:0,lunge:0,home:1,...zkind(.14)});count--;n++;
+  const corridor=Math.abs(ty-cy)<=1,cell=pol&&ty>cy+2,r=Math.random();
+  const outfit=pol
+   ?(cell?(r<.85?'reo':r<.9?'policia':null):corridor?(r<.75?'policia':null):(r<.35?'policia':r<.4?'reo':null))
+   :(r<.7?'medico':r<.74?'policia':null); // hospital: médicos pico, policías muy baja
+  zs.push({x,y,a:Math.random()*7,see:0,cd:0,hit:0,lunge:0,home:1,outfit,...zstats(outfit,.14)});count--;n++;
  }
  return n;
 }
@@ -1141,7 +1163,7 @@ function start(load,df=2){
  if(!Array.isArray(P.durInv))P.durInv=P.inv.map(id=>EQUIP(id)?100:null);
  while(P.durInv.length<P.inv.length)P.durInv.push(EQUIP(P.inv[P.durInv.length])?100:null);
  P.durInv.length=P.inv.length;
- if(P.w&&P.wDur==null)P.wDur=100;if(P.arm&&P.armDur==null)P.armDur=100;if(P.pack==8)P.pack=20;if(P.pack&&P.packDur==null)P.packDur=100;
+ if(P.w&&P.wDur==null)P.wDur=100;if(P.arm&&P.armDur==null)P.armDur=100;if(P.pack==8)P.pack=20;P.packDur=null;P.inv.forEach((id,i)=>{if(IT[id]&&IT[id][1]=='pack')P.durInv[i]=null});
  P.seed=first;if(!s)P.df=df;
  opened=s?s.opened:[];doors=s?s.doors:[];time=s?s.time:8*60;
  if(s&&!s.mapV){
@@ -1158,7 +1180,7 @@ function start(load,df=2){
  homeN=fillHouses();
  weather={type:'clear',intensity:0,target:0,timer:120+Math.random()*80,nextLightning:8,lightningFlash:0,bolts:[],pendingThunders:[]};
  rainDrops=[];rainSplashes=[];
- build();state='play';$('panel').hidden=true;$('menu-screen').hidden=true;setHudBtns(true);
+ build();state='play';$('panel').hidden=true;$('menu-screen').hidden=true;setHudBtns(true);updateReloadBtn();
  bubT=0;bubCd=0;dlgAmbT=30+Math.random()*30;waterCd=0;foodCd=0;hordeCd=0;infWarned=0;bubSeen={};$('bubble').classList.remove('show');
  say(TR('tutorial'));
 }
@@ -1182,7 +1204,8 @@ function fillHouses(){
   for(let tries=0;count&&tries<30;tries++){
    const x=(h.x+ri2(1,h.w-2)+.5)*T,y=(h.y+ri2(1,h.h-2)+.5)*T;
    if(solid(get(x/T|0,y/T|0))||Math.hypot(x-P.x,y-P.y)<5*T)continue;
-   zs.push({x,y,hp:40,a:Math.random()*7,see:0,cd:0,hit:0,lunge:0,home:1,...zkind(.05)});count--;n++;
+   const hr=Math.random(),hout=h.type=='farmacia'?(hr<.65?'medico':hr<.67?'policia':null):(hr<.03?'policia':hr<.05?'medico':null);
+   zs.push({x,y,a:Math.random()*7,see:0,cd:0,hit:0,lunge:0,home:1,outfit:hout,...zstats(hout,.05)});count--;n++;
   }
  }
  return n;
@@ -1191,7 +1214,9 @@ function spawn(min){
  const x=Math.random()*N*T,y=Math.random()*N*T,t=get(x/T|0,y/T|0);
  if(solid(t)||Math.hypot(x-P.x,y-P.y)<min*T)return;
  if(houses.some(h=>inside(h,x,y)))return;
- zs.push({x,y,hp:40,a:Math.random()*7,see:0,cd:0,hit:0,lunge:0,...zkind(.05)});
+ const nearSp=houses.find(h=>h.sp&&!h.floor&&x>(h.x-8)*T&&x<(h.x+h.w+8)*T&&y>(h.y-8)*T&&y<(h.y+h.h+8)*T);
+ const outfit=(()=>{const r=Math.random();if(nearSp)return nearSp.sp=='hospital'?(r<.3?'medico':r<.33?'policia':null):(r<.3?'policia':r<.33?'reo':null);return r<.04?'policia':r<.06?'medico':r<.07?'reo':null})();
+ zs.push({x,y,a:Math.random()*7,see:0,cd:0,hit:0,lunge:0,outfit,...zstats(outfit,.05)});
 }
 function save(){
  if(state!='play')return;
@@ -1246,17 +1271,17 @@ function sight(a,b){
 const noise=r=>{if(r>5)r*=D().hear;let caller=null,cd=1e9;for(const z of zs){const d=Math.hypot(z.x-P.x,z.y-P.y);if(d<r*T&&z.see<=0&&d<cd){cd=d;caller=z}}for(const z of zs)if(z!==caller&&Math.hypot(z.x-P.x,z.y-P.y)<r*T)z.see=Math.max(z.see,6);if(caller)alertZ(caller,6)};
 function attack(){
  if(state!='play'||P.cd>0||P.sta<6)return;
- const gun=P.w=='pistola'&&P.ammo>0,reach=gun?4*T:P.w&&P.w!='pistola'?34:25;
- const dmg=gun?IT.pistola[2]:P.w&&P.w!='pistola'?IT[P.w][2]:15;
+ const isGun=P.w=='pistola'||P.w=='pistola_mira',gun=isGun&&P.ammo>0,reach=gun?(P.w=='pistola_mira'?5.5*T:4*T):P.w&&!isGun?34:25;
+ const dmg=gun?IT[P.w][2]:P.w&&!isGun?IT[P.w][2]:15;
  const near=zs.map(z=>[Math.hypot(z.x-P.x,z.y-P.y),z]).filter(([d,z])=>d<reach&&sight(P,z)).sort((a,b)=>a[0]-b[0]);
- P.cd=gun?.55:.42;P.swing=SW;P.shot=gun;P.combo=!P.combo;if(gun)P.gunKick=.13;
+ P.cd=gun?(P.w=='pistola_mira'?.7:.55):.42;P.swing=SW;P.shot=gun;P.combo=!P.combo;if(gun)P.gunKick=.13;
  if(gun){
   sfx('disparo');P.ammo--;noise(16);flash=.14;shake=Math.max(shake,6.5);
   const mx=P.x+Math.cos(P.a)*28,my=P.y+Math.sin(P.a)*28;
   spawnFx(mx,my,'#ffd966',10,120,.14);
   fx.push({x:mx,y:my,tx:mx+Math.cos(P.a)*80,ty:my+Math.sin(P.a)*80,c:'#fff3b0',t:0,life:.09,tracer:true});
  }else{
-  if(!near.length)sfx(P.w=='pistola'?'sin_balas':'golpe_aire');
+  if(!near.length)sfx(isGun?'sin_balas':'golpe_aire');
   P.sta-=6;noise(3);shake=Math.max(shake,2.5);
   fx.push({x:P.x,y:P.y,a:P.a,r:reach,c:P.w?'#ffe599':'#ffffff',t:0,life:.16,arc:true});
  }
@@ -1283,22 +1308,48 @@ function attack(){
 }
 const COL=['#2f86ff','#ffd92f','#35dd58','#ff8a1a','#ffffff'];
 const cat=id=>({food:0,drink:0,w:1,med:2,anti:2,ammo:3})[IT[id][1]]??4;
+// Rarezas David: mismo color de resplandor por rareza; salud verde sí o sí manda
+const RARITY={mochila_peq:0,pan:0,lata:0,agua:0,refresco:0,cuchillo:0,mochila_med:1,bate:1,chaqueta:1,hacha:2,pistola:2,balas:2,chaleco:2,mochila:3,pistola_mira:3,mochila_mil:4,chaleco_mil:4};
+const RARITY_GLOW=['#ffffff','#3b82f6','#a855f7','#f5c542','#ef2b2b'];
+const HEALTH=new Set(['venda','botiquin','antib']);
+const glowFor=id=>HEALTH.has(id)?'#35dd58':RARITY_GLOW[RARITY[id]??0];
+const glowPower=id=>1.1; // Todos al tamaño/intensidad del épico (David)
 function lootFor(k,type,h){
  if(h&&h.sp)return specialLoot(k,h);
  const L=LOOT[type],c=cat(L[((k*7919+P.seed)%99991)%L.length]);
  if((c==1||c==3)&&(k*31+P.seed)%10<D().arm)return ['pan','agua','lata'];
  return L.filter(id=>cat(id)==c);
 }
+// Objeto exacto y estable de cada mueble: el modelo que se ve es el que se lootea
+function lootIdFor(k,type,h){const L=lootFor(k,type,h);return L[((k*104729+P.seed*31)%99991)%L.length]}
 const cap=()=>P.pack||6;
 const STACK=['pan','agua','refresco','venda','botiquin','antib','balas'];
 const stackLim=()=>P.pack>=50?20:10;
-const usedSlots=()=>P.inv.filter(id=>!STACK.includes(id)).length;
+const usedSlots=()=>slots().length; // Contador real: cada grupo apilado (hasta el límite) y cada objeto suelto ocupan 1 espacio
 function slots(){
  const out=[],open={};
  P.inv.forEach((id,i)=>{const s=open[id];if(s&&s.n<stackLim())s.n++;else{const o={id,i,n:1};out.push(o);if(STACK.includes(id))open[id]=o}});
  return out;
 }
-const fits=id=>STACK.includes(id)||usedSlots()<cap();
+const fits=id=>{if(STACK.includes(id)){const n=P.inv.filter(x=>x==id).length;if(n&&n%stackLim())return true}return usedSlots()<cap()};
+// Confirmación al recoger/equipar mochila o chaleco de menor nivel que el equipado
+const gearLevel=id=>IT[id][1]=='pack'?IT[id][2]:IT[id][1]=='armor'?IT[id][2]:null;
+const isDowngrade=id=>{const k=IT[id][1];if(k=='pack')return P.pack>IT[id][2];if(k=='armor')return !!P.arm&&IT[P.arm][2]>IT[id][2];return false};
+let pendingConfirm=null;
+function confirmTake(id,onYes,onNo){
+ pendingConfirm={onYes,onNo};
+ const prev=state;state='confirm';
+ show(`<h1>${itemName(id)}</h1><p>${TR('reallyTake')}</p><div class="r"><button data-confirm="yes">${TR('yes')}</button><button data-confirm="no">${TR('no')}</button></div>`);
+ pendingConfirm.prev=prev;
+}
+// Loot agrupado: un solo tipo por registro, mensaje exacto tipo xN
+const LOOT_PLURAL_ES={pan:'Panes',lata:'Latas de comida',agua:'Botellas de agua',refresco:'Refrescos',venda:'Vendajes',botiquin:'Botiquines',antib:'Antibióticos',cuchillo:'Cuchillos',bate:'Bates',hacha:'Hachas',pistola:'Pistolas',chaqueta:'Chaquetas de cuero',chaleco:'Chalecos antibalas',pistola_mira:'Pistolas con mira',chaleco_mil:'Chalecos militares',mochila_peq:'Mochilas pequeñas',mochila_med:'Mochilas medianas',mochila:'Mochilas grandes',mochila_mil:'Mochilas militares'};
+const LOOT_PLURAL_EN={pan:'Bread',lata:'Canned food',agua:'Water bottles',refresco:'Sodas',venda:'Bandages',botiquin:'Medkits',antib:'Antibiotics',cuchillo:'Knives',bate:'Bats',hacha:'Axes',pistola:'Pistols',chaqueta:'Leather jackets',chaleco:'Bulletproof vests',pistola_mira:'Scoped pistols',chaleco_mil:'Military vests',mochila_peq:'Small backpacks',mochila_med:'Medium backpacks',mochila:'Large backpacks',mochila_mil:'Military backpacks'};
+const lootLabel=(id,n,dur)=>{
+ if(id=='balas')return (LANG=='en'?'Bullets':'Balas')+' x'+(8*n);
+ const name=n>1?((LANG=='en'?LOOT_PLURAL_EN:LOOT_PLURAL_ES)[id]||itemName(id)):itemName(id);
+ return name+' x'+n+(EQUIP(id)&&dur!=null?' ('+dur+'%)':'');
+};
 function nearDoor(px,py,r){
  let best=null;
  for(let y=(py-r)/T|0;y<=(py+r)/T;y++)for(let x=(px-r)/T|0;x<=(px+r)/T;x++){
@@ -1346,8 +1397,9 @@ function use(){
   const roll=Math.random(),L=['pan','agua','lata','refresco','venda','cuchillo','bate','chaqueta','mochila'];
   const id=roll<.08?'pistola':roll<.20?'balas':resolveLoot(L[ri2(0,L.length-1)]);
   if(!fits(id))return say(TR('backpackFull'));
-  opened.push(k);addInv(id);sfx('loot');spawnFx((x+.5)*T,(y+.5)*T,'#e8c45a',8,35,.35);
-  say(TR('carFound')+itemName(id)+(EQUIP(id)?' ('+P.durInv[P.durInv.length-1]+'%)':''));save();return;
+  const takeCar=()=>{opened.push(k);addInv(id);sfx('loot');spawnFx((x+.5)*T,(y+.5)*T,'#e8c45a',8,35,.35);say(TR('carFound')+lootLabel(id,1,P.durInv[P.durInv.length-1]));save()};
+  if(isDowngrade(id))return confirmTake(id,takeCar,()=>{});
+  takeCar();return;
  }
  const px=P.x/T|0,py=P.y/T|0;
  const around=[[Math.round(Math.cos(P.a)),Math.round(Math.sin(P.a))],[1,0],[-1,0],[0,1],[0,-1]];
@@ -1355,12 +1407,15 @@ function use(){
   const x=px+a,y=py+b,t=get(x,y),k=y*N+x;
   if(t==7){
    const h=houses.find(h=>inside(h,x*T,y*T)),L=lootFor(k,h.type,h);
-   const found=[];
-   if(h.type=='casa'&&h.floors==3&&Math.random()<.10&&fits('balas')){addInv('balas');found.push(itemName('balas'))}
-   if(!h.sp&&Math.random()<[0,0,.35,.8][h.tier]){const id=resolveLoot(['botiquin','antib','balas','hacha','pistola','chaleco'][ri2(0,5)]);if(fits(id)){addInv(id);found.push(itemName(id)+(EQUIP(id)?' ('+P.durInv[P.durInv.length-1]+'%)':''))}}
-   for(let n=cat(L[0])==1||cat(L[0])==4?1:h.tier?ri2(1,3)+(P.df<2?1:0)+h.tier-1:1;n;n--){const id=resolveLoot(L[ri2(0,L.length-1)]);if(fits(id)){addInv(id);found.push(itemName(id)+(EQUIP(id)?' ('+P.durInv[P.durInv.length-1]+'%)':''))}}
-   if(!found.length)return say(TR('backpackFull'));
-   set(x,y,9);opened.push(k);sfx('loot');spawnFx((x+.5)*T,(y+.5)*T,'#e8c45a',8,35,.35);say(TR('found')+found.join(', '));save();return}
+   // Un solo tipo de objeto por loot: los extras suman cantidad del mismo tipo, nunca otro objeto
+   const id=resolveLoot(lootIdFor(k,h.type,h),k);
+   let n=cat(id)==1||cat(id)==4?1:h.tier?ri2(1,3)+(P.df<2?1:0)+h.tier-1:1;
+   if(h.type=='casa'&&h.floors==3&&Math.random()<.10)n++;
+   if(!h.sp&&Math.random()<[0,0,.35,.8][h.tier])n++;
+   const dur=newDur(id);
+   const takeLoot=()=>{let got=0;while(got<n&&fits(id)){addInv(id,dur);got++}if(!got)return say(TR('backpackFull'));set(x,y,9);opened.push(k);sfx('loot');spawnFx((x+.5)*T,(y+.5)*T,'#e8c45a',8,35,.35);say(TR('found')+lootLabel(id,got,dur));save()};
+   if(isDowngrade(id)){if(!fits(id))return say(TR('backpackFull'));confirmTake(id,takeLoot,()=>{});return}
+   takeLoot();return}
  }
  const st=nearBed(P.x,P.y,1.7*T,t=>t==22||t==23);if(st)return climb(...st);
  const bed=nearBed(P.x,P.y,1.7*T);if(bed)return sleep(...bed);
@@ -1368,6 +1423,11 @@ function use(){
  sfx('loot_nada',.6);say(TR('nothingHere'));
 }
 function useItem(i){
+ const id=P.inv[i],[n,k,v]=IT[id];
+ if((k=='pack'||k=='armor')&&isDowngrade(id))return confirmTake(id,()=>doUseItem(i),()=>inventory());
+ doUseItem(i);
+}
+function doUseItem(i){
  const id=P.inv[i],[n,k,v]=IT[id],dur=P.durInv[i];P.inv.splice(i,1);P.durInv.splice(i,1);
  sfx(k=='food'?'comer':k=='drink'?'beber':k=='med'||k=='anti'?'curar':k=='ammo'?'cargar_balas':'equipar');
  if(k=='food')P.food=Math.min(100,P.food+v);
@@ -1377,7 +1437,7 @@ function useItem(i){
  if(k=='ammo')P.ammo+=v;
  if(k=='w'){if(P.w)addInv(P.w,P.wDur);P.w=id;P.wDur=dur??100}
  if(k=='armor'){if(P.arm)addInv(P.arm,P.armDur);P.arm=id;P.armDur=dur??100}
- if(k=='pack'){if(P.pack)addInv(packId(),P.packDur);P.pack=v;P.packDur=dur??100}
+ if(k=='pack'){if(P.pack)addInv(packId(),null);P.pack=v;P.packDur=null}
  inventory();
 }
 function inventory(){
@@ -1385,9 +1445,9 @@ function inventory(){
  try{
   const safeName=id=>IT[id]?itemName(id):String(id||TR('object'));
   const safeCat=id=>IT[id]?cat(id):4;
-  const packHtml=P.pack?`<div class="r"><button><img src="${icon(packId())}" width="26" height="26" alt="" style="vertical-align:middle"> ${TR('equipped')}: ${safeName(packId())} (${P.pack} ${TR('items')}${P.pack>=50?', stack x20':''}) · ${P.packDur??100}%</button><button data-q="pack">${TR('unequip')}</button></div>`:'';
+  const packHtml=P.pack?`<div class="r"><button><img src="${icon(packId())}" width="26" height="26" alt="" style="vertical-align:middle"> ${TR('equipped')}: ${safeName(packId())} (${P.pack} ${TR('items')}${P.pack>=50?', stack x20':''})</button><button data-q="pack">${TR('unequip')}</button></div>`:'';
   const eqHtml=['arm','w'].filter(k=>P[k]&&IT[P[k]]).map(k=>`<div class="r"><button><img src="${icon(P[k])}" width="26" height="26" alt="" style="vertical-align:middle"> ${TR('equipped')}: ${safeName(P[k])} · ${P[k+'Dur']??100}%</button><button data-q="${k}">${TR('unequip')}</button></div>`).join('');
-  const listHtml=slots().filter(s=>IT[s.id]).sort((a,b)=>{const r=id=>({pack:0,armor:1,w:2}[IT[id][1]]??3);return r(a.id)-r(b.id)}).map(({id,i,n})=>{const k=IT[id][1],verb=k=='w'||k=='armor'||k=='pack'?TR('equip'):k=='ammo'?TR('load'):TR('use');return `<div class="r"><button><img src="${icon(id)}" width="26" height="26" alt="" style="vertical-align:middle;border-bottom:3px solid ${COL[safeCat(id)]}"> ${safeName(id)}${n>1?' x'+n:''}${EQUIP(id)?' · '+(P.durInv[i]??100)+'%':''}</button><button data-u="${i}">${verb}</button><button data-d="${i}">${TR('drop')}</button></div>`}).join('');
+  const listHtml=slots().filter(s=>IT[s.id]).sort((a,b)=>{const r=id=>({pack:0,armor:1,w:2}[IT[id][1]]??3);return r(a.id)-r(b.id)}).map(({id,i,n})=>{const k=IT[id][1],verb=k=='w'||k=='armor'||k=='pack'?TR('equip'):k=='ammo'?TR('load'):TR('use');return `<div class="r"><button><img src="${icon(id)}" width="26" height="26" alt="" style="vertical-align:middle;border-bottom:3px solid ${COL[safeCat(id)]}"> ${safeName(id)}${n>1?' x'+n:''}${EQUIP(id)&&k!='pack'?' · '+(P.durInv[i]??100)+'%':''}</button><button data-u="${i}">${verb}</button><button data-d="${i}">${TR('drop')}</button></div>`}).join('');
   p.innerHTML=`<h1>${TR('backpack')} ${usedSlots()}/${cap()}</h1><p>${TR('weapon')}: ${P.w&&IT[P.w]?safeName(P.w)+' ('+(P.wDur??100)+'%)':TR('fistsLower')}. ${TR('armor')}: ${P.arm&&IT[P.arm]?safeName(P.arm)+' ('+(P.armDur??100)+'%)':TR('none')}. ${TR('bullets')}: ${P.ammo??0}.</p>`+
    packHtml+eqHtml+listHtml+
    '<div class="r"><button data-c="1">'+TR('close')+'</button></div>'+btn(TR('saveExit'),'data-go="main"');
@@ -1398,7 +1458,7 @@ function inventory(){
 const btn=(t,a)=>`<div class="r"><button ${a}>${t}</button></div>`;
 const show=h=>{$('panel').hidden=false;$('panel').innerHTML=h};
 function setHudBtns(on){
- for(const id of['atk','use','run','bag','hud'])if($(id))$(id).hidden=!on;
+ for(const id of['atk','use','run','bag','hud','reload'])if($(id))$(id).hidden=!on;
 }
 let embersRAF=null,embers=[];
 function startEmbers(){
@@ -1474,12 +1534,12 @@ function menu(s='main'){
    `</div><div class="menu-actions" style="margin-top:12px">${back}</div></div></div>${footer}`;
  }
  if(s=='about'){
-  ms.innerHTML=`<div class="menu-inner">${header}<div class="menu-card" style="text-align:center"><div class="menu-section-title">${TR('about')}</div><div class="menu-scroll"><p style="font-size:13px;color:#efe9d6;margin:10px 0 4px"><b>Project Pocket Infection 2D</b></p><p style="font-size:11px;color:#e2ad3b;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px">Alpha 1</p><p style="font-size:12px;color:#b8bfb2;margin-bottom:14px">${TR('createdBy')} <b>DX GAMES</b>.<br>${TR('aboutText')}</p></div><div class="menu-actions">${back}</div></div></div>${footer}`;
+  ms.innerHTML=`<div class="menu-inner">${header}<div class="menu-card" style="text-align:center"><div class="menu-section-title">${TR('about')}</div><div class="menu-scroll"><p style="font-size:13px;color:#efe9d6;margin:10px 0 4px"><b>Project Pocket Infection 2D</b></p><p style="font-size:11px;color:#e2ad3b;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px">Alpha 2</p><p style="font-size:12px;color:#b8bfb2;margin-bottom:14px">${TR('createdBy')} <b>DX GAMES</b>.<br>${TR('aboutText')}</p></div><div class="menu-actions">${back}</div></div></div>${footer}`;
  }
  const sc=ms.querySelector('.menu-scroll');if(sc&&prevScroll)sc.scrollTop=prevScroll;
 }
 const onUiClick=e=>{
- const btnEl=e.target.closest('[data-s],[data-df],[data-go],[data-mus],[data-amb],[data-snd],[data-mob],[data-v],[data-lang],[data-r],[data-u],[data-q],[data-d],[data-c]');
+ const btnEl=e.target.closest('[data-s],[data-df],[data-go],[data-mus],[data-amb],[data-snd],[data-mob],[data-v],[data-lang],[data-r],[data-u],[data-q],[data-d],[data-c],[data-confirm]');
  const d=(btnEl?btnEl.dataset:e.target.dataset);
  if(d.s!=null)start(1);
  if(d.df!=null)start(0,+d.df);
@@ -1494,10 +1554,11 @@ const onUiClick=e=>{
  if(d.r){[P.x,P.y]=P.bed||[3.5*T,3.5*T];P.hp=P.food=P.water=P.sta=100;P.inf=0;zs=zs.filter(z=>Math.hypot(z.x-P.x,z.y-P.y)>12*T);state='play';$('panel').hidden=true;save()}
  if(d.u!=null)useItem(+d.u);
  if(d.q){
-  if(d.q=='pack'){if(usedSlots()<6){addInv(packId(),P.packDur);P.pack=0;P.packDur=null}else say(TR('emptyBackpack'))}
+  if(d.q=='pack'){if(usedSlots()<6){addInv(packId(),null);P.pack=0;P.packDur=null}else say(TR('emptyBackpack'))}
   else if(fits(P[d.q])){addInv(P[d.q],P[d.q+'Dur']);P[d.q]=null;P[d.q+'Dur']=null}
   inventory()}
  if(d.d!=null){P.inv.splice(+d.d,1);P.durInv.splice(+d.d,1);inventory()}
+ if(d.confirm&&pendingConfirm){const pc=pendingConfirm;pendingConfirm=null;$('panel').hidden=true;state=pc.prev=='bag'?'bag':'play';if(d.confirm=='yes')pc.onYes();else if(pc.onNo)pc.onNo();if(state=='bag')inventory()}
  if(d.c){state='play';$('panel').hidden=true}
 };
 $('panel').onclick=onUiClick;
@@ -1530,7 +1591,27 @@ cv.addEventListener('pointerup',e=>{
 });
 cv.onwheel=e=>zoom=clamp(zoom+e.deltaY*.01,8,22);
 $('atk').onpointerdown=attack;$('use').onpointerdown=use;
-$('bag').onclick=()=>{if(state=='play'){joy=null;fing.clear();sfx('mochila');inventory()}else if(state=='bag'){state='play';$('panel').hidden=true}};
+function updateReloadBtn(){const b=$('reload');if(!b)return;const showBtn=!!P&&(state=='play'||state=='bag')&&(P.w=='pistola'||P.w=='pistola_mira')&&(P.ammo??0)<=0;b.hidden=!showBtn;b.textContent=TR('reload')}
+function reloadGun(){
+ if(state!='play'&&state!='bag')return;
+ if(!(P.w=='pistola'||P.w=='pistola_mira')||(P.ammo??0)>0)return;
+ const i=P.inv.indexOf('balas');
+ if(i<0){sfx('sin_balas');say(TR('noBullets'));return}
+ P.inv.splice(i,1);P.durInv.splice(i,1);P.ammo=(P.ammo??0)+8;
+ sfx('cargar_balas');say(TR('reloaded'));updateReloadBtn();hud();save();
+ if(state=='bag')inventory();
+}
+$('reload').onpointerdown=e=>{e.preventDefault();reloadGun()};
+// Mochila: igual que los botones de acción, responde en pointerdown al primer toque
+// (onclick esperaba a soltar y con el joystick activo el toque se perdía o pedía dos toques)
+$('bag').onpointerdown=e=>{e.preventDefault();e.stopPropagation();if(state=='play'){sfx('mochila');inventory()}else if(state=='bag'){state='play';$('panel').hidden=true}};
+// Cerrar la mochila tocando cualquier parte fuera del menú de mochila
+document.addEventListener('pointerdown',e=>{
+ if(state!='bag')return;
+ if(e.target.closest&&e.target.closest('#panel'))return;
+ if(e.target.id=='bag')return;
+ state='play';$('panel').hidden=true;
+},true);
 $('run').onpointerdown=()=>{running=!running;$('run').style.borderColor=running?'var(--hi)':''};
 
 function update(dt){
@@ -1577,7 +1658,7 @@ function update(dt){
   if(d<17&&z.cd<=0){
    z.cd=1.1;z.lunge=.35;P.hit=.25;shake=Math.max(shake,5);sfx('zombi_ataque',.8);sfx('dano_jugador');
    const prot=P.arm?IT[P.arm][2]:0;
-   P.hp-=(z.run?9:7)*D().dmg*(1-prot);if(P.arm)wear('arm',3);if(P.pack)wear('pack',1);
+   P.hp-=(z.run?9:7)*D().dmg*(1-prot);if(P.arm)wear('arm',3);
    spawnFx(P.x,P.y,'#9d1c16',6,55,.32);
    addDecal(P.x,P.y,3.5,'#5e1310',P.y>=N*T?1:0);
    if(vib&&navigator.vibrate)navigator.vibrate(90);
@@ -1663,11 +1744,16 @@ pistola:[[DK,1,6,21,7,1],[MT,2,6,18,2,0],['#aeb8bb',4,7,11,1,0],[DK,14,12,6,11,1
 balas:[['#d9a441',4,7,4,14],['#d9a441',10,5,4,16],['#d9a441',16,7,4,14],['#b06a3a',10,3,4,4]],
 chaqueta:[['#6b3f22',6,3,12,19,3],['#59351f',1,5,6,13,3],['#59351f',17,5,6,13,3],[DK,11,5,2,17,0]],
 chaleco:[['#46503f',5,4,14,18,3],[DK,9,3,6,5],['#2e3529',7,13,4,6],['#2e3529',13,13,4,6]],
-mochila:[[DK,8,1,8,5],['#4d6b3f',4,4,16,19,6],['#3b5430',7,13,10,8]]};
+chaleco_mil:[['#17191c',4,3,16,20,3],[DK,9,2,6,5],['#2b2f33',6,12,5,7],['#2b2f33',13,12,5,7],['#b91c1c',10,6,4,3]],
+pistola_mira:[[DK,1,8,21,6,1],[MT,2,8,18,2,0],[DK,7,3,9,4,2],['#9fd6f5',13,4,2,2,0],[DK,14,13,6,10,1],[WD,15,15,4,6,1]],
+mochila:[[DK,8,1,8,5],['#b3362c',4,4,16,19,6],['#7e241f',7,13,10,8]],
+mochila_peq:[[DK,9,3,6,4],['#7a6a4a',6,6,12,16,5],['#5d5138',8,14,8,7]],
+mochila_med:[[DK,8,2,8,5],['#3565a8',5,5,14,18,6],['#274a7d',7,13,10,8]],
+mochila_mil:[[DK,7,1,10,5],['#17191c',3,4,18,20,6],['#2b2f33',6,12,12,9],['#c9a23c',10,7,4,3]]};
 const iconCache={};
 function icon(id){
  if(!iconCache[id]){const c=document.createElement('canvas');c.width=c.height=48;const q=c.getContext('2d');q.scale(2,2);
-  if(WEAPONS.includes(id)){q.translate(12,12);q.rotate(-.75);const k=id=='bate'?.72:id=='hacha'?.75:1.05;q.scale(k,k);q.translate(id=='pistola'?-4:id=='cuchillo'?-7:-9,id=='hacha'?-4:0);drawW(q,id)}else shapes(ICO[id]||ICO.mochila,q);iconCache[id]=c.toDataURL()}
+  if(WEAPONS.includes(id)){q.translate(12,12);q.rotate(-.75);const k=id=='bate'?.72:id=='hacha'?.75:1.05;q.scale(k,k);q.translate(id=='pistola'||id=='pistola_mira'?-4:id=='cuchillo'?-7:-9,id=='hacha'?-4:0);drawW(q,id)}else shapes(ICO[id]||ICO.mochila,q);iconCache[id]=c.toDataURL()}
  return iconCache[id];
 }
 function drawHandWeapon(recoil=0){
@@ -1681,18 +1767,19 @@ function drawHandWeapon(recoil=0){
 }
 const SW=.25;
 // ===== Armas =====
-const WEAPONS=['cuchillo','bate','hacha','pistola'];
+const WEAPONS=['cuchillo','bate','hacha','pistola','pistola_mira'];
 function poly(q,c,p,line){
  q.beginPath();q.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)q.lineTo(p[i],p[i+1]);q.closePath();
  q.fillStyle=c;q.fill();if(line!==0){q.strokeStyle='#111a';q.lineWidth=.8;q.stroke()}
 }
 function drawW(q,id){
- if(id=='pistola'){
+ if(id=='pistola'||id=='pistola_mira'){
   poly(q,'#2b2016',[-4,-2,1,-2.4,1,2.4,-4,2.2]);
   poly(q,'#2d3136',[-2,-2.8,13,-2.8,14,-1.8,14,1.8,13,2.8,-2,2.8]);
   poly(q,'#59616a',[-1,-2,12,-2,12,-.4,-1,-.4],0);
   poly(q,'#14171a',[0,-2.4,1,-2.4,1,2.4,0,2.4],0);poly(q,'#14171a',[2,-2.4,3,-2.4,3,2.4,2,2.4],0);
   poly(q,'#e0a030',[11.5,-.8,13,-.8,13,.8,11.5,.8],0);
+  if(id=='pistola_mira'){poly(q,'#14171a',[1,-5.2,10,-5.2,10,-3,1,-3]);poly(q,'#9fd6f5',[8.6,-4.8,9.8,-4.8,9.8,-3.4,8.6,-3.4],0);poly(q,'#14171a',[3,-3,4,-3,4,-2.2,3,-2.2],0);poly(q,'#14171a',[7,-3,8,-3,8,-2.2,7,-2.2],0)}
  }else if(id=='cuchillo'){
   poly(q,'#3a281a',[-4,-1.8,3,-1.8,3,1.8,-4,1.8]);
   poly(q,'#8d969c',[3,-3.4,5,-3.4,5,3.4,3,3.4]);
@@ -1711,7 +1798,7 @@ function drawW(q,id){
 // ===== Manos y arma del jugador =====
 function pose(){
  const w=P.w,atk=P.swing>0,t=atk?1-P.swing/SW:0,punch=Math.sin(Math.PI*t);
- if(w=='pistola'&&!(atk&&!P.shot)){
+ if((w=='pistola'||w=='pistola_mira')&&!(atk&&!P.shot)){
   const r=atk?Math.max(0,1-t*1.8):0,x=14-4.5*r;
   return{hands:[[x-1,1.6],[x-2.5,-1.8]],w:[x,0,-.1*r],fire:atk&&t<.3,t:atk?t:0};
  }
@@ -1732,12 +1819,29 @@ function person(x,y,a,o){
  const w=o.walk||0,lunge=(o.lunge||0)*6;
  for(const k of[1,-1]){const lx=-5+w*k*6.5+(k==1?lunge*.4:0);rr(lx,k*4-2.6,10.5,5.2,o.pants,2);rr(lx+7,k*4-2.4,3.8,4.8,'#202321',1.5)}
  oval(0,0,6.4,9.8,o.shirt);g.strokeStyle='#0005';g.lineWidth=1.2;g.stroke();oval(-2.2,0,3.2,7.2,'#0002');
- if(o.pack){const pc=o.packColor||'#4d6b3f';rr(-11.5,-6.4,7.5,12.8,'#20251f',3);rr(-11,-6,6.5,11.8,pc,2.5);rr(-11,-3,7,5,'#29352a',1.5);rr(-10,-7,4,2,'#a0a58b',.8)}
- if(o.vest){const vc=o.vestColor||'#46503f',edge=o.vestEdge||'#252d25';rr(-5.2,-8.1,10.4,16.2,edge,3);rr(-4.5,-7.4,9,14.8,vc,2.5);rr(-4,-6.4,2.3,12.8,'#ffffff18',1);rr(1.7,-5.5,2.2,4.6,edge,1);rr(1.7,1,2.2,4.6,edge,1);g.strokeStyle='#c6c9ad66';g.lineWidth=.65;g.beginPath();g.moveTo(-.4,-6);g.lineTo(-.4,6);g.stroke();rr(-3.7,-4.7,3,3.2,edge,.7);rr(-3.7,1.2,3,3.2,edge,.7);if(o.armorType==='chaleco'){rr(-4.2,-8,8.4,2,'#899078',1);rr(-4.2,6,8.4,2,'#30382e',1)}}
+ if(o.pack){const pc=o.packColor||'#7a6a4a',pk=o.packPocket||'#5d5138';rr(-11.5,-6.4,7.5,12.8,'#20251f',3);rr(-11,-6,6.5,11.8,pc,2.5);rr(-11,-3,7,5,pk,1.5);rr(-10,-7,4,2,'#a0a58b',.8)}
+ if(o.vest){const vc=o.vestColor||'#46503f',edge=o.vestEdge||'#252d25';rr(-5.2,-8.1,10.4,16.2,edge,3);rr(-4.5,-7.4,9,14.8,vc,2.5);rr(-4,-6.4,2.3,12.8,'#ffffff18',1);rr(1.7,-5.5,2.2,4.6,edge,1);rr(1.7,1,2.2,4.6,edge,1);g.strokeStyle='#c6c9ad66';g.lineWidth=.65;g.beginPath();g.moveTo(-.4,-6);g.lineTo(-.4,6);g.stroke();rr(-3.7,-4.7,3,3.2,edge,.7);rr(-3.7,1.2,3,3.2,edge,.7);if(o.armorType==='chaleco'){rr(-4.2,-8,8.4,2,'#899078',1);rr(-4.2,6,8.4,2,'#30382e',1)}if(o.armorType==='chaleco_mil'){rr(-4.2,-8,8.4,2,'#b91c1c',1);rr(-4.2,6,8.4,2,'#0c0d0f',1);rr(-1,-2,2,4,'#b91c1c',.6)}}
  for(const k of[1,-1]){const set=o.hands&&o.hands[k==1?0:1],hx=set?set[0]:o.reach?12+w*k*1.5+lunge:-w*k*5.5,hy=set?set[1]:k*(o.reach?6.5:10.5);g.strokeStyle=o.shirt;g.lineWidth=4.8;g.lineCap='round';g.beginPath();g.moveTo(0,k*7);g.lineTo(hx,hy);g.stroke();oval(hx,hy,2.8,2.8,o.skin)}
  if(o.blood){oval(2.5,o.blood,3,3.5,'#7d1f1a');oval(-2.5,-o.blood,2,2,'#6a1612')}
  oval(1.4,0,5.8,5.8,o.skin);oval(-.6,0,4.8,5.4,o.hair);
  if(o.eyes){oval(5.3,-2.1,1.2,1.2,o.eyes);oval(5.3,2.1,1.2,1.2,o.eyes)}
+ if(o.outfit=='policia'){
+  rr(-5.6,-8.8,11.2,2.1,'#101d3d',1);rr(-5.6,6.7,11.2,2.1,'#101d3d',1); // hombros uniforme
+  rr(-1.2,-8.6,2.4,17.2,'#d8b93c',.8); // franja/cinturón visible cenital
+  oval(2.7,-4.7,2.1,2.1,'#f2c94c');oval(2.7,-4.7,1,1,'#fff2b0'); // placa
+  rr(1.4,3.8,3.4,2.2,'#111827',.7); // radio/funda
+  oval(-.7,0,5.4,6,'#14265c');rr(3.2,-3.4,4.6,6.8,'#0d1c3d',1.6);oval(-.7,0,1.5,1.5,'#f2c94c'); // gorra y visera
+ }else if(o.outfit=='reo'){
+  rr(-5.6,-8.8,11.2,2.1,'#c75109',1);rr(-5.6,6.7,11.2,2.1,'#c75109',1); // hombros naranja
+  rr(-1.4,-8.6,2.8,17.2,'#f3f0e6',.8);box(-.7,-6,1.4,3,'#222');box(-.7,-1.5,1.4,3,'#222');box(-.7,3,1.4,3,'#222'); // franja y número reo
+  oval(-.7,0,5.2,5.8,'#e86a17');rr(3,-3,4.2,6,'#c75109',1.5); // gorro naranja
+ }else if(o.outfit=='medico'){
+  rr(-5.8,-9.2,11.6,3,'#f4f7f7',1.2);rr(-5.8,6.2,11.6,3,'#f4f7f7',1.2); // bata blanca
+  poly(g,'#2a9d8f',[-4,-4.8,3.8,0,-4,4.8]); // pijama quirúrgico en V
+  box(-3.8,-1.1,5.6,2.2,'#c8322d');box(-2.1,-2.8,2.2,5.6,'#c8322d'); // cruz roja espalda
+  rr(1.2,5.2,3.8,2,'#bfe3ea',.7); // guante/mascarilla colgando
+  oval(-.7,0,5.2,5.8,'#eef6f6');rr(3,-3,4.2,6,'#cfe8ec',1.5);box(-2.5,-.7,3.6,1.4,'#c8322d');box(-1.4,-1.8,1.4,3.6,'#c8322d'); // gorro médico
+ }
  if(o.hit>0)oval(0,0,11,11,'#ff4a3d66');g.restore();
 }
 const LOOKS=[['#6a5240','#8fa878','#2b261d'],['#7a3f38','#a3ad86','#4a3320'],['#475766','#7f9a80','#111'],['#77755a','#95a08f','#6b6b66'],['#d8d4c8','#8a9c74','#3a2414']];
@@ -1784,6 +1888,138 @@ function roof(h){
  rr(X+w/2-len/2,Y+q/2-21,len,22,'#000b',6);g.strokeStyle='#ffffff28';g.lineWidth=1;g.strokeRect(X+w/2-len/2,Y+q/2-21,len,22);
  g.fillStyle='#fff';g.fillText(text,X+w/2,Y+q/2-5);
 }
+// ===== Límite de cuarentena: exterior vivo + reja metálica con barricadas =====
+const edgeHash=(x,y)=>{let h=Math.imul(x+1013,374761393)^Math.imul(y+9176,668265263);h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967295};
+function outsideTile(x,y,now,later){
+ const X=x*T,Y=y*T,n=(x*37+y*91)%23,r=edgeHash(x,y);
+ box(X,Y,T+1,T+1,n%2?'#4d6842':'#49623f');
+ for(let k=0;k<4;k++)box(X+(n*5+k*7)%22,Y+(n*3+k*11)%20,1.5,4,k?'#678557':'#77945f');
+ if(r>.9)oval(X+7+(r*37)%10,Y+8+(r*53)%9,2,2,r>.96?'#d9d27a':'#cfd6bd');
+ // Árboles fuera de la reja, sin invadir la franja inmediata del perímetro.
+ const dx=x<0?-x:x>=N?x-N+1:0,dy=y<0?-y:y>=N?y-N+1:0;
+ if(Math.max(dx,dy)>1&&r>.72&&r<.9)later.push(()=>{
+  const sw=Math.sin(now/700+x*1.1+y*.8)*1.6,s=.82+edgeHash(y,x)*.38;
+  oval(X+18+sw,Y+20,16*s,13.5*s,'#0004');rr(X+9,Y+12,6,9,WD);
+  oval(X+12+sw,Y+11,15.5*s,14.5*s,'#274527');oval(X+6+sw,Y+7,9.5*s,8.5*s,'#3a6334');
+  oval(X+17+sw,Y+9,8.5*s,7.5*s,'#4d7c40');oval(X+8+sw,Y+3,4.5*s,3.5*s,'#6f9f58');
+ });
+}
+function drawPerimeter(cx,cy,vw,vh){
+ const L=N*T,x0=Math.max(-2,Math.floor(cx/T)-1),x1=Math.min(N+1,Math.ceil((cx+vw)/T)+1);
+ const y0=Math.max(-2,Math.floor(cy/T)-1),y1=Math.min(N+1,Math.ceil((cy+vh)/T)+1);
+ const post=(x,y)=>{rr(x-3,y-3,6,6,'#30363b',1);rr(x-1.5,y-1.5,3,3,'#aeb8bd',1)};
+ const meshH=(x,y)=>{
+  g.save();g.beginPath();g.rect(x,y-7,T,14);g.clip();
+  g.strokeStyle='#c7d0d3aa';g.lineWidth=1;
+  for(let k=-14;k<T+14;k+=6){g.beginPath();g.moveTo(x+k,y-7);g.lineTo(x+k+14,y+7);g.stroke();g.beginPath();g.moveTo(x+k+14,y-7);g.lineTo(x+k,y+7);g.stroke()}
+  g.restore();box(x,y-8,T,2,'#59636a');box(x,y+6,T,2,'#454e55');
+ };
+ const meshV=(x,y)=>{
+  g.save();g.beginPath();g.rect(x-7,y,14,T);g.clip();
+  g.strokeStyle='#c7d0d3aa';g.lineWidth=1;
+  for(let k=-14;k<T+14;k+=6){g.beginPath();g.moveTo(x-7,y+k);g.lineTo(x+7,y+k+14);g.stroke();g.beginPath();g.moveTo(x+7,y+k);g.lineTo(x-7,y+k+14);g.stroke()}
+  g.restore();box(x-8,y,2,T,'#59636a');box(x+6,y,2,T,'#454e55');
+ };
+ const barricadeH=(x,y,seed)=>{
+  // Sacos, bloque de concreto y tablones cruzados del lado de la ciudad.
+  oval(x+12,y+13,15,6,'#0005');
+  for(let i=0;i<3;i++)rr(x+1+i*8,y+8+(i%2),9,7,i%2?'#8a7a55':'#776846',3);
+  for(let i=0;i<2;i++)rr(x+5+i*9,y+3+(i%2),10,7,i?'#97865f':'#84744f',3);
+  if(seed%3==0){rr(x+3,y+15,19,6,'#9aa0a0',1);box(x+5,y+16,5,2,'#d8b13c');box(x+14,y+16,5,2,'#343a3e')}
+  g.save();g.translate(x+12,y+9);g.rotate(seed%2?.28:-.28);rr(-15,-2,30,4,WD,1);rr(-15,-1,30,1.4,WL,1);g.restore();
+ };
+ const barricadeV=(x,y,seed)=>{
+  oval(x+13,y+12,6,15,'#0005');
+  for(let i=0;i<3;i++)rr(x+8+(i%2),y+1+i*8,7,9,i%2?'#8a7a55':'#776846',3);
+  for(let i=0;i<2;i++)rr(x+3+(i%2),y+5+i*9,7,10,i?'#97865f':'#84744f',3);
+  if(seed%3==0){rr(x+15,y+3,6,19,'#9aa0a0',1);box(x+16,y+5,2,5,'#d8b13c');box(x+16,y+14,2,5,'#343a3e')}
+  g.save();g.translate(x+9,y+12);g.rotate(Math.PI/2+(seed%2?.28:-.28));rr(-15,-2,30,4,WD,1);rr(-15,-1,30,1.4,WL,1);g.restore();
+ };
+ // Reja empujada fuera del límite jugable: no tapa carretera ni coches del borde.
+ const OUT=28;
+ if(cy<40)box(cx,-OUT-10,vw,20,'#0003');
+ if(cy+vh>L-40)box(cx,L+OUT-10,vw,20,'#0003');
+ if(cx<40)box(-OUT-10,cy,20,vh,'#0003');
+ if(cx+vw>L-40)box(L+OUT-10,cy,20,vh,'#0003');
+ for(let x=x0;x<=x1;x++){
+  if(cy<48){meshH(x*T,-OUT);if(x%4==0)post(x*T,-OUT);if(x%3!=1)barricadeH(x*T,-OUT-29,x)}
+  if(cy+vh>L-48){meshH(x*T,L+OUT);if(x%4==0)post(x*T,L+OUT);if(x%3!=1){g.save();g.translate(0,2*L);g.scale(1,-1);barricadeH(x*T,L-OUT-29,x+7);g.restore()}}
+ }
+ for(let y=y0;y<=y1;y++){
+  if(cx<48){meshV(-OUT,y*T);if(y%4==0)post(-OUT,y*T);if(y%3!=1)barricadeV(-OUT-29,y*T,y)}
+  if(cx+vw>L-48){meshV(L+OUT,y*T);if(y%4==0)post(L+OUT,y*T);if(y%3!=1){g.save();g.translate(2*L,0);g.scale(-1,1);barricadeV(L-OUT-29,y*T,y+11);g.restore()}}
+ }
+ for(const[x,y]of[[-OUT,-OUT],[L+OUT,-OUT],[-OUT,L+OUT],[L+OUT,L+OUT]])if(x>cx-30&&x<cx+vw+30&&y>cy-30&&y<cy+vh+30){rr(x-7,y-7,14,14,'#252b30',2);rr(x-4,y-4,8,8,'#8d969c',1);box(x-6,y-1,12,2,'#d8b13c')}
+}
+// ===== Ambiente post apocalíptico (solo decorado, sin colisiones) =====
+const fires=[];
+const noiseAt=(x,y)=>{let n=Math.imul((x*73856093)^(y*19349663),0x45d9f3b);return(n^(n>>>15))>>>0};
+function line(c,w,p){g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()}
+function blood(X,Y,n){
+ oval(X+12,Y+13,6+n%4,4+n%3,'#5a1512b0');oval(X+10,Y+12,3,2,'#73201999');
+ for(let i=0;i<4;i++)oval(X+2+(n>>i*3)%21,Y+2+(n>>i*4)%21,1.3,1.3,'#5a1512aa');
+}
+function ruinGround(t,X,Y,n,indoor){
+ const r=n%100,a=(n>>>8)%12,b=(n>>>12)%12;
+ if(!indoor&&t==0){ // hierba seca y descuidada
+  if(n%7<3)box(X,Y,T+1,T+1,'#8a6a2c2e');
+  if(r<14)for(let i=0;i<5;i++)line('#b39a55',1.2,[X+4+i*3,Y+18,X+2+i*4,Y+8+(i*5+a)%6]);
+ }
+ if(r<9)line('#0007',1.1,[X+a,Y,X+a+5,Y+7,X+b+4,Y+13,X+b+10,Y+T]); // grietas
+ if(r<4)line('#0005',.8,[X+a+5,Y+7,X+T,Y+b]);
+ if(r>=9&&r<13)for(let i=0;i<5;i++){const x=X+3+(n>>i*3)%17,y=Y+3+(n>>i*5)%17;rr(x+1,y+1,5,4,'#0005',1);rr(x,y,5,4,i%2?'#8d867a':'#a39a8b',1)} // escombros
+ else if(r>=13&&r<16){g.save();g.translate(X+12,Y+12);g.rotate(n%6);box(-5,-4,9,7,'#d8d2bfcc');box(-3,-2,5,1,'#0006');box(-3,0,4,1,'#0006');g.restore()} // papeles
+ else if(r==16||(r==17&&!indoor))blood(X,Y,n);
+ else if(r==18&&!indoor){oval(X+14,Y+16,8,5,'#0005');oval(X+10,Y+13,6,6,'#24282a');oval(X+16,Y+14,5,5,'#2f3436');line('#555c5f',1,[X+9,Y+8,X+11,Y+11])} // basura
+ else if(r>=19&&r<23&&!indoor&&t!=0){for(let i=0;i<4;i++)line('#5f7d3f',1.4,[X+a+4,Y+b+9,X+a+i*3,Y+b+i%2*3])} // maleza
+ else if(r==23&&!indoor&&t==1){oval(X+12,Y+12,11,7,'#1b242a99');line('#9fb4c044',1,[X+6,Y+10,X+15,Y+9])} // charco
+ else if(r==24){for(let i=0;i<5;i++)box(X+(n>>i*3)%22,Y+(n>>i*4)%22,2,1.5,'#cfe7ee99')} // cristales
+ // barriles en llamas
+ if(!indoor&&t==2&&n%131==7){
+  oval(X+14,Y+17,10,7,'#0006');oval(X+12,Y+12,9,9,'#6e3b24');oval(X+12,Y+12,7,7,'#1d1512');
+  fires.push([X+12,Y+12,n]);
+ }
+}
+function ruinCar(n){
+ if(n%3==0){rr(-9,-10,42,20,'#171210b8',7);for(let i=0;i<6;i++)oval(-4+(n>>i*3)%34,-7+(n>>i*2)%14,2,1.5,'#8a5a3a')}
+ else{for(let i=0;i<4;i++)oval(-5+(n>>i*4)%34,-7+(n>>i*3)%14,3,2,'#7a4320aa')}
+ line('#dff4ff99',.8,[3,-6,9,0,5,6]);line('#dff4ff77',.8,[9,0,16,-3]);
+}
+function ruinRoof(h){
+ const X=h.x*T,Y=h.y*T,w=h.w*T,q=h.h*T,n=noiseAt(h.x,h.y);
+ box(X,Y,w,q,'#2a1d0c30');
+ for(let i=0;i<5;i++)oval(X+14+(n>>i*3)%(w-28),Y+14+(n>>i*4)%(q-28),7+i*2,5+i,i%2?'#3e5a2a55':'#1c140c45'); // musgo y manchas
+ if(n%5<3){ // boquete con vigas rotas
+  const x=X+(n&1?w-48:40),y=Y+(n&2?q-48:38);
+  poly(g,'#14100d',[x-20,y-6,x-8,y-19,x+7,y-12,x+21,y-15,x+17,y+5,x+23,y+17,x+2,y+13,x-13,y+20,x-11,y+4],0);
+  line('#6b4a2a',4,[x-17,y+8,x+13,y-11]);line('#523820',3,[x-10,y-12,x+4,y+9]);
+ }
+ for(const x of[X+2*T-4,X+w/2+30])if(x<X+w-30){line('#1a120a',7,[x,Y+q-12,x+30,Y+q-2]);line('#8a6438',5,[x,Y+q-12,x+30,Y+q-2]);line('#8a6438',5,[x,Y+q-2,x+30,Y+q-12])} // tablas
+}
+// llamas, humo, ceniza en el aire y luz sucia
+function ruinAir(){
+ const t=performance.now()/1000,Z=view.z,out=P.y<N*T&&!houses.some(h=>inside(h,P.x,P.y)),night=dark();
+ g.save();g.scale(Z,Z);g.translate(-view.x,-view.y);
+ for(const[x,y,n]of fires){
+  if(houses.some(h=>inside(h,x,y)))continue;
+  const f=Math.sin(t*11+n)*1.6;
+  g.globalCompositeOperation='lighter';
+  const l=g.createRadialGradient(x,y,2,x,y,46+f*3);l.addColorStop(0,`rgba(255,130,30,${.28+night*.3})`);l.addColorStop(1,'rgba(255,90,0,0)');box(x-52,y-52,104,104,l);
+  g.globalCompositeOperation='source-over';
+  oval(x,y,5+f*.4,5-f*.4,'#ff7a18');oval(x+f*.6,y-2,3,3.5,'#ffd257');
+  for(let i=0;i<4;i++){const p=(t*.35+i/4+n%10/10)%1;oval(x+p*22+Math.sin(p*6+n)*4,y-6-p*44,3+p*9,3+p*8,`rgba(40,36,34,${.4*(1-p)})`)}
+ }
+ g.restore();fires.length=0;
+ if(out){
+  for(let i=0;i<38;i++){
+   const x=((i*97+t*(9+i%5*4))%(W+40))-20,y=((i*173+t*(6+i%7*3))%(H+40))-20;
+   box(x+Math.sin(t+i)*9,y,i%3?2:3,i%3?2:2.5,i%9?'#d6cfc066':'#ff9a3caa');
+  }
+  box(0,0,W,H,`rgba(150,105,45,${.13*(1-night)})`);
+ }
+ const v=g.createRadialGradient(W/2,H/2,Math.min(W,H)*.3,W/2,H/2,Math.hypot(W,H)*.6);
+ v.addColorStop(0,'rgba(20,12,4,0)');v.addColorStop(1,'rgba(20,12,4,.55)');box(0,0,W,H,v);
+}
 function draw(){
  const Z=Math.max(1.25,Math.min(W,H)/360)*14/zoom,vw=W/Z,vh=H/Z;
  const sx=(Math.random()-.5)*shake,sy=(Math.random()-.5)*shake;
@@ -1794,7 +2030,8 @@ function draw(){
  g.save();g.scale(Z,Z);g.translate(-cx,-cy);
  const near=houses.filter(h=>(h.x+h.w)*T>cx&&h.x*T<cx+vw&&(h.y+h.h)*T>cy&&h.y*T<cy+vh),later=[];
  for(let y=Math.floor(cy/T)-2;y<=(cy+vh)/T;y++)for(let x=Math.floor(cx/T)-2;x<=(cx+vw)/T;x++){
-  if(y<0||x<0||x>=N||y>=NH)continue;
+  if(up){if(y<0||x<0||x>=N||y>=NH)continue}
+  else if(x<0||y<0||x>=N||y>=N){outsideTile(x,y,now,later);continue}
   const t=get(x,y),X=x*T,Y=y*T,home=near.find(h=>inside(h,X,Y)),n=(x*37+y*91)%23;
   if(up&&!home)continue;
   if(home)floorTile(home,x,y);
@@ -1809,10 +2046,13 @@ function draw(){
    for(let k=0;k<3;k++)box(X+(n*5+k*9)%22,Y+(n*3+k*13)%20,1.5,4,'#6d8b59');
    if(n==7){oval(X+8,Y+9,2,2,'#d9d27a');oval(X+15,Y+17,2,2,'#eee')}
   }
+  if(home){if(t==4&&noiseAt(x,y)%3==0)ruinGround(t,X,Y,noiseAt(x,y),true)}
+  else if(t<=2||(t>=24&&t<=26))ruinGround(t>=24?1:t,X,Y,noiseAt(x,y),false);
   if(t==3){
    box(X,Y,T+1,T+1,'#38322c');box(X+1,Y+1,T-2,T-8,'#c8b89e');box(X+1,Y+1,T-2,3,'#e3d6bc');box(X+1,Y+T-7,T-2,6,'#8d7f6a');
    if(home&&(x+y)%3==0&&(y==home.y||y==home.y+home.h-1)){rr(X+3,Y+4,18,10,DK);box(X+5,Y+6,14,6,'#9bd6e6');box(X+11,Y+6,2,6,DK)}
   }
+  if(t==3&&noiseAt(x,y)%6==0){line('#0008',1,[X+4,Y+2,X+11,Y+9,X+9,Y+14,X+17,Y+19]);box(X+15,Y+1,7,4,'#3b352f')}
   if(t==5||t==6){
    g.save();g.translate(X+12,Y+12);if(get(x-1,y)!=3&&get(x-1,y)!=27)g.rotate(Math.PI/2);
    box(-12,-4,3,8,DK);box(9,-4,3,8,DK);
@@ -1826,9 +2066,13 @@ function draw(){
   if(t>=10&&t<=23||t>=28)furniture(t,x,y);
   if(t==27){box(X,Y+4,T,3,'#4d555c');box(X,Y+T-7,T,3,'#4d555c');for(let k=2;k<T;k+=6){box(X+k,Y,3,T,'#8d969c');box(X+k,Y,1,T,'#dfe5e9')}}
   if(t==7&&home)later.push(()=>{
-   const c=COL[cat(lootFor(y*N+x,home.type,home)[0])],pulse=.85+.15*Math.sin(now/260+x+y);
-   oval(X+12,Y+12,8.5*pulse,8.5*pulse,c+'44');
-   oval(X+12,Y+12,7,7,'#0008');oval(X+12,Y+12,4.5,4.5,c);oval(X+10.5,Y+10.5,1.3,1.3,'#fff');
+   // Modelo del objeto: resplandor del mismo color por rareza; salud verde sí o sí
+   const id=resolveLoot(lootIdFor(y*N+x,home.type,home),y*N+x),c=glowFor(id),pw=glowPower(id),pulse=(.85+.15*Math.sin(now/(pw>1?170:260)+x+y))*pw,bob=Math.sin(now/420+x*1.7+y)*.8;
+   oval(X+12,Y+12,10.5*pulse,10.5*pulse,c+(pw>1?'55':'3d'));
+   oval(X+12,Y+12,8.6*pulse,8.6*pulse,c+(pw>1?'77':'59'));
+   oval(X+12,Y+19.5,6.5,2.2,'#0007');
+   g.save();g.translate(X+12,Y+12+bob);g.scale(.74,.74);g.translate(-12,-12);
+   shapes(ICO[id]||ICO.mochila);g.restore();
   });
   if(t==8)later.push(()=>{
    const sw=Math.sin(now/650+x*1.3+y*.7)*1.8;
@@ -1841,7 +2085,7 @@ function draw(){
    rr(-6,-7,44,24,'#0005',7);for(const a of[-3,23])for(const b of[-12,7])rr(a,b,10,5,DK);
    rr(-9,-10,42,20,['#913b32','#3b5d80','#bfbcad','#4c5748'][(x*7+y)%4],7);
    rr(1,-8,19,16,'#26333c',4);rr(5,-7,10,14,'#0003',2);box(17,-6,2,9,'#9fd0dc');
-   box(31,-8,2,4,'#ffe9a0');box(31,4,2,4,'#ffe9a0');box(-9,-8,2,4,'#c4493a');box(-9,4,2,4,'#c4493a');g.restore();
+   box(31,-8,2,4,'#ffe9a0');box(31,4,2,4,'#ffe9a0');box(-9,-8,2,4,'#c4493a');box(-9,4,2,4,'#c4493a');ruinCar(noiseAt(x,y));g.restore();
   });
  }
  for(const d of decals){
@@ -1850,13 +2094,16 @@ function draw(){
   g.globalAlpha=d.a;oval(d.x,d.y,d.r,d.r*.78,d.c);g.globalAlpha=1;
  }
  for(const f of later)f();
+ if(!up)drawPerimeter(cx,cy,vw,vh);
  for(const z of zs){
   if(Math.abs(z.x-P.x)>vw||Math.abs(z.y-P.y)>vh)continue;
-  const v=Math.floor(z.s*7)%5,[shirt,skin,hair]=z.run?['#c2452d','#b9bd8c','#151515']:LOOKS[v];
-  person(z.x,z.y,z.a,{shirt,skin,hair,pants:'#34362f',walk:Math.sin(now/(z.see>0?110:240)+z.s),reach:true,blood:v-2||3,eyes:z.see>0?'#ff5a3a':'#ddd',hit:z.hit,lunge:z.lunge});
+  const v=Math.floor(z.s*7)%5,base=z.run?['#c2452d','#b9bd8c','#151515']:LOOKS[v];
+  const[shirt,skin,hair]=z.outfit=='policia'?['#1d356e',base[1],base[2]]:z.outfit=='medico'?['#eef3f3',base[1],base[2]]:z.outfit=='reo'?['#f2761b',base[1],base[2]]:base;
+  const pants=z.outfit=='policia'?'#14265c':z.outfit=='medico'?'#2a9d8f':z.outfit=='reo'?'#e86a17':'#34362f';
+  person(z.x,z.y,z.a,{shirt,skin,hair,pants,outfit:z.outfit,walk:Math.sin(now/(z.see>0?110:240)+z.s),reach:true,blood:v-2||3,eyes:z.see>0?'#ff5a3a':'#ddd',hit:z.hit,lunge:z.lunge});
  }
- const ps=pose(),vestColor=P.arm=='chaleco'?'#46503f':P.arm=='chaqueta'?'#6b3f22':null;
- person(P.x,P.y,P.a,{shirt:'#2f7ea6',skin:'#e0b48c',hair:'#3a2414',pants:'#343a4a',walk:Math.sin(P.step),hands:ps.hands,pack:P.pack,vest:!!P.arm,vestColor,vestEdge:P.arm=='chaqueta'?'#392719':'#252d25',armorType:P.arm,hit:P.hit});
+ const ps=pose(),vestColor=P.arm=='chaleco_mil'?'#17191c':P.arm=='chaleco'?'#46503f':P.arm=='chaqueta'?'#6b3f22':null;
+ person(P.x,P.y,P.a,{shirt:'#2f7ea6',skin:'#e0b48c',hair:'#3a2414',pants:'#343a4a',walk:Math.sin(P.step),hands:ps.hands,pack:P.pack,packColor:PACK_COLORS[packId()][0],packPocket:PACK_COLORS[packId()][1],vest:!!P.arm,vestColor,vestEdge:P.arm=='chaleco_mil'?'#7d1f1a':P.arm=='chaqueta'?'#392719':'#252d25',armorType:P.arm,hit:P.hit});
  g.save();g.translate(P.x,P.y);g.rotate(P.a);
  if(ps.trail){
   const[from,start]=ps.trail;g.strokeStyle='#fff6';g.lineWidth=7;g.lineCap='round';g.beginPath();g.arc(0,0,P.w=='hacha'?24:27,from,start);g.stroke();
@@ -1883,11 +2130,12 @@ function draw(){
   g.restore();
  }
  g.textAlign='center';g.font='bold 14px sans-serif';
- for(const h of near)if(!h.floor&&!inside(h,P.x,P.y)){roof(h);if(h.sp)emblem(h)}
+ for(const h of near)if(!h.floor&&!inside(h,P.x,P.y)){roof(h);ruinRoof(h);if(h.sp)emblem(h)}
  g.restore();
  const d=dark();
  if(d){const l=g.createRadialGradient(W/2,H/2,32,W/2,H/2,5.5*T*Z);l.addColorStop(0,`rgba(8,12,35,${d*.22})`);l.addColorStop(1,`rgba(8,12,35,${d*1.22})`);box(0,0,W,H,l)}
  drawWeather();
+ ruinAir();
  if(flash>0){box(0,0,W,H,`rgba(255,235,170,${flash*.22})`)}
  if(P.hit>0){
   const vg=g.createRadialGradient(W/2,H/2,Math.min(W,H)*.28,W/2,H/2,Math.max(W,H)*.72);
@@ -1902,14 +2150,15 @@ function hud(){
  const bar=(n,v,c)=>`<div class="hud-bar">${n}<div class="b"><i style="width:${Math.max(0,Math.min(100,v))}%;background:${c}"></i></div></div>`;
  const h=time/60%24|0,m=time%60|0;
  const wxIcon=weather.type=='storm'?'⛈ ':weather.type=='rain'?'🌧 ':'';
- const weapon=P.w?`<div class="hud-equip"><img src="${icon(P.w)}"><span>${itemName(P.w)}<small>${P.wDur}% ${TR('condition')}${P.w=='pistola'?' · '+P.ammo+' '+TR('bulletsLower'):''}</small></span></div>`:`<div class="hud-equip"><span>${TR('fists')}<small>${TR('noWeapon')}</small></span></div>`;
+ const weapon=P.w?`<div class="hud-equip"><img src="${icon(P.w)}"><span>${itemName(P.w)}<small>${P.wDur}% ${TR('condition')}${P.w=='pistola'||P.w=='pistola_mira'?' · '+P.ammo+' '+TR('bulletsLower'):''}</small></span></div>`:`<div class="hud-equip"><span>${TR('fists')}<small>${TR('noWeapon')}</small></span></div>`;
  const armor=P.arm?`<div class="hud-equip"><img src="${icon(P.arm)}"><span>${itemName(P.arm)}<small>${P.armDur}% · ${TR('protection')} ${Math.round(IT[P.arm][2]*100)}%</small></span></div>`:'';
+ updateReloadBtn();
  $('hud').innerHTML=`<div class="hud-box"><div class="hud-top"><span>${isNight()?TR('night'):TR('dayCaps')} ${1+(time/1440|0)}</span><span>${wxIcon}${h}:${String(m).padStart(2,'0')}</span></div><div class="hud-stats"><span>${TR('zombiesDown')}: ${P.kills}</span><span>${P.inf>0?TR('infection')+': '+Math.round(P.inf)+'%':TR('stable')}</span></div>${weapon}${armor}<div class="hud-bars">${bar(TR('health'),P.hp,'#d94e45')}${bar(TR('energy'),P.sta,'#8dbb63')}${bar(TR('food'),P.food,'#d8a235')}${bar(TR('water'),P.water,'#4a9dc4')}${P.inf?bar(TR('infection'),P.inf,'#a45bb5'):''}</div></div>`;
 }
 function loop(t){
  const dt=Math.min(.05,(t-last)/1000);last=t;
  audioTick(dt);
- if(state=='play'){
+ if(state=='play'||state=='bag'){
   update(dt);
   if((saveT+=dt)>8){saveT=0;save()}
   if(msgT>0&&(msgT-=dt)<=0)$('msg').classList.remove('show');
