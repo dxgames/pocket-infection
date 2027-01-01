@@ -934,7 +934,7 @@ let musNight=null,musTrack=null;const musLast={dia:null,noche:null};
 function pickMusic(night){
  const key=night?'noche':'dia',list=night?MUS_NOCHE:MUS_DIA,opts=list.filter(x=>x!==musLast[key]);
  musTrack=opts[Math.floor(Math.random()*opts.length)];musLast[key]=musTrack;musNight=night;
- loopMus.src='assets/audio/musica/'+musTrack+'.mp3';loopMus.loop=true;loopMus.volume=0;
+ loopMus.src=offlineBlobUrl['assets/audio/musica/'+musTrack+'.mp3']||'assets/audio/musica/'+musTrack+'.mp3';loopMus.loop=true;loopMus.volume=0;
  if(audioReady&&musOn)loopMus.play().catch(()=>{});
 }
 const loopHorde1=new Audio('assets/audio/sonidos/horda_1.mp3'),loopHorde2=new Audio('assets/audio/sonidos/horda_2.mp3');
@@ -952,6 +952,43 @@ const COMBAT_SFX=['zombi_golpe','zombi_muerte'];
 const combatBufs={};
 const HIT_POOL=Array.from({length:3},()=>{const a=new Audio('assets/audio/sonidos/zombi_golpe.mp3');a.preload='auto';return a});
 const DEATH_POOL=Array.from({length:3},()=>{const a=new Audio('assets/audio/sonidos/zombi_muerte.mp3');a.preload='auto';return a});
+
+// ===== Precarga audio offline: TODOS los audios (Cache Storage) =====
+// 35 sonidos SND_FILES + horda_1/2 + 3 ambientes + 7 musicas = 47
+const OFFLINE_AUDIO=[...new Set([
+ ...SND_FILES.map(n=>'assets/audio/sonidos/'+n+'.mp3'),
+ 'assets/audio/sonidos/horda_1.mp3','assets/audio/sonidos/horda_2.mp3',
+ 'assets/audio/ambiente/ambiente_ciudad_dia.mp3','assets/audio/ambiente/ambiente_noche.mp3','assets/audio/ambiente/ambiente_interior.mp3',
+ ...MUS_DIA.map(n=>'assets/audio/musica/'+n+'.mp3'),
+ ...MUS_NOCHE.map(n=>'assets/audio/musica/'+n+'.mp3'),
+ 'assets/audio/musica/persecucion.mp3'
+])];
+const offlineBlobUrl={};
+async function offlineCachedResponse(path){
+ if(!('caches' in window))return null;
+ try{const c=await caches.open('ppi-audio-v2');return await c.match(path)}catch(e){return null}
+}
+async function precacheOfflineAudio(){
+ if(!('caches' in window))return;
+ let cache;try{cache=await caches.open('ppi-audio-v2')}catch(e){return}
+ const els={'assets/audio/ambiente/ambiente_ciudad_dia.mp3':[loopExt],'assets/audio/ambiente/ambiente_interior.mp3':[loopInt],'assets/audio/ambiente/ambiente_noche.mp3':[loopNight],'assets/audio/musica/persecucion.mp3':[loopPursuit],'assets/audio/sonidos/horda_1.mp3':[loopHorde1],'assets/audio/sonidos/horda_2.mp3':[loopHorde2],'assets/audio/sonidos/zombi_golpe.mp3':HIT_POOL,'assets/audio/sonidos/zombi_muerte.mp3':DEATH_POOL};
+ const one=async path=>{
+  try{
+   let res=await cache.match(path);
+   if(!res){res=await fetch(path);if(!res.ok)return;await cache.put(path,res.clone())}
+   const url=URL.createObjectURL(await res.blob());
+   offlineBlobUrl[path]=url;
+   for(const a of els[path]||[]){
+    if(a.dataset&&a.dataset.src===path)a.dataset.src=url;
+    if(a.paused)a.src=url;
+   }
+   if(musTrack&&path==='assets/audio/musica/'+musTrack+'.mp3'&&loopMus.paused)loopMus.src=url;
+   for(const p of players)if(p.name&&path==='assets/audio/sonidos/'+p.name+'.mp3'&&p.el.paused)p.el.src=url;
+  }catch(e){}
+ };
+ for(let i=0;i<OFFLINE_AUDIO.length;i+=6)await Promise.all(OFFLINE_AUDIO.slice(i,i+6).map(one));
+}
+precacheOfflineAudio();
 let hitIdx=0,deathIdx=0,combatLoading=false;
 async function loadCombatBuffers(){
  if(combatLoading)return;
@@ -961,7 +998,7 @@ async function loadCombatBuffers(){
  for(const name of COMBAT_SFX){
   if(combatBufs[name])continue;
   try{
-   const res=await fetch('assets/audio/sonidos/'+name+'.mp3');
+   const res=(await offlineCachedResponse('assets/audio/sonidos/'+name+'.mp3'))||await fetch('assets/audio/sonidos/'+name+'.mp3');
    if(!res.ok)continue;
    const arr=await res.arrayBuffer();
    combatBufs[name]=await wxCtx.decodeAudioData(arr);
@@ -1004,7 +1041,7 @@ function sfx(name,vol=1,rate=1){
  if(!p)return;
  try{
   const a=p.el;routeAudio(a,mobSound?'mobs':'sfx');a.pause();
-  if(p.name!=name){a.src='assets/audio/sonidos/'+name+'.mp3';p.name=name}else a.currentTime=0;
+  if(p.name!=name){a.src=offlineBlobUrl['assets/audio/sonidos/'+name+'.mp3']||'assets/audio/sonidos/'+name+'.mp3';p.name=name}else a.currentTime=0;
   p.z=null;p.t=performance.now();a.volume=Math.min(1,(VOL[name]??.8)*vol);a.playbackRate=rate;a.play().catch(()=>{});
  }catch(e){}
  return p;
